@@ -2,7 +2,7 @@
 $tagline = $settings->get('footer.tagline', 'Simplify Cross-Border Trade.');
 $description = $settings->get('footer.description', 'ECPG GLOBAL is a developing strategic trade infrastructure initiative combining physical gateway development, digital technology and international logistics connectivity to support the evolution of cross-border commerce.');
 $location = $settings->get('footer.location', 'Dar es Salaam, Tanzania | International Connectivity');
-$logo = $settings->get('footer.logo', 'brand/logo.png');
+$logo = $settings->get('footer.logo', 'brand/logo-light.png');
 $copyrightName = $settings->get('footer.copyright_name', 'ECPG GLOBAL');
 $newsletterHeading = $settings->get('newsletter.heading', 'Stay Connected.');
 $newsletterDescription = $settings->get('newsletter.description', 'Receive corporate announcements, development updates and insights from ECPG GLOBAL.');
@@ -45,7 +45,7 @@ $legalLinkClass = 'text-xs text-white/50 transition-colors hover:text-ecpg-orang
         <div class="grid gap-14 py-16 lg:grid-cols-12 lg:gap-12 lg:py-20">
             <div class="lg:col-span-5">
                 <a href="{{ route('home') }}" class="inline-flex" aria-label="ECPG GLOBAL home">
-                    <img src="{{ asset($logo) }}" alt="ECPG GLOBAL" class="h-12 w-auto rounded-md bg-white px-3 py-2">
+                    <img src="{{ asset($logo) }}" alt="ECPG GLOBAL" class="h-12 w-auto">
                 </a>
                 <p class="mt-5 text-sm font-semibold tracking-wide text-white">
                     E-Commerce, Courier and Postal Gateway.
@@ -220,9 +220,6 @@ $legalLinkClass = 'text-xs text-white/50 transition-colors hover:text-ecpg-orang
             <div>
                 <p class="text-xs text-white/50">
                     &copy; {{ date('Y') }} {{ $copyrightName }}. All Rights Reserved.
-                </p>
-                <p class="mt-1 text-[10px] text-white/30">
-                    Aerial imagery: Coraerospace (CC BY-SA 4.0), Alexander Baxevanis (CC BY 4.0) via Wikimedia Commons.
                 </p>
             </div>
             <ul class="flex items-center gap-x-6 gap-y-2">

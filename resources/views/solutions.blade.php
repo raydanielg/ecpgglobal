@@ -13,7 +13,7 @@ $solutions = [
 ];
 @endphp
 
-<x-site-layout>
+<x-site-layout title="Our Solutions | ECPG GLOBAL" description="Airport gateway infrastructure, cross-border e-commerce pathways, courier and express processing, postal and EMS integration and digital gateway technology.">
     <x-site.navbar />
 
     <main>

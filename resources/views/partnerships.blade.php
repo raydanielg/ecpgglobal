@@ -16,7 +16,7 @@ $collab = [
 ];
 @endphp
 
-<x-site-layout>
+<x-site-layout title="Partnerships | ECPG GLOBAL" description="Strategic partnerships, institutional relations and supplier opportunities with the ECPG GLOBAL trade infrastructure initiative.">
     <x-site.navbar />
 
     <main>

@@ -1,31 +1,52 @@
+@props([
+    'title' => 'ECPG GLOBAL | Cross-Border Trade Gateway',
+    'description' => 'Discover ECPG GLOBAL, a developing physical and digital gateway for cross-border e-commerce, courier and postal logistics, starting in Tanzania.',
+])
+
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>ECPG GLOBAL | Cross-Border Trade Gateway</title>
+        <title>{{ $title }}</title>
 
-        <meta name="description" content="Discover ECPG GLOBAL, a developing physical and digital gateway for cross-border e-commerce, courier and postal logistics, starting in Tanzania.">
+        <meta name="description" content="{{ $description }}">
         <meta name="theme-color" content="#08234F">
-        <link rel="canonical" href="{{ url()->current() }}">
+        <link rel="canonical" href="{{ $seoCanonical ?? url()->current() }}">
+        @if (!empty($seoNoindex))
+        <meta name="robots" content="noindex, nofollow">
+        @endif
+        @if (!empty($seoVerification['google']))
+        <meta name="google-site-verification" content="{{ $seoVerification['google'] }}">
+        @endif
+        @if (!empty($seoVerification['bing']))
+        <meta name="msvalidate.01" content="{{ $seoVerification['bing'] }}">
+        @endif
 
         <!-- Open Graph -->
         <meta property="og:type" content="website">
         <meta property="og:site_name" content="ECPG GLOBAL">
-        <meta property="og:title" content="ECPG GLOBAL | Cross-Border Trade Gateway">
-        <meta property="og:description" content="Discover ECPG GLOBAL, a developing physical and digital gateway for cross-border e-commerce, courier and postal logistics, starting in Tanzania.">
-        <meta property="og:url" content="{{ url()->current() }}">
-        <meta property="og:image" content="{{ asset('brand/hero-terminal.jpg') }}">
+        <meta property="og:title" content="{{ $title }}">
+        <meta property="og:description" content="{{ $description }}">
+        <meta property="og:url" content="{{ $seoCanonical ?? url()->current() }}">
+        <meta property="og:image" content="{{ $seoCanonical ? \App\Services\Seo\CanonicalUrl::for('/brand/hero-freighter.jpg') : asset('brand/hero-freighter.jpg') }}">
         <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:title" content="ECPG GLOBAL | Cross-Border Trade Gateway">
-        <meta name="twitter:description" content="A developing physical and digital gateway for cross-border e-commerce, courier and postal logistics.">
-        <meta name="twitter:image" content="{{ asset('brand/hero-terminal.jpg') }}">
+        <meta name="twitter:title" content="{{ $title }}">
+        <meta name="twitter:description" content="{{ $description }}">
+        <meta name="twitter:image" content="{{ $seoCanonical ? \App\Services\Seo\CanonicalUrl::for('/brand/hero-freighter.jpg') : asset('brand/hero-freighter.jpg') }}">
+
+        <!-- Structured data -->
+        @foreach (($seoJsonLd ?? []) as $schema)
+        <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+        @endforeach
 
         <!-- Icons -->
+        <link rel="icon" href="/favicon.ico" sizes="any">
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
         <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+        <link rel="manifest" href="/site.webmanifest">
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
@@ -35,6 +56,8 @@
     </head>
     <body class="font-sans antialiased bg-white text-ecpg-navy">
         {{ $slot }}
+
+        <x-site.cookie-banner />
 
         <button
             id="back-to-top"

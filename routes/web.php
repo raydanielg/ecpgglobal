@@ -3,11 +3,21 @@
 use App\Http\Controllers\Admin\FooterNavController;
 use App\Http\Controllers\Admin\FooterSettingsController;
 use App\Http\Controllers\Admin\InsightAdminController;
+use App\Http\Controllers\Admin\LaunchCenterController;
+use App\Http\Controllers\Admin\LegalAdminController;
 use App\Http\Controllers\Admin\NewsletterAdminController;
+use App\Http\Controllers\IndexNowKeyController;
 use App\Http\Controllers\InsightController;
 use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\PartnershipEnquiryController;
+use App\Http\Controllers\PolicyController;
+use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
+Route::get('/{indexNowKey}.txt', IndexNowKeyController::class)
+    ->where('indexNowKey', '[0-9a-f]{32}')
+    ->name('indexnow.key');
 
 Route::view('/', 'welcome')->name('home');
 Route::view('/about', 'about')->name('about');
@@ -15,16 +25,48 @@ Route::view('/solutions', 'solutions')->name('solutions');
 Route::view('/infrastructure', 'infrastructure')->name('infrastructure');
 Route::view('/partnerships', 'partnerships')->name('partnerships');
 Route::view('/contact', 'contact')->name('contact');
-Route::view('/privacy-policy', 'privacy')->name('privacy-policy');
-Route::view('/terms', 'terms')->name('terms');
 
-Route::view('/legal/cookie-policy', 'legal.cookie-policy')->name('legal.cookie-policy');
-Route::view('/legal/disclaimer', 'legal.disclaimer')->name('legal.disclaimer');
-Route::view('/legal/data-protection', 'legal.data-protection')->name('legal.data-protection');
-Route::view('/legal/acceptable-use', 'legal.acceptable-use')->name('legal.acceptable-use');
-Route::view('/legal/intellectual-property', 'legal.intellectual-property')->name('legal.intellectual-property');
-Route::view('/legal/accessibility', 'legal.accessibility')->name('legal.accessibility');
-Route::view('/legal/corporate-governance', 'legal.corporate-governance')->name('legal.corporate-governance');
+/*
+|--------------------------------------------------------------------------
+| Legal & Corporate Policies Center
+|--------------------------------------------------------------------------
+*/
+Route::get('/legal', [PolicyController::class, 'index'])->name('legal.index');
+
+foreach ([
+    'terms-of-use' => 'terms',
+    'privacy-policy' => 'privacy-policy',
+    'cookie-policy' => 'legal.cookie-policy',
+    'disclaimer' => 'legal.disclaimer',
+    'data-protection' => 'legal.data-protection',
+    'acceptable-use' => 'legal.acceptable-use',
+    'intellectual-property' => 'legal.intellectual-property',
+    'accessibility' => 'legal.accessibility',
+    'governance' => 'legal.corporate-governance',
+] as $path => $name) {
+    Route::get('/'.$path, [PolicyController::class, 'show'])
+        ->defaults('slug', $path)
+        ->name($name);
+}
+
+Route::get('/policy/{slug}/pdf', [PolicyController::class, 'pdf'])->name('legal.pdf');
+
+// Fallback for policies created in the admin with non-standard slugs
+Route::get('/policies/{slug}', [PolicyController::class, 'show'])->name('legal.policy');
+
+// Redirects from legacy paths
+Route::redirect('/terms', '/terms-of-use', 301);
+Route::redirect('/legal/terms', '/terms-of-use', 301);
+Route::redirect('/legal/terms-of-use', '/terms-of-use', 301);
+Route::redirect('/legal/privacy-policy', '/privacy-policy', 301);
+Route::redirect('/legal/cookie-policy', '/cookie-policy', 301);
+Route::redirect('/legal/disclaimer', '/disclaimer', 301);
+Route::redirect('/legal/data-protection', '/data-protection', 301);
+Route::redirect('/legal/acceptable-use', '/acceptable-use', 301);
+Route::redirect('/legal/intellectual-property', '/intellectual-property', 301);
+Route::redirect('/legal/accessibility', '/accessibility', 301);
+Route::redirect('/legal/corporate-governance', '/governance', 301);
+Route::redirect('/legal/governance', '/governance', 301);
 
 Route::get('/insights', [InsightController::class, 'index'])->name('insights.index');
 Route::get('/insights/{post}', [InsightController::class, 'show'])->name('insights.show');
@@ -62,6 +104,20 @@ Route::middleware([
         ->names('dashboard.insights')
         ->parameters(['insights' => 'post']);
 
+    Route::get('dashboard/legal', [LegalAdminController::class, 'index'])->name('dashboard.legal.index');
+    Route::get('dashboard/legal/audit', [LegalAdminController::class, 'audit'])->name('dashboard.legal.audit');
+    Route::get('dashboard/legal/create', [LegalAdminController::class, 'create'])->name('dashboard.legal.create');
+    Route::post('dashboard/legal', [LegalAdminController::class, 'store'])->name('dashboard.legal.store');
+    Route::get('dashboard/legal/{policy}', [LegalAdminController::class, 'edit'])->name('dashboard.legal.edit');
+    Route::put('dashboard/legal/{policy}', [LegalAdminController::class, 'update'])->name('dashboard.legal.update');
+    Route::delete('dashboard/legal/{policy}', [LegalAdminController::class, 'destroy'])->name('dashboard.legal.destroy');
+    Route::post('dashboard/legal/{policy}/publish', [LegalAdminController::class, 'publish'])->name('dashboard.legal.publish');
+    Route::post('dashboard/legal/{policy}/unpublish', [LegalAdminController::class, 'unpublish'])->name('dashboard.legal.unpublish');
+    Route::get('dashboard/legal/{policy}/preview', [LegalAdminController::class, 'preview'])->name('dashboard.legal.preview');
+    Route::get('dashboard/legal/{policy}/revisions', [LegalAdminController::class, 'revisions'])->name('dashboard.legal.revisions');
+    Route::post('dashboard/legal/{policy}/revisions/{revision}/restore', [LegalAdminController::class, 'restoreRevision'])->name('dashboard.legal.revisions.restore');
+    Route::get('dashboard/legal/{policy}/pdf', [LegalAdminController::class, 'pdf'])->name('dashboard.legal.pdf');
+
     Route::get('dashboard/footer', [FooterSettingsController::class, 'edit'])->name('dashboard.footer.edit');
     Route::put('dashboard/footer', [FooterSettingsController::class, 'update'])->name('dashboard.footer.update');
 
@@ -75,4 +131,26 @@ Route::middleware([
 
     Route::get('dashboard/footer/subscribers', [NewsletterAdminController::class, 'index'])->name('dashboard.footer.subscribers.index');
     Route::delete('dashboard/footer/subscribers/{subscriber}', [NewsletterAdminController::class, 'destroy'])->name('dashboard.footer.subscribers.destroy');
+
+    /*
+    |--------------------------------------------------------------------------
+    | Website Launch & Google Indexing Center
+    |--------------------------------------------------------------------------
+    */
+    Route::get('dashboard/launch', [LaunchCenterController::class, 'index'])->name('dashboard.launch.index');
+    Route::put('dashboard/launch/domain', [LaunchCenterController::class, 'updateDomain'])->name('dashboard.launch.domain');
+    Route::put('dashboard/launch/verification', [LaunchCenterController::class, 'updateVerification'])->name('dashboard.launch.verification');
+    Route::post('dashboard/launch/service-account', [LaunchCenterController::class, 'uploadServiceAccount'])->name('dashboard.launch.service-account');
+    Route::delete('dashboard/launch/service-account', [LaunchCenterController::class, 'deleteServiceAccount'])->name('dashboard.launch.service-account.delete');
+    Route::post('dashboard/launch/gsc/refresh', [LaunchCenterController::class, 'refreshGsc'])->name('dashboard.launch.gsc.refresh');
+    Route::post('dashboard/launch/gsc/submit-sitemap', [LaunchCenterController::class, 'submitSitemap'])->name('dashboard.launch.gsc.submit-sitemap');
+    Route::post('dashboard/launch/inspect', [LaunchCenterController::class, 'inspectUrl'])->name('dashboard.launch.inspect');
+    Route::post('dashboard/launch/audit', [LaunchCenterController::class, 'runAudit'])->name('dashboard.launch.audit');
+    Route::post('dashboard/launch/indexnow', [LaunchCenterController::class, 'submitIndexNow'])->name('dashboard.launch.indexnow');
+    Route::post('dashboard/launch/infra', [LaunchCenterController::class, 'refreshInfra'])->name('dashboard.launch.infra');
+    Route::post('dashboard/launch/checks', [LaunchCenterController::class, 'runChecks'])->name('dashboard.launch.checks');
+    Route::post('dashboard/launch/checks/{item}/confirm', [LaunchCenterController::class, 'confirmItem'])->name('dashboard.launch.checks.confirm');
+    Route::post('dashboard/launch/checks/{item}/unconfirm', [LaunchCenterController::class, 'unconfirmItem'])->name('dashboard.launch.checks.unconfirm');
+    Route::post('dashboard/launch/robots', [LaunchCenterController::class, 'writeRobots'])->name('dashboard.launch.robots');
+    Route::post('dashboard/launch/notify', [LaunchCenterController::class, 'notifyAdmins'])->name('dashboard.launch.notify');
 });

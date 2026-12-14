@@ -84,3 +84,76 @@
 .nav-link.active::after {
     right: 0;
 }
+
+/* Legal & Policies content */
+.legal-body p {
+    margin-bottom: 0.9rem;
+}
+
+.legal-body h3 {
+    margin: 1.25rem 0 0.5rem;
+    font-weight: 600;
+    color: #08234f;
+    font-size: 1rem;
+}
+
+.legal-list {
+    list-style: disc;
+    margin: 0 0 0.9rem;
+    padding-left: 1.4rem;
+}
+
+.legal-list li {
+    margin-bottom: 0.35rem;
+}
+
+.legal-link {
+    color: #08234f;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.legal-link:hover {
+    color: #ff7900;
+}
+
+/* Print styles for legal pages */
+@media print {
+    #site-nav,
+    footer,
+    .legal-aside,
+    .legal-actions,
+    #back-to-top,
+    #cookie-banner,
+    #cookie-modal {
+        display: none !important;
+    }
+
+    .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .legal-content {
+        max-width: none !important;
+    }
+
+    section[class*="bg-ecpg-navy"],
+    .bg-ecpg-navy {
+        background: #fff !important;
+    }
+
+    .legal-content h2 {
+        break-after: avoid;
+    }
+}
+
+/* Navbar logo swap: light lockup over dark hero, navy lockup on solid nav */
+#site-nav[data-transparent="true"] .nav-logo-on-light {
+    display: none;
+}
+
+#site-nav[data-transparent="false"] .nav-logo-on-dark {
+    display: none;
+}

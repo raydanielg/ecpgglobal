@@ -23,6 +23,15 @@ class FooterAdminTest extends TestCase
         $this->get(route('dashboard.footer.edit'))->assertRedirect('/login');
     }
 
+    public function test_admin_footer_pages_render(): void
+    {
+        $admin = $this->admin();
+
+        $this->actingAs($admin)->get(route('dashboard.footer.edit'))->assertOk();
+        $this->actingAs($admin)->get(route('dashboard.footer.nav.index'))->assertOk();
+        $this->actingAs($admin)->get(route('dashboard.footer.subscribers.index'))->assertOk();
+    }
+
     public function test_admin_can_update_footer_settings(): void
     {
         $response = $this->actingAs($this->admin())->put(route('dashboard.footer.update'), [

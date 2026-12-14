@@ -75,6 +75,39 @@ class Policy extends Model
         ]);
     }
 
+    /**
+     * Route name used for the public page (slugs map onto named routes).
+     */
+    public function routeName(): string
+    {
+        return match ($this->slug) {
+            'terms-of-use' => 'terms',
+            'privacy-policy' => 'privacy-policy',
+            'cookie-policy' => 'legal.cookie-policy',
+            'disclaimer' => 'legal.disclaimer',
+            'data-protection' => 'legal.data-protection',
+            'acceptable-use' => 'legal.acceptable-use',
+            'intellectual-property' => 'legal.intellectual-property',
+            'accessibility' => 'legal.accessibility',
+            'governance' => 'legal.corporate-governance',
+            default => 'legal.policy',
+        };
+    }
+
+    public function url(): string
+    {
+        $name = $this->routeName();
+
+        return $name === 'legal.policy'
+            ? route('legal.policy', $this->slug)
+            : route($name);
+    }
+
+    public function pdfUrl(): string
+    {
+        return route('legal.pdf', ['slug' => $this->slug]);
+    }
+
     public function getRouteKeyName(): string
     {
         return 'id';

@@ -1,4 +1,4 @@
-<x-site-layout>
+<x-site-layout title="About ECPG GLOBAL | ECPG GLOBAL" description="ECPG GLOBAL is a strategic trade infrastructure initiative headquartered in Dar es Salaam, Tanzania — developing the E-Commerce, Courier and Postal Gateway for cross-border commerce.">
     <x-site.navbar />
 
     <main>

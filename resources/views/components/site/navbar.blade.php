@@ -18,7 +18,8 @@ $links = [
 >
     <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
         <a href="/" class="flex items-center" aria-label="ECPG GLOBAL home">
-            <img src="{{ asset('brand/logo.png') }}" alt="ECPG GLOBAL — Simplify Cross-Border Trade" class="h-10 w-auto rounded-md bg-white px-3 py-2 lg:h-12">
+            <img src="{{ asset('brand/logo-light.png') }}" alt="ECPG GLOBAL — Simplify Cross-Border Trade" class="nav-logo-on-dark h-10 w-auto lg:h-12">
+            <img src="{{ asset('brand/logo.png') }}" alt="ECPG GLOBAL — Simplify Cross-Border Trade" class="nav-logo-on-light h-10 w-auto lg:h-12">
         </a>
 
         <div class="hidden lg:flex lg:items-center lg:gap-7">

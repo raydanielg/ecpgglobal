@@ -1,4 +1,4 @@
-<x-site-layout>
+<x-site-layout title="Contact | ECPG GLOBAL" description="Contact the ECPG GLOBAL corporate office in Dar es Salaam, Tanzania.">
     <x-site.navbar />
 
     <main>

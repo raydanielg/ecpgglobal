@@ -2,7 +2,7 @@
 $concept = 'rounded-full bg-ecpg-orange px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-white';
 @endphp
 
-<x-site-layout>
+<x-site-layout title="Gateway Infrastructure | ECPG GLOBAL" description="The physical gateway vision behind ECPG GLOBAL — purpose-designed trade infrastructure at strategic airport locations.">
     <x-site.navbar />
 
     <main>

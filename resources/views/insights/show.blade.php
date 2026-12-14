@@ -2,7 +2,10 @@
 $categoryLabels = ['announcement' => 'Announcement', 'update' => 'Corporate Update', 'insight' => 'Insight'];
 @endphp
 
-<x-site-layout>
+<x-site-layout
+    :title="$post->title.' | ECPG GLOBAL'"
+    :description="\Illuminate\Support\Str::limit($post->excerpt ?: trim(preg_replace('/\s+/', ' ', $post->body)), 158)"
+>
     <x-site.navbar />
 
     <main>

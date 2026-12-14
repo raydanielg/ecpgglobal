@@ -1,4 +1,4 @@
-<x-site-layout>
+<x-site-layout title="News & Insights | ECPG GLOBAL" description="Corporate announcements, development updates and insights from ECPG GLOBAL — the E-Commerce, Courier and Postal Gateway initiative.">
     <x-site.navbar />
 
     <main>

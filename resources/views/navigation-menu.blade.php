@@ -18,8 +18,14 @@
                     <x-nav-link href="{{ route('dashboard.insights.index') }}" :active="request()->routeIs('dashboard.insights.*')">
                         {{ __('Insights') }}
                     </x-nav-link>
+                    <x-nav-link href="{{ route('dashboard.legal.index') }}" :active="request()->routeIs('dashboard.legal.*')">
+                        {{ __('Legal & Policies') }}
+                    </x-nav-link>
                     <x-nav-link href="{{ route('dashboard.footer.edit') }}" :active="request()->routeIs('dashboard.footer.*')">
                         {{ __('Footer') }}
+                    </x-nav-link>
+                    <x-nav-link href="{{ route('dashboard.launch.index') }}" :active="request()->routeIs('dashboard.launch.*')">
+                        {{ __('Launch Center') }}
                     </x-nav-link>
                 </div>
             </div>
@@ -151,8 +157,14 @@
             <x-responsive-nav-link href="{{ route('dashboard.insights.index') }}" :active="request()->routeIs('dashboard.insights.*')">
                 {{ __('Insights') }}
             </x-responsive-nav-link>
+            <x-responsive-nav-link href="{{ route('dashboard.legal.index') }}" :active="request()->routeIs('dashboard.legal.*')">
+                {{ __('Legal & Policies') }}
+            </x-responsive-nav-link>
             <x-responsive-nav-link href="{{ route('dashboard.footer.edit') }}" :active="request()->routeIs('dashboard.footer.*')">
                 {{ __('Footer') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link href="{{ route('dashboard.launch.index') }}" :active="request()->routeIs('dashboard.launch.*')">
+                {{ __('Launch Center') }}
             </x-responsive-nav-link>
         </div>
 

@@ -2,8 +2,8 @@
     {{-- Visual --}}
     <div class="absolute inset-0">
         <img
-            src="{{ asset('brand/hero-terminal.jpg') }}"
-            alt="Aerial view of an airport cargo terminal with aircraft on the apron"
+            src="{{ asset('brand/hero-freighter.jpg') }}"
+            alt="Cargo freighter aircraft being loaded on an airport apron"
             class="h-full w-full object-cover"
             fetchpriority="high"
         >
@@ -38,10 +38,6 @@
             <p class="mt-2 text-sm text-white/60">
                 Starting in Tanzania. Connecting Africa. Reaching the World.
             </p>
-            <p class="mt-8 font-mono text-[10px] uppercase tracking-[0.14em] text-white/35">
-                Photo: Coraerospace, Wikimedia Commons (CC BY-SA 4.0)
-            </p>
-
             <div class="mt-10 flex flex-col gap-4 sm:flex-row">
                 <a
                     href="/partnerships#contact"

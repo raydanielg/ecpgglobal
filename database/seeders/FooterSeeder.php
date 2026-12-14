@@ -17,7 +17,7 @@ class FooterSeeder extends Seeder
             'footer.tagline' => 'Simplify Cross-Border Trade.',
             'footer.description' => 'ECPG GLOBAL is a developing strategic trade infrastructure initiative combining physical gateway development, digital technology and international logistics connectivity to support the evolution of cross-border commerce.',
             'footer.location' => 'Dar es Salaam, Tanzania | International Connectivity',
-            'footer.logo' => 'brand/logo.png',
+            'footer.logo' => 'brand/logo-light.png',
             'footer.copyright_name' => 'ECPG GLOBAL',
             'contact.email' => 'info@ecpgglobal.com',
             'contact.phone' => '+255 747 007 587',
