@@ -2,7 +2,7 @@
 
 <section class="relative overflow-hidden bg-ecpg-navy pt-40 pb-20 lg:pt-44 lg:pb-24">
     <div class="absolute inset-0">
-        <img src="{{ asset('brand/hero-ship.jpg') }}" alt="" class="h-full w-full object-cover opacity-15" loading="lazy">
+        <img src="{{ asset('brand/hero-terminal.jpg') }}" alt="" class="h-full w-full object-cover opacity-15" loading="lazy">
         <div class="absolute inset-0 bg-gradient-to-b from-ecpg-navy/60 to-ecpg-navy"></div>
     </div>
     <div class="relative mx-auto max-w-7xl px-6 lg:px-8">

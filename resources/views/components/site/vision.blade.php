@@ -1,7 +1,7 @@
 <section id="vision" class="scroll-mt-24 relative overflow-hidden bg-ecpg-navy py-24 lg:py-36">
     <div class="absolute inset-0">
         <img
-            src="{{ asset('brand/hero-port.jpg') }}"
+            src="{{ asset('brand/runway-aerial.jpg') }}"
             alt=""
             class="h-full w-full object-cover opacity-15"
             loading="lazy"

@@ -66,4 +66,19 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+
+    public function canEditLegal(): bool
+    {
+        return in_array($this->role, ['editor', 'admin'], true);
+    }
+
+    public function canPublishLegal(): bool
+    {
+        return $this->isAdmin();
+    }
 }

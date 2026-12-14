@@ -2,8 +2,8 @@
     {{-- Visual --}}
     <div class="absolute inset-0">
         <img
-            src="{{ asset('brand/hero-ship.jpg') }}"
-            alt="Container ship at sea carrying international cargo"
+            src="{{ asset('brand/hero-terminal.jpg') }}"
+            alt="Aerial view of an airport cargo terminal with aircraft on the apron"
             class="h-full w-full object-cover"
             fetchpriority="high"
         >
@@ -22,17 +22,24 @@
                 Building the Future of <span class="text-ecpg-orange">Global Trade</span> Connectivity.
             </h1>
 
-            <p class="mt-6 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
+            <p class="mt-5 text-lg font-semibold tracking-wide text-ecpg-orange sm:text-xl">
+                Simplify Cross-Border Trade.
+            </p>
+
+            <p class="mt-4 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
                 ECPG GLOBAL is developing an integrated physical and digital gateway
                 ecosystem designed to simplify cross-border e-commerce, courier and
                 postal logistics, connecting Africa with international markets.
             </p>
 
-            <p class="mt-4 text-sm font-medium uppercase tracking-[0.16em] text-ecpg-orange">
+            <p class="mt-4 text-sm font-medium uppercase tracking-[0.16em] text-white/70">
                 One Gateway. Global Opportunities.
             </p>
             <p class="mt-2 text-sm text-white/60">
                 Starting in Tanzania. Connecting Africa. Reaching the World.
+            </p>
+            <p class="mt-8 font-mono text-[10px] uppercase tracking-[0.14em] text-white/35">
+                Photo: Coraerospace, Wikimedia Commons (CC BY-SA 4.0)
             </p>
 
             <div class="mt-10 flex flex-col gap-4 sm:flex-row">

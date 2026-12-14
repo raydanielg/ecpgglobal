@@ -4,8 +4,8 @@
         <div class="relative">
             <div class="overflow-hidden rounded-lg">
                 <img
-                    src="{{ asset('brand/hero-port.jpg') }}"
-                    alt="Cargo vessels and port infrastructure"
+                    src="{{ asset('brand/airport-apron.jpg') }}"
+                    alt="Aerial view of aircraft on an airport cargo apron"
                     class="aspect-[4/3] w-full object-cover"
                     loading="lazy"
                 >

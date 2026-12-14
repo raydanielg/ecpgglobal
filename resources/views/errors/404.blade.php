@@ -3,7 +3,7 @@
 
     <main class="relative flex min-h-svh items-center justify-center overflow-hidden bg-ecpg-navy px-6">
         <div class="absolute inset-0">
-            <img src="{{ asset('brand/hero-ship.jpg') }}" alt="" class="h-full w-full object-cover opacity-10">
+            <img src="{{ asset('brand/runway-aerial.jpg') }}" alt="" class="h-full w-full object-cover opacity-10">
             <div class="absolute inset-0 bg-gradient-to-b from-ecpg-navy/60 to-ecpg-navy"></div>
         </div>
 

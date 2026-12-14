@@ -29,7 +29,7 @@ $concept = 'rounded-full bg-ecpg-orange px-3 py-1 font-mono text-[10px] uppercas
                 {{-- Gallery --}}
                 <div class="mt-14 grid gap-6 lg:grid-cols-2">
                     <div class="reveal group relative overflow-hidden rounded-lg">
-                        <img src="{{ asset('brand/hero-port.jpg') }}" alt="Container port infrastructure" class="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy">
+                        <img src="{{ asset('brand/airport-apron.jpg') }}" alt="Airport cargo apron with aircraft at gates" class="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-ecpg-navy/90 via-ecpg-navy/20 to-transparent"></div>
                         <div class="absolute bottom-0 p-7">
                             <span class="{{ $concept }}">Proposed development concept</span>
@@ -38,12 +38,12 @@ $concept = 'rounded-full bg-ecpg-orange px-3 py-1 font-mono text-[10px] uppercas
                         </div>
                     </div>
                     <div class="reveal group relative overflow-hidden rounded-lg">
-                        <img src="{{ asset('brand/hero-ship.jpg') }}" alt="Container vessel in international waters" class="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy">
+                        <img src="{{ asset('brand/runway-aerial.jpg') }}" alt="Airport runway seen from the air" class="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-ecpg-navy/90 via-ecpg-navy/20 to-transparent"></div>
                         <div class="absolute bottom-0 p-7">
                             <span class="{{ $concept }}">Proposed development concept</span>
                             <h3 class="mt-3 text-lg font-semibold text-white">International Logistics Connectivity</h3>
-                            <p class="mt-1 text-sm text-white/70">Gateway links to global air, sea and land trade corridors.</p>
+                            <p class="mt-1 text-sm text-white/70">Gateway links to global air corridors and onward distribution networks.</p>
                         </div>
                     </div>
                 </div>

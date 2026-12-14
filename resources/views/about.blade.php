@@ -7,7 +7,7 @@
             subtitle="A strategic trade infrastructure initiative connecting Africa with international markets."
         />
 
-        <section class="bg-white py-20 lg:py-28">
+        <section id="who-we-are" class="scroll-mt-24 bg-white py-20 lg:py-28">
             <div class="mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
                 <div class="reveal">
                     <p class="font-mono text-xs uppercase tracking-[0.2em] text-ecpg-orange">Who We Are</p>
@@ -27,12 +27,12 @@
                     </p>
                 </div>
                 <div class="reveal overflow-hidden rounded-lg">
-                    <img src="{{ asset('brand/hero-port.jpg') }}" alt="International port and cargo operations" class="aspect-[4/3] w-full object-cover" loading="lazy">
+                    <img src="{{ asset('brand/airport-apron.jpg') }}" alt="Aerial view of an airport apron with aircraft" class="aspect-[4/3] w-full object-cover" loading="lazy">
                 </div>
             </div>
         </section>
 
-        <section class="bg-gray-50 py-20 lg:py-28">
+        <section id="structure" class="scroll-mt-24 bg-gray-50 py-20 lg:py-28">
             <div class="mx-auto max-w-7xl px-6 lg:px-8">
                 <p class="font-mono text-xs uppercase tracking-[0.2em] text-ecpg-orange">Our Corporate Group</p>
                 <div class="mt-8 grid gap-6 lg:grid-cols-2">
@@ -60,10 +60,23 @@
                         </a>
                     </div>
                 </div>
+
+                <div id="leadership" class="reveal mt-6 scroll-mt-24 rounded-lg border border-gray-200 bg-white p-8">
+                    <x-site.icon name="landmark" class="w-8 h-8 text-ecpg-orange" />
+                    <h3 class="mt-5 text-xl font-semibold text-ecpg-navy">Leadership &amp; Oversight</h3>
+                    <p class="mt-3 max-w-3xl text-sm leading-relaxed text-gray-600">
+                        ECPG GLOBAL is led by the leadership of Xerin Logistics Limited under the
+                        strategic oversight of Xerin Group Limited. Formal governance, compliance
+                        and reporting structures apply as the initiative progresses from development
+                        into implementation — see our
+                        <a href="{{ route('legal.corporate-governance') }}" class="font-medium text-ecpg-navy underline underline-offset-2">Corporate Governance</a>
+                        statement.
+                    </p>
+                </div>
             </div>
         </section>
 
-        <section class="bg-white py-20 lg:py-28">
+        <section id="vision" class="scroll-mt-24 bg-white py-20 lg:py-28">
             <div class="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-3 lg:px-8">
                 <div class="reveal">
                     <p class="font-mono text-xs uppercase tracking-[0.2em] text-ecpg-orange">Vision</p>

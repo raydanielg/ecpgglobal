@@ -26,7 +26,7 @@ $collab = [
         />
 
         {{-- Why collaborate --}}
-        <section class="bg-white py-20 lg:py-28">
+        <section id="strategic-partnerships" class="scroll-mt-24 bg-white py-20 lg:py-28">
             <div class="mx-auto max-w-7xl px-6 lg:px-8">
                 <p class="font-mono text-xs uppercase tracking-[0.2em] text-ecpg-orange">Why ECPG Global</p>
                 <h2 class="mt-4 max-w-2xl text-3xl font-medium leading-tight tracking-tight text-ecpg-navy sm:text-4xl">
@@ -46,7 +46,7 @@ $collab = [
         </section>
 
         {{-- Categories --}}
-        <section class="bg-gray-50 py-20 lg:py-28">
+        <section id="partner-categories" class="scroll-mt-24 bg-gray-50 py-20 lg:py-28">
             <div class="mx-auto max-w-7xl px-6 lg:px-8">
                 <p class="font-mono text-xs uppercase tracking-[0.2em] text-ecpg-orange">Partnership Categories</p>
                 <h2 class="mt-4 text-3xl font-medium tracking-tight text-ecpg-navy sm:text-4xl">Who We Partner With.</h2>
@@ -74,7 +74,7 @@ $collab = [
         </section>
 
         {{-- Collaboration areas --}}
-        <section class="bg-white py-20 lg:py-24">
+        <section id="collaboration" class="scroll-mt-24 bg-white py-20 lg:py-24">
             <div class="mx-auto max-w-4xl px-6 lg:px-8">
                 <p class="font-mono text-xs uppercase tracking-[0.2em] text-ecpg-orange">Collaboration Areas</p>
                 <h2 class="mt-4 text-3xl font-medium tracking-tight text-ecpg-navy sm:text-4xl">Strategic Collaboration Areas.</h2>
@@ -86,6 +86,37 @@ $collab = [
                         </li>
                     @endforeach
                 </ul>
+            </div>
+        </section>
+
+        {{-- Supplier & career opportunities --}}
+        <section id="opportunities" class="scroll-mt-24 bg-gray-50 py-20 lg:py-24">
+            <div class="mx-auto max-w-7xl px-6 lg:px-8">
+                <p class="font-mono text-xs uppercase tracking-[0.2em] text-ecpg-orange">Opportunities</p>
+                <h2 class="mt-4 text-3xl font-medium tracking-tight text-ecpg-navy sm:text-4xl">Work With ECPG GLOBAL.</h2>
+
+                <div class="mt-10 grid gap-6 lg:grid-cols-2">
+                    <div class="reveal rounded-lg border border-gray-200 bg-white p-8">
+                        <x-site.icon name="package" class="w-8 h-8 text-ecpg-orange" />
+                        <h3 class="mt-5 text-xl font-semibold text-ecpg-navy">Supplier Opportunities</h3>
+                        <p class="mt-3 text-sm leading-relaxed text-gray-600">
+                            As the gateway develops, procurement and supplier engagement opportunities
+                            will be announced through our corporate channels. Organisations interested
+                            in supplying goods or services to the initiative are invited to register
+                            their interest using the enquiry form below.
+                        </p>
+                    </div>
+                    <div class="reveal rounded-lg border border-gray-200 bg-white p-8">
+                        <x-site.icon name="trending-up" class="w-8 h-8 text-ecpg-orange" />
+                        <h3 class="mt-5 text-xl font-semibold text-ecpg-navy">Careers</h3>
+                        <p class="mt-3 text-sm leading-relaxed text-gray-600">
+                            Career opportunities across the initiative will be published as the
+                            programme grows. Professionals interested in joining the team behind
+                            the gateway may submit an expression of interest using the enquiry
+                            form below.
+                        </p>
+                    </div>
+                </div>
             </div>
         </section>
 

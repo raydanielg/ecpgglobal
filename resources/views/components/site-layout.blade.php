@@ -8,19 +8,19 @@
 
         <meta name="description" content="Discover ECPG GLOBAL, a developing physical and digital gateway for cross-border e-commerce, courier and postal logistics, starting in Tanzania.">
         <meta name="theme-color" content="#08234F">
-        <link rel="canonical" href="{{ url('/') }}">
+        <link rel="canonical" href="{{ url()->current() }}">
 
         <!-- Open Graph -->
         <meta property="og:type" content="website">
         <meta property="og:site_name" content="ECPG GLOBAL">
         <meta property="og:title" content="ECPG GLOBAL | Cross-Border Trade Gateway">
         <meta property="og:description" content="Discover ECPG GLOBAL, a developing physical and digital gateway for cross-border e-commerce, courier and postal logistics, starting in Tanzania.">
-        <meta property="og:url" content="{{ url('/') }}">
-        <meta property="og:image" content="{{ asset('brand/hero-port.jpg') }}">
+        <meta property="og:url" content="{{ url()->current() }}">
+        <meta property="og:image" content="{{ asset('brand/hero-terminal.jpg') }}">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="ECPG GLOBAL | Cross-Border Trade Gateway">
         <meta name="twitter:description" content="A developing physical and digital gateway for cross-border e-commerce, courier and postal logistics.">
-        <meta name="twitter:image" content="{{ asset('brand/hero-port.jpg') }}">
+        <meta name="twitter:image" content="{{ asset('brand/hero-terminal.jpg') }}">
 
         <!-- Icons -->
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
