@@ -1,12 +1,17 @@
 <section id="home" class="relative flex min-h-svh items-center overflow-hidden bg-ecpg-navy">
     {{-- Visual --}}
     <div class="absolute inset-0">
-        <img
-            src="{{ asset('brand/hero-freighter.jpg') }}"
-            alt="Cargo freighter aircraft being loaded on an airport apron"
-            class="h-full w-full object-cover"
-            fetchpriority="high"
-        >
+        <picture>
+            <source media="(max-width: 640px)" srcset="{{ \App\Support\Media::src('home.hero.mobile') }}">
+            <img
+                src="{{ \App\Support\Media::src('home.hero') }}"
+                alt="{{ \App\Support\Media::alt('home.hero') }}"
+                width="{{ \App\Support\Media::get('home.hero')['width'] }}"
+                height="{{ \App\Support\Media::get('home.hero')['height'] }}"
+                class="h-full w-full object-cover"
+                fetchpriority="high"
+            >
+        </picture>
         <div class="absolute inset-0 bg-gradient-to-r from-ecpg-navy/95 via-ecpg-navy/70 to-ecpg-navy/25"></div>
         <div class="absolute inset-0 bg-gradient-to-t from-ecpg-navy/80 via-transparent to-ecpg-navy/40"></div>
     </div>

@@ -29,12 +29,12 @@ $concept = 'rounded-full bg-ecpg-orange px-3 py-1 font-mono text-[10px] uppercas
                 {{-- Gallery --}}
                 <div class="mt-14 grid gap-6 lg:grid-cols-2">
                     <div class="reveal group relative overflow-hidden rounded-lg">
-                        <img src="{{ asset('brand/airport-apron.jpg') }}" alt="Airport cargo apron with aircraft at gates" class="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy">
+                        <img src="{{ \App\Support\Media::src('infrastructure.concept') }}" alt="{{ \App\Support\Media::alt('infrastructure.concept') }}" width="{{ \App\Support\Media::get('infrastructure.concept')['width'] }}" height="{{ \App\Support\Media::get('infrastructure.concept')['height'] }}" class="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-ecpg-navy/90 via-ecpg-navy/20 to-transparent"></div>
                         <div class="absolute bottom-0 p-7">
                             <span class="{{ $concept }}">Proposed development concept</span>
-                            <h3 class="mt-3 text-lg font-semibold text-white">Airport Gateway Development</h3>
-                            <p class="mt-1 text-sm text-white/70">Flagship gateway concept at Julius Nyerere International Airport, Dar es Salaam.</p>
+                            <h3 class="mt-3 text-lg font-semibold text-white">Proposed ECPG GLOBAL Airport Cargo Terminal — Development Concept.</h3>
+                            <p class="mt-1 text-sm text-white/70">Conceptual airport gateway infrastructure — a proposed development, not an operational facility.</p>
                         </div>
                     </div>
                     <div class="reveal group relative overflow-hidden rounded-lg">
