@@ -36,25 +36,66 @@
     <body class="font-sans antialiased bg-white text-ecpg-navy">
         {{ $slot }}
 
+        <button
+            id="back-to-top"
+            type="button"
+            aria-label="Back to top"
+            class="fixed bottom-6 right-6 z-40 hidden rounded-full bg-ecpg-navy p-3 text-white shadow-lg transition-colors hover:bg-ecpg-orange"
+        >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+        </button>
+
         <script>
             document.addEventListener('DOMContentLoaded', function () {
                 var nav = document.getElementById('site-nav');
                 var onScroll = function () {
-                    nav.classList.toggle('shadow-md', window.scrollY > 10);
-                    nav.classList.toggle('bg-white', window.scrollY > 10);
-                    nav.classList.toggle('bg-white/95', window.scrollY <= 10);
+                    var solid = window.scrollY > 10;
+                    nav.dataset.transparent = solid ? 'false' : 'true';
+                    nav.style.setProperty('--nav-fg', solid ? '#08234F' : 'rgba(255,255,255,.85)');
                 };
                 onScroll();
                 window.addEventListener('scroll', onScroll, { passive: true });
 
                 var btn = document.getElementById('nav-menu-btn');
                 var drawer = document.getElementById('nav-drawer');
-                btn.addEventListener('click', function () {
+                var closeDrawer = function () { drawer.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false'); };
+                btn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    var opening = drawer.classList.contains('hidden');
                     drawer.classList.toggle('hidden');
+                    btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
                 });
                 drawer.querySelectorAll('a').forEach(function (a) {
-                    a.addEventListener('click', function () { drawer.classList.add('hidden'); });
+                    a.addEventListener('click', closeDrawer);
                 });
+                document.addEventListener('click', function (e) {
+                    if (!drawer.classList.contains('hidden') && !nav.contains(e.target)) closeDrawer();
+                });
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape') closeDrawer();
+                });
+
+                var toTop = document.getElementById('back-to-top');
+                window.addEventListener('scroll', function () {
+                    toTop.classList.toggle('hidden', window.scrollY < 600);
+                }, { passive: true });
+                toTop.addEventListener('click', function () {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+
+                if ('IntersectionObserver' in window) {
+                    var io = new IntersectionObserver(function (entries) {
+                        entries.forEach(function (entry) {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('is-visible');
+                                io.unobserve(entry.target);
+                            }
+                        });
+                    }, { threshold: 0.12 });
+                    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+                } else {
+                    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-visible'); });
+                }
 
                 var form = document.getElementById('enquiry-form');
                 if (form) {

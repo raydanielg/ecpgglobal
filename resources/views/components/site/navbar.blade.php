@@ -1,23 +1,33 @@
 @php
 $links = [
-    ['label' => 'Home', 'href' => '#home'],
-    ['label' => 'About Us', 'href' => '#about'],
-    ['label' => 'Our Solutions', 'href' => '#solutions'],
-    ['label' => 'Our Vision', 'href' => '#vision'],
-    ['label' => 'Partnerships', 'href' => '#partnerships'],
-    ['label' => 'Contact', 'href' => '#contact'],
+    ['label' => 'Home', 'href' => '/', 'match' => '/'],
+    ['label' => 'About', 'href' => '/about', 'match' => 'about'],
+    ['label' => 'Solutions', 'href' => '/solutions', 'match' => 'solutions*'],
+    ['label' => 'Infrastructure', 'href' => '/infrastructure', 'match' => 'infrastructure'],
+    ['label' => 'Partnerships', 'href' => '/partnerships', 'match' => 'partnerships'],
+    ['label' => 'Insights', 'href' => '/insights', 'match' => 'insights*'],
+    ['label' => 'Contact', 'href' => '/contact', 'match' => 'contact'],
 ];
 @endphp
 
-<header id="site-nav" class="fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur transition-shadow duration-300">
+<header
+    id="site-nav"
+    data-transparent="true"
+    style="--nav-fg: rgba(255,255,255,.85)"
+    class="fixed top-0 inset-x-0 z-50 transition-all duration-300 data-[transparent=true]:bg-transparent data-[transparent=false]:bg-white data-[transparent=false]:shadow-md"
+>
     <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
-        <a href="#home" class="flex items-center">
-            <img src="{{ asset('brand/logo.png') }}" alt="ECPG GLOBAL" class="h-9 w-auto">
+        <a href="/" class="flex items-center" aria-label="ECPG GLOBAL home">
+            <img src="{{ asset('brand/logo.png') }}" alt="ECPG GLOBAL" class="h-9 w-auto rounded-md bg-white px-2.5 py-1.5">
         </a>
 
-        <div class="hidden lg:flex lg:items-center lg:gap-8">
+        <div class="hidden lg:flex lg:items-center lg:gap-7">
             @foreach ($links as $link)
-                <a href="{{ $link['href'] }}" class="text-sm font-medium text-ecpg-navy/80 hover:text-ecpg-orange transition-colors">
+                <a
+                    href="{{ $link['href'] }}"
+                    class="nav-link text-sm font-medium transition-colors {{ request()->is($link['match']) ? 'active' : '' }} hover:text-ecpg-orange"
+                    style="color: var(--nav-fg)"
+                >
                     {{ $link['label'] }}
                 </a>
             @endforeach
@@ -25,7 +35,7 @@ $links = [
 
         <div class="hidden lg:block">
             <a
-                href="#contact"
+                href="/partnerships#contact"
                 class="inline-flex items-center gap-2 rounded-md bg-ecpg-orange px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-ecpg-orange-dark transition-colors"
             >
                 Explore Partnerships
@@ -33,21 +43,32 @@ $links = [
             </a>
         </div>
 
-        <button id="nav-menu-btn" type="button" class="lg:hidden -m-2 inline-flex items-center justify-center rounded-md p-2 text-ecpg-navy" aria-label="Toggle navigation">
+        <button
+            id="nav-menu-btn"
+            type="button"
+            class="lg:hidden -m-2 inline-flex items-center justify-center rounded-md p-2"
+            style="color: var(--nav-fg, rgba(255,255,255,.9))"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            aria-controls="nav-drawer"
+        >
             <x-site.icon name="menu" class="w-6 h-6" />
         </button>
     </nav>
 
     {{-- Mobile drawer --}}
-    <div id="nav-drawer" class="hidden lg:hidden border-t border-gray-100 bg-white">
+    <div id="nav-drawer" class="hidden lg:hidden border-t border-gray-100 bg-white shadow-lg">
         <div class="space-y-1 px-6 py-4">
             @foreach ($links as $link)
-                <a href="{{ $link['href'] }}" class="block rounded-md px-3 py-2.5 text-base font-medium text-ecpg-navy hover:bg-gray-50 hover:text-ecpg-orange">
+                <a
+                    href="{{ $link['href'] }}"
+                    class="block rounded-md px-3 py-2.5 text-base font-medium {{ request()->is($link['match']) ? 'text-ecpg-orange bg-ecpg-orange/5' : 'text-ecpg-navy' }} hover:bg-gray-50 hover:text-ecpg-orange"
+                >
                     {{ $link['label'] }}
                 </a>
             @endforeach
             <a
-                href="#contact"
+                href="/partnerships#contact"
                 class="mt-3 flex items-center justify-center gap-2 rounded-md bg-ecpg-orange px-5 py-3 text-sm font-semibold text-white hover:bg-ecpg-orange-dark"
             >
                 Explore Partnerships

@@ -1,3 +1,8 @@
+@props([
+    'title' => "Let's Build the Future of Global Trade Together.",
+    'subtitle' => 'Connect with our team to explore strategic partnership and collaboration opportunities.',
+])
+
 @php
 $interests = [
     'Airport Infrastructure',
@@ -18,10 +23,10 @@ $label = 'block text-sm font-medium text-ecpg-navy';
         <div class="text-center">
             <p class="font-mono text-xs uppercase tracking-[0.2em] text-ecpg-orange">Contact</p>
             <h2 class="mt-4 text-3xl font-medium leading-tight tracking-tight text-ecpg-navy sm:text-4xl">
-                Let's Build the Future of Global Trade Together.
+                {{ $title }}
             </h2>
             <p class="mt-4 text-base leading-relaxed text-gray-600">
-                Connect with our team to explore strategic partnership and collaboration opportunities.
+                {{ $subtitle }}
             </p>
         </div>
 

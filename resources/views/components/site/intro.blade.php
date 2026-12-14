@@ -20,7 +20,7 @@
         <div>
             <p class="font-mono text-xs uppercase tracking-[0.2em] text-ecpg-orange">About ECPG Global</p>
             <h2 class="mt-4 text-3xl font-medium leading-tight tracking-tight text-ecpg-navy sm:text-4xl">
-                Connecting Infrastructure, Technology and Global Trade.
+                Connecting Africa to Global Trade.
             </h2>
 
             <p class="mt-6 text-base leading-relaxed text-gray-600">
@@ -41,6 +41,11 @@
                     internationally connected gateway infrastructure across Africa and beyond.
                 </p>
             </div>
+
+            <a href="/about" class="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-ecpg-orange hover:text-ecpg-orange-dark transition-colors">
+                Explore About Us
+                <x-site.icon name="arrow-right" class="w-4 h-4" />
+            </a>
         </div>
     </div>
 </section>

@@ -6,9 +6,11 @@
         <x-site.intro />
         <x-site.challenges />
         <x-site.solutions />
+        <x-site.infra-showcase />
         <x-site.vision />
         <x-site.partnerships />
         <x-site.prelaunch />
+        <x-site.cta />
         <x-site.enquiry-form />
     </main>
 

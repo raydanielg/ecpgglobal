@@ -1,17 +1,26 @@
 @php
 $nav = [
-    ['label' => 'Home', 'href' => '#home'],
-    ['label' => 'About Us', 'href' => '#about'],
-    ['label' => 'Our Solutions', 'href' => '#solutions'],
-    ['label' => 'Our Vision', 'href' => '#vision'],
-    ['label' => 'Partnerships', 'href' => '#partnerships'],
-    ['label' => 'Contact', 'href' => '#contact'],
+    ['label' => 'Home', 'route' => 'home'],
+    ['label' => 'About', 'route' => 'about'],
+    ['label' => 'Infrastructure', 'route' => 'infrastructure'],
+    ['label' => 'Partnerships', 'route' => 'partnerships'],
+    ['label' => 'Insights', 'route' => 'insights.index'],
+    ['label' => 'Contact', 'route' => 'contact'],
+];
+
+$solutions = [
+    'Airport Gateway Infrastructure',
+    'Cross-Border E-Commerce',
+    'Courier and Express',
+    'Postal and EMS Integration',
+    'Digital Gateway Technology',
+    'Shipment Visibility',
 ];
 @endphp
 
 <footer class="bg-ecpg-navy-dark text-white">
     <div class="mx-auto max-w-7xl px-6 py-16 lg:px-8">
-        <div class="grid gap-12 lg:grid-cols-4">
+        <div class="grid gap-12 sm:grid-cols-2 lg:grid-cols-5">
             {{-- Brand --}}
             <div class="lg:col-span-2">
                 <img src="{{ asset('brand/logo.png') }}" alt="ECPG GLOBAL" class="h-11 w-auto rounded-md bg-white px-3 py-2">
@@ -28,14 +37,24 @@ $nav = [
                 </p>
             </div>
 
-            {{-- Navigation --}}
+            {{-- Quick links --}}
             <div>
-                <h3 class="font-mono text-xs uppercase tracking-[0.2em] text-white/40">Navigate</h3>
+                <h3 class="font-mono text-xs uppercase tracking-[0.2em] text-white/40">Company</h3>
                 <ul class="mt-5 space-y-3">
                     @foreach ($nav as $link)
-                        <li><a href="{{ $link['href'] }}" class="text-sm text-white/70 hover:text-ecpg-orange transition-colors">{{ $link['label'] }}</a></li>
+                        <li><a href="{{ route($link['route']) }}" class="text-sm text-white/70 hover:text-ecpg-orange transition-colors">{{ $link['label'] }}</a></li>
                     @endforeach
-                    <li><a href="#contact" class="text-sm font-medium text-ecpg-orange hover:text-white transition-colors">Partnership Enquiry</a></li>
+                    <li><a href="{{ route('contact') }}" class="text-sm font-medium text-ecpg-orange hover:text-white transition-colors">Partnership Enquiry</a></li>
+                </ul>
+            </div>
+
+            {{-- Solutions --}}
+            <div>
+                <h3 class="font-mono text-xs uppercase tracking-[0.2em] text-white/40">Solutions</h3>
+                <ul class="mt-5 space-y-3">
+                    @foreach ($solutions as $item)
+                        <li><a href="{{ route('solutions') }}" class="text-sm text-white/70 hover:text-ecpg-orange transition-colors">{{ $item }}</a></li>
+                    @endforeach
                 </ul>
             </div>
 
@@ -66,7 +85,10 @@ $nav = [
             <p class="text-xs text-white/50">
                 &copy; {{ date('Y') }} ECPG GLOBAL — Xerin Logistics Limited. All rights reserved.
             </p>
-            <a href="{{ route('privacy-policy') }}" class="text-xs text-white/50 hover:text-ecpg-orange transition-colors">Privacy Policy</a>
+            <div class="flex items-center gap-6">
+                <a href="{{ route('privacy-policy') }}" class="text-xs text-white/50 hover:text-ecpg-orange transition-colors">Privacy Policy</a>
+                <a href="{{ route('terms') }}" class="text-xs text-white/50 hover:text-ecpg-orange transition-colors">Terms of Use</a>
+            </div>
         </div>
     </div>
 </footer>
