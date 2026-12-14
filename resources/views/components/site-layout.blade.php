@@ -131,5 +131,55 @@
                 }
             });
         </script>
+
+        {{-- Consent-gated first-party analytics tracker.
+             Sends events only when the visitor granted analytics consent;
+             the server stores no IP addresses. --}}
+        <script>
+            (function () {
+                function prefs() {
+                    try { return JSON.parse(localStorage.getItem('ecpg_cookie_consent') || 'null'); } catch (e) { return null; }
+                }
+                function allowed() { var p = prefs(); return !!(p && p.analytics === true); }
+                function track(event, meta) {
+                    if (!allowed() || !navigator.sendBeacon) return;
+                    var data = new FormData();
+                    data.append('event', event);
+                    data.append('path', location.pathname);
+                    data.append('referrer', document.referrer || '');
+                    if (meta) { for (var k in meta) data.append('meta[' + k + ']', meta[k]); }
+                    navigator.sendBeacon('/analytics/track', data);
+                }
+
+                document.addEventListener('DOMContentLoaded', function () {
+                    track('page_view');
+
+                    document.addEventListener('click', function (e) {
+                        var t = e.target.closest('a, button');
+                        if (!t) return;
+                        var href = t.getAttribute('href') || '';
+                        var cta = t.getAttribute('data-cta');
+                        if (cta || /partnership|contact/i.test(href)) {
+                            track('cta_click', { cta: cta || href });
+                        }
+                    });
+
+                    var form = document.getElementById('enquiry-form');
+                    if (form) {
+                        var started = false;
+                        form.addEventListener('input', function () {
+                            if (!started) { started = true; track('form_start', { form: 'partnership' }); }
+                        }, { passive: true });
+                        form.addEventListener('submit', function () {
+                            track('form_submit', { form: 'partnership' });
+                        });
+                    }
+
+                    document.addEventListener('ecpg:consent', function (e) {
+                        if (e.detail && e.detail.analytics === true) track('page_view');
+                    });
+                });
+            })();
+        </script>
     </body>
 </html>

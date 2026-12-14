@@ -17,6 +17,7 @@ use App\Http\Controllers\Admin\NewsletterAdminController;
 use App\Http\Controllers\Admin\SecurityAdminController;
 use App\Http\Controllers\Admin\SettingsAdminController;
 use App\Http\Controllers\Admin\UserAdminController;
+use App\Http\Controllers\AnalyticsEventController;
 use App\Http\Controllers\IndexNowKeyController;
 use App\Http\Controllers\InsightController;
 use App\Http\Controllers\NewsletterController;
@@ -101,6 +102,11 @@ Route::post('/newsletter/unsubscribe/{subscriber}', [NewsletterController::class
     ->middleware('signed')
     ->name('newsletter.unsubscribe');
 
+// First-party consent-gated analytics beacon — no auth, IP-free, throttled.
+Route::post('/analytics/track', [AnalyticsEventController::class, 'store'])
+    ->middleware('throttle:120,1')
+    ->name('analytics.track');
+
 Route::middleware([
     'auth:sanctum',
     config('jetstream.auth_session'),
@@ -109,7 +115,8 @@ Route::middleware([
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('dashboard/search', [AdminSearchController::class, 'index'])->name('dashboard.search');
     Route::view('dashboard/pages', 'admin.pages.index')->name('dashboard.pages.index');
-    Route::get('dashboard/analytics', [AnalyticsAdminController::class, 'index'])->name('dashboard.analytics.index');
+    Route::get('dashboard/analytics', [AnalyticsAdminController::class, 'index'])->middleware('can:view-analytics')->name('dashboard.analytics.index');
+    Route::get('dashboard/analytics/export', [AnalyticsAdminController::class, 'export'])->middleware('can:view-analytics')->name('dashboard.analytics.export');
     Route::get('dashboard/communications', [CommunicationsAdminController::class, 'index'])->name('dashboard.communications.index');
 
     /*

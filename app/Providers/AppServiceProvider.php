@@ -14,7 +14,6 @@ use App\View\Composers\SeoComposer;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Events\Logout;
-use Illuminate\Mail\Events\MessageSending;
 use Illuminate\Mail\Events\MessageSent;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
@@ -50,6 +49,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('manage-backups', fn ($user) => $user->isSuperAdmin());
         Gate::define('view-security', fn ($user) => $user->isAdmin());
         Gate::define('view-audit', fn ($user) => $user->canViewAudit());
+        Gate::define('view-analytics', fn ($user) => $user->isAdmin());
         Gate::define('view-dashboard', fn ($user) => $user->canViewDashboard());
 
         static::registerAuthEventLogging();

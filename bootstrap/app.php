@@ -19,6 +19,11 @@ return Application::configure(basePath: dirname(__DIR__))
             EnforceCanonicalDomain::class,
             SecurityHeaders::class,
         ]);
+        // Anonymous analytics beacon — no session/cookie state, write-only,
+        // throttled; CSRF adds nothing here and sendBeacon can't carry it.
+        $middleware->validateCsrfTokens(except: [
+            'analytics/track',
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
