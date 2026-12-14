@@ -17,8 +17,11 @@ use Illuminate\Support\Facades\Http;
 class GoogleSearchConsole
 {
     private const TOKEN_URL = 'https://oauth2.googleapis.com/token';
+
     private const SCOPE = 'https://www.googleapis.com/auth/webmasters';
+
     private const API = 'https://www.googleapis.com/webmasters/v3';
+
     private const INSPECTION_API = 'https://searchconsole.googleapis.com/v1/urlInspection/index:inspect';
 
     public function credentialsPath(): string

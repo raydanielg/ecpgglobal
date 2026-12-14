@@ -7,7 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 class LaunchChecklistItem extends Model
 {
     public const STATUS_PENDING = 'pending';
+
     public const STATUS_PASSED = 'passed';
+
     public const STATUS_FAILED = 'failed';
 
     protected $fillable = [

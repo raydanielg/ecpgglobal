@@ -137,3 +137,14 @@ Before relying on a package's API, confirm its installed version:
 - Run `vendor/bin/phpunit` to call the test runner directly. It accepts the same file path and `--filter=testName` arguments.
 
 </laravel-boost-guidelines>
+
+## Website Launch & Google Indexing Center
+
+- Admin UI: `/dashboard/launch` (nav: "Launch Center")
+- Dynamic sitemap: `/sitemap.xml` via `SitemapBuilder` (cached; invalidated on Post/Policy save or domain change). There is no static `public/sitemap.xml`.
+- `robots.txt` is static; regenerate it for a new canonical domain via the Launch Center button.
+- IndexNow key file is served at `/{32-hex}.txt`.
+- Scheduled commands: `seo:audit` (02:00), `launch:check` (02:30), `seo:gsc-sync` (03:00).
+- Google Search Console service-account JSON is stored at `storage/app/private/gsc-service-account.json` (gitignored). Set `gsc.property_url` in Site Settings (Launch Center UI).
+- Canonical domain: `seo.canonical_domain` + `seo.domain_confirmed` + `seo.enforce_canonical` settings control `EnforceCanonicalDomain` middleware (never redirects local hosts).
+- Audits fetch the canonical URL first, then fall back to `APP_URL` when the canonical host is unreachable.

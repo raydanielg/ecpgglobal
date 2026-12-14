@@ -4,7 +4,6 @@ namespace App\Services\Seo;
 
 use App\Models\SiteSetting;
 use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Str;
 
 class IndexNow
 {
@@ -22,9 +21,7 @@ class IndexNow
         $key = SiteSetting::value('seo.indexnow_key');
 
         if (! $key || ! preg_match('/^[0-9a-f]{32}$/', $key)) {
-            $key = Str::lower(Str::random(32));
-            $key = preg_replace('/[^a-z0-9]/', '', $key);
-            $key = substr(str_pad($key, 32, '0'), 0, 32);
+            $key = bin2hex(random_bytes(16));
             SiteSetting::put('seo.indexnow_key', $key);
         }
 

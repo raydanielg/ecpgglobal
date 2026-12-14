@@ -36,10 +36,7 @@ class SeoComposer
         $description = $view->getData()['description'] ?? null;
 
         $jsonLd = [$schema->organization(), $schema->website()];
-
-        if ($title) {
-            $jsonLd[] = $schema->webPage($title, $path, $description);
-        }
+        $jsonLd[] = $schema->webPage($title ?: 'ECPG GLOBAL — E-Commerce, Courier and Postal Gateway', $path, $description);
 
         if ($breadcrumbs = $schema->breadcrumbs($this->crumbs($request, $title))) {
             $jsonLd[] = $breadcrumbs;

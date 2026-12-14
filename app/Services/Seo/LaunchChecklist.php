@@ -4,6 +4,7 @@ namespace App\Services\Seo;
 
 use App\Models\LaunchChecklistItem;
 use App\Models\SeoUrl;
+use Illuminate\Support\Collection;
 
 /**
  * Production launch checklist. Every item either auto-verifies against
@@ -54,7 +55,7 @@ class LaunchChecklist
         }
     }
 
-    public function items(): \Illuminate\Support\Collection
+    public function items(): Collection
     {
         $this->sync();
 
@@ -255,7 +256,7 @@ class LaunchChecklist
             'passed' => $bad === 0 && $mismatch === 0,
             'detail' => $bad + $mismatch === 0
                 ? 'All audited pages declare the canonical URL'
-                : ($bad + $mismatch)." audited pages have canonical tag problems",
+                : ($bad + $mismatch).' audited pages have canonical tag problems',
         ];
     }
 

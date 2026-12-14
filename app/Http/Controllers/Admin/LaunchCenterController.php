@@ -328,5 +328,4 @@ class LaunchCenterController extends Controller
 
         return back()->with('status', 'Notified '.$admins->count().' SEO administrator(s).');
     }
-
 }

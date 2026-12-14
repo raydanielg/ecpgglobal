@@ -38,6 +38,7 @@ class PolicyRenderer
             if (preg_match('/^##\s+(.+)$/', $line, $m)) {
                 $flush();
                 $current = ['heading' => trim($m[1])];
+
                 continue;
             }
             $buffer[] = $line;
@@ -89,17 +90,20 @@ class PolicyRenderer
             if ($line === '') {
                 $flushList();
                 $flushParagraph();
+
                 continue;
             }
             if (preg_match('/^###\s+(.+)$/', $line, $m)) {
                 $flushList();
                 $flushParagraph();
                 $html .= '<h3>'.e(trim($m[1])).'</h3>';
+
                 continue;
             }
             if (str_starts_with($line, '- ')) {
                 $flushParagraph();
                 $list[] = substr($line, 2);
+
                 continue;
             }
             $paragraph[] = $line;
@@ -123,6 +127,7 @@ class PolicyRenderer
             function ($m) {
                 $url = str_replace('&amp;', '&', $m[2]);
                 $external = Str::startsWith($url, 'http');
+
                 return '<a href="'.e($url).'"'
                     .($external ? ' target="_blank" rel="noopener"' : '')
                     .' class="legal-link">'.$m[1].'</a>';
