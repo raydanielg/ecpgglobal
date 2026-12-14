@@ -13,6 +13,15 @@ export default {
 
     theme: {
         extend: {
+            colors: {
+                ecpg: {
+                    navy: '#08234F',
+                    'navy-dark': '#041633',
+                    'navy-light': '#0d3170',
+                    orange: '#FF7900',
+                    'orange-dark': '#e66c00',
+                },
+            },
             fontFamily: {
                 sans: ['Instrument Sans', ...defaultTheme.fontFamily.sans],
             },
