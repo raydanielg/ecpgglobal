@@ -50,10 +50,11 @@
                     </div>
                     <div class="reveal rounded-lg border border-gray-200 bg-white p-8">
                         <x-site.icon name="layers" class="w-8 h-8 text-ecpg-orange" />
-                        <h3 class="mt-5 text-xl font-semibold text-ecpg-navy">Xerin Group Limited</h3>
+                        <h3 class="mt-5 text-xl font-semibold text-ecpg-navy">Xerin Market</h3>
                         <p class="mt-3 text-sm leading-relaxed text-gray-600">
-                            The wider group within which Xerin Logistics operates — providing the
-                            corporate foundation and strategic direction for the gateway initiative.
+                            A digital commerce platform within the wider Xerin ecosystem — supporting
+                            marketplace access, online trade visibility and future digital commerce
+                            opportunities connected to the gateway initiative.
                         </p>
                         <a href="https://www.xerinmarket.com" target="_blank" rel="noopener" class="mt-4 inline-flex items-center gap-2 text-sm font-medium text-ecpg-orange hover:text-ecpg-orange-dark">
                             www.xerinmarket.com <x-site.icon name="arrow-right" class="w-4 h-4" />
