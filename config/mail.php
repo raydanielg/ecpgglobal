@@ -115,4 +115,16 @@ return [
         'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Partnership Enquiry Recipient
+    |--------------------------------------------------------------------------
+    |
+    | The management-approved corporate mailbox that receives partnership
+    | enquiry submissions from the public website.
+    |
+    */
+
+    'enquiries_to' => env('ENQUIRY_MAIL_TO'),
+
 ];

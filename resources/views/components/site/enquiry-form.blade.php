@@ -101,7 +101,7 @@ $label = 'block text-sm font-medium text-ecpg-navy';
                             <input type="checkbox" name="consent" value="1" required @checked(old('consent')) class="mt-0.5 rounded border-gray-300 text-ecpg-orange focus:ring-ecpg-orange">
                             <span>
                                 I consent to ECPG GLOBAL processing the information provided to respond to my
-                                enquiry, in line with the <a href="#contact" class="font-medium text-ecpg-navy underline underline-offset-2">privacy notice</a>. <span class="text-ecpg-orange">*</span>
+                                enquiry, in line with the <a href="{{ route('privacy-policy') }}" class="font-medium text-ecpg-navy underline underline-offset-2">privacy notice</a>. <span class="text-ecpg-orange">*</span>
                             </span>
                         </label>
                         @error('consent')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror

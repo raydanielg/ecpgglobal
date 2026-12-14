@@ -66,7 +66,7 @@ $nav = [
             <p class="text-xs text-white/50">
                 &copy; {{ date('Y') }} ECPG GLOBAL — Xerin Logistics Limited. All rights reserved.
             </p>
-            <a href="#contact" class="text-xs text-white/50 hover:text-ecpg-orange transition-colors">Privacy Policy</a>
+            <a href="{{ route('privacy-policy') }}" class="text-xs text-white/50 hover:text-ecpg-orange transition-colors">Privacy Policy</a>
         </div>
     </div>
 </footer>
