@@ -47,9 +47,15 @@
                         <label class="block text-xs font-semibold uppercase tracking-wide text-gray-500">Status</label>
                         <select name="status" class="mt-1 w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-200 text-sm">
                             @foreach (\App\Models\PartnershipEnquiry::STATUSES as $s)
-                                <option value="{{ $s }}" @selected(old('status', $enquiry->status) === $s)>{{ str_replace('_', ' ', ucfirst($s)) }}</option>
+                                <option value="{{ $s }}" @selected(old('status', $enquiry->status) === $s)>{{ \App\Models\PartnershipEnquiry::STATUS_LABELS[$s] ?? ucfirst(str_replace('_', ' ', $s)) }}</option>
                             @endforeach
                         </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wide text-gray-500">Follow-up date</label>
+                        <input type="date" name="follow_up_at" value="{{ old('follow_up_at', $enquiry->follow_up_at?->format('Y-m-d')) }}"
+                            class="mt-1 w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-200 text-sm">
+                        <p class="mt-1 text-[10px] text-gray-400">Optional reminder — due follow-ups surface on the dashboard.</p>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wide text-gray-500">Assign to</label>

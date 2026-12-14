@@ -22,6 +22,18 @@ class User extends Authenticatable
     use Notifiable;
     use TwoFactorAuthenticatable;
 
+    public const ROLE_SUPER_ADMIN = 'super_admin';
+    public const ROLE_ADMIN = 'admin';
+    public const ROLE_EDITOR = 'editor';
+    public const ROLE_VIEWER = 'viewer';
+
+    public const ROLES = [
+        self::ROLE_SUPER_ADMIN => 'Super Administrator',
+        self::ROLE_ADMIN => 'Website Administrator',
+        self::ROLE_EDITOR => 'Content Editor',
+        self::ROLE_VIEWER => 'Read-only Executive',
+    ];
+
     /**
      * The attributes that are mass assignable.
      *
@@ -64,21 +76,63 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'suspended_at' => 'datetime',
+            'last_login_at' => 'datetime',
         ];
+    }
+
+    public function isSuperAdmin(): bool
+    {
+        return $this->role === self::ROLE_SUPER_ADMIN;
     }
 
     public function isAdmin(): bool
     {
-        return $this->role === 'admin';
+        return in_array($this->role, [self::ROLE_ADMIN, self::ROLE_SUPER_ADMIN], true);
+    }
+
+    public function isSuspended(): bool
+    {
+        return $this->suspended_at !== null;
+    }
+
+    public function roleLabel(): string
+    {
+        return self::ROLES[$this->role] ?? ucfirst((string) $this->role);
     }
 
     public function canEditLegal(): bool
     {
-        return in_array($this->role, ['editor', 'admin'], true);
+        return in_array($this->role, [self::ROLE_EDITOR, self::ROLE_ADMIN, self::ROLE_SUPER_ADMIN], true);
     }
 
     public function canPublishLegal(): bool
     {
         return $this->isAdmin();
+    }
+
+    public function canManageUsers(): bool
+    {
+        return $this->isSuperAdmin();
+    }
+
+    public function canManageSettings(): bool
+    {
+        return $this->isSuperAdmin();
+    }
+
+    public function canViewAudit(): bool
+    {
+        return $this->isAdmin();
+    }
+
+    public function canManageEnquiries(): bool
+    {
+        return $this->isAdmin();
+    }
+
+    public function canViewDashboard(): bool
+    {
+        return ! $this->isSuspended();
     }
 }

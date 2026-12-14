@@ -62,6 +62,7 @@ class EnquiryAdminController extends Controller
             'status' => ['required', 'in:'.implode(',', PartnershipEnquiry::STATUSES)],
             'assigned_to' => ['nullable', 'exists:users,id'],
             'internal_notes' => ['nullable', 'string', 'max:5000'],
+            'follow_up_at' => ['nullable', 'date'],
         ]);
 
         if ($data['status'] !== 'new' && ! $enquiry->handled_at) {

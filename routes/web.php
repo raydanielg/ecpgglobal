@@ -1,5 +1,11 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminSearchController;
+use App\Http\Controllers\Admin\AnalyticsAdminController;
+use App\Http\Controllers\Admin\AuditAdminController;
+use App\Http\Controllers\Admin\BackupAdminController;
+use App\Http\Controllers\Admin\CommunicationsAdminController;
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EnquiryAdminController;
 use App\Http\Controllers\Admin\FooterNavController;
 use App\Http\Controllers\Admin\FooterSettingsController;
@@ -8,6 +14,9 @@ use App\Http\Controllers\Admin\LaunchCenterController;
 use App\Http\Controllers\Admin\LegalAdminController;
 use App\Http\Controllers\Admin\MediaLibraryController;
 use App\Http\Controllers\Admin\NewsletterAdminController;
+use App\Http\Controllers\Admin\SecurityAdminController;
+use App\Http\Controllers\Admin\SettingsAdminController;
+use App\Http\Controllers\Admin\UserAdminController;
 use App\Http\Controllers\IndexNowKeyController;
 use App\Http\Controllers\InsightController;
 use App\Http\Controllers\NewsletterController;
@@ -97,9 +106,37 @@ Route::middleware([
     config('jetstream.auth_session'),
     'verified',
 ])->group(function () {
-    Route::get('/dashboard', function () {
-        return view('dashboard');
-    })->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('dashboard/search', [AdminSearchController::class, 'index'])->name('dashboard.search');
+    Route::view('dashboard/pages', 'admin.pages.index')->name('dashboard.pages.index');
+    Route::get('dashboard/analytics', [AnalyticsAdminController::class, 'index'])->name('dashboard.analytics.index');
+    Route::get('dashboard/communications', [CommunicationsAdminController::class, 'index'])->name('dashboard.communications.index');
+
+    /*
+    |--------------------------------------------------------------------------
+    | Super Admin — Users, Security, Audit, Settings, Backups
+    |--------------------------------------------------------------------------
+    */
+    Route::middleware('can:manage-users')->group(function () {
+        Route::resource('dashboard/users', UserAdminController::class)->names('dashboard.users')->except('show');
+        Route::post('dashboard/users/{user}/suspend', [UserAdminController::class, 'suspend'])
+            ->middleware('password.confirm')->name('dashboard.users.suspend');
+        Route::post('dashboard/users/{user}/reactivate', [UserAdminController::class, 'reactivate'])->name('dashboard.users.reactivate');
+    });
+    Route::middleware('can:view-security')->group(function () {
+        Route::get('dashboard/security', [SecurityAdminController::class, 'index'])->name('dashboard.security.index');
+        Route::post('dashboard/security/{user}/revoke-sessions', [SecurityAdminController::class, 'revokeSessions'])->name('dashboard.security.revoke-sessions');
+    });
+    Route::get('dashboard/audit', [AuditAdminController::class, 'index'])->middleware('can:view-audit')->name('dashboard.audit.index');
+    Route::middleware('can:manage-settings')->group(function () {
+        Route::get('dashboard/settings', [SettingsAdminController::class, 'index'])->name('dashboard.settings.index');
+        Route::put('dashboard/settings', [SettingsAdminController::class, 'update'])->name('dashboard.settings.update');
+    });
+    Route::middleware('can:manage-backups')->group(function () {
+        Route::get('dashboard/backups', [BackupAdminController::class, 'index'])->name('dashboard.backups.index');
+        Route::post('dashboard/backups', [BackupAdminController::class, 'store'])->name('dashboard.backups.store');
+        Route::delete('dashboard/backups/{file}', [BackupAdminController::class, 'destroy'])->name('dashboard.backups.destroy');
+    });
 
     Route::resource('dashboard/insights', InsightAdminController::class)
         ->except('show')
