@@ -34,6 +34,8 @@ class AppServiceProvider extends ServiceProvider
 
         Gate::define('manage-legal', fn ($user) => $user->canEditLegal());
         Gate::define('publish-legal', fn ($user) => $user->canPublishLegal());
+        Gate::define('manage-media', fn ($user) => $user->canEditLegal());
+        Gate::define('manage-enquiries', fn ($user) => $user->isAdmin() || $user->role === 'enquiry_manager');
 
         // Keep the sitemap current whenever publishable content changes.
         $invalidate = fn () => SitemapBuilder::flushCache();

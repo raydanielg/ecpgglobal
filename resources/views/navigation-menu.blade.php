@@ -24,6 +24,12 @@
                     <x-nav-link href="{{ route('dashboard.footer.edit') }}" :active="request()->routeIs('dashboard.footer.*')">
                         {{ __('Footer') }}
                     </x-nav-link>
+                    <x-nav-link href="{{ route('dashboard.media.index') }}" :active="request()->routeIs('dashboard.media.*')">
+                        {{ __('Media') }}
+                    </x-nav-link>
+                    <x-nav-link href="{{ route('dashboard.enquiries.index') }}" :active="request()->routeIs('dashboard.enquiries.*')">
+                        {{ __('Enquiries') }}
+                    </x-nav-link>
                     <x-nav-link href="{{ route('dashboard.launch.index') }}" :active="request()->routeIs('dashboard.launch.*')">
                         {{ __('Launch Center') }}
                     </x-nav-link>
@@ -162,6 +168,12 @@
             </x-responsive-nav-link>
             <x-responsive-nav-link href="{{ route('dashboard.footer.edit') }}" :active="request()->routeIs('dashboard.footer.*')">
                 {{ __('Footer') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link href="{{ route('dashboard.media.index') }}" :active="request()->routeIs('dashboard.media.*')">
+                {{ __('Media') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link href="{{ route('dashboard.enquiries.index') }}" :active="request()->routeIs('dashboard.enquiries.*')">
+                {{ __('Enquiries') }}
             </x-responsive-nav-link>
             <x-responsive-nav-link href="{{ route('dashboard.launch.index') }}" :active="request()->routeIs('dashboard.launch.*')">
                 {{ __('Launch Center') }}

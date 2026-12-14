@@ -1,10 +1,12 @@
 <?php
 
+use App\Http\Controllers\Admin\EnquiryAdminController;
 use App\Http\Controllers\Admin\FooterNavController;
 use App\Http\Controllers\Admin\FooterSettingsController;
 use App\Http\Controllers\Admin\InsightAdminController;
 use App\Http\Controllers\Admin\LaunchCenterController;
 use App\Http\Controllers\Admin\LegalAdminController;
+use App\Http\Controllers\Admin\MediaLibraryController;
 use App\Http\Controllers\Admin\NewsletterAdminController;
 use App\Http\Controllers\IndexNowKeyController;
 use App\Http\Controllers\InsightController;
@@ -131,6 +133,18 @@ Route::middleware([
 
     Route::get('dashboard/footer/subscribers', [NewsletterAdminController::class, 'index'])->name('dashboard.footer.subscribers.index');
     Route::delete('dashboard/footer/subscribers/{subscriber}', [NewsletterAdminController::class, 'destroy'])->name('dashboard.footer.subscribers.destroy');
+
+    Route::get('dashboard/media', [MediaLibraryController::class, 'index'])->name('dashboard.media.index');
+    Route::get('dashboard/media/{asset}/edit', [MediaLibraryController::class, 'edit'])->name('dashboard.media.edit');
+    Route::put('dashboard/media/{asset}', [MediaLibraryController::class, 'update'])->name('dashboard.media.update');
+    Route::post('dashboard/media/{asset}/approve', [MediaLibraryController::class, 'approve'])->name('dashboard.media.approve');
+    Route::post('dashboard/media/{asset}/reject', [MediaLibraryController::class, 'reject'])->name('dashboard.media.reject');
+    Route::post('dashboard/media/{asset}/replace', [MediaLibraryController::class, 'replace'])->name('dashboard.media.replace');
+
+    Route::get('dashboard/enquiries', [EnquiryAdminController::class, 'index'])->name('dashboard.enquiries.index');
+    Route::get('dashboard/enquiries/export', [EnquiryAdminController::class, 'export'])->name('dashboard.enquiries.export');
+    Route::get('dashboard/enquiries/{enquiry}', [EnquiryAdminController::class, 'show'])->name('dashboard.enquiries.show');
+    Route::put('dashboard/enquiries/{enquiry}', [EnquiryAdminController::class, 'update'])->name('dashboard.enquiries.update');
 
     /*
     |--------------------------------------------------------------------------
