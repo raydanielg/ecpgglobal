@@ -5,3 +5,41 @@
 [x-cloak] {
     display: none;
 }
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(1rem);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-rise {
+    animation: rise 0.5s ease-out both;
+}
+
+@keyframes twinkle {
+    0%,
+    100% {
+        opacity: 0.1;
+        transform: scale(0.8);
+    }
+    50% {
+        opacity: 0.9;
+        transform: scale(1.2);
+    }
+}
+
+.animate-twinkle {
+    animation: twinkle 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-rise,
+    .animate-twinkle {
+        animation: none;
+    }
+}
