@@ -15,7 +15,7 @@
                         Independent gateway infrastructure for connected trade.
                     </h2>
                     <p class="mt-6 text-base leading-relaxed text-gray-600">
-                        ECPG GLOBAL is a specialized strategic trade infrastructure project conceived and initiated by Xerin Group Limited through its subsidiary, Xerin Logistics Limited. The initiative is designed to connect Africa with international e-commerce, courier and postal networks through specialized physical gateways, international collection and consolidation hubs, and integrated digital infrastructure.
+                        ECPG GLOBAL is a specialized strategic trade infrastructure project conceived and initiated by Xerin Group Limited through its subsidiary, Xerin Logistics Limited. The initiative is designed to connect Africa with international e-commerce, courier and postal networks through specialized physical gateways, international collection and consolidation hubs, and integrated digital infrastructure. Its purpose is to enable trade participants to collaborate and grow, not to capture partner customers.
                     </p>
                     <a href="https://www.xeringroup.com" target="_blank" rel="noopener" class="mt-8 inline-flex items-center gap-2 rounded-md border border-gray-200 px-5 py-3 text-sm font-semibold text-ecpg-navy transition-colors hover:border-ecpg-orange hover:text-ecpg-orange">
                         Visit Xerin Group

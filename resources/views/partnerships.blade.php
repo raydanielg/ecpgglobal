@@ -36,7 +36,7 @@ $flows = [
                     Your Customers. Our Infrastructure. Shared Growth.
                 </h2>
                 <p class="mt-5 max-w-3xl text-base leading-relaxed text-gray-600">
-                    ECPG GLOBAL is designed to connect trade participants through shared gateway processing, digital visibility and coordinated handovers without replacing partner customer relationships.
+                    ECPG GLOBAL exists to create the infrastructure environment where trade participants can do business, cooperate and grow together. It is not designed to take customers from partner companies; it protects partner relationships while improving the gateway systems around them.
                 </p>
 
                 <div class="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
@@ -54,6 +54,13 @@ $flows = [
                             </a>
                         </article>
                     @endforeach
+                </div>
+
+                <div class="reveal mt-10 rounded-lg bg-ecpg-navy p-6 text-white lg:p-8">
+                    <p class="font-mono text-xs uppercase tracking-[0.2em] text-ecpg-orange">Partner protection</p>
+                    <p class="mt-3 max-w-4xl text-sm leading-relaxed text-white/75">
+                        Cargo companies retain their customers. Airlines see better documented parcel flows. Governments and authorities keep their regulatory role. Marketplaces and sellers gain clearer access routes. Investors and technology partners engage with infrastructure, systems and scalable gateway development rather than a single cargo-service sales channel.
+                    </p>
                 </div>
             </div>
         </section>

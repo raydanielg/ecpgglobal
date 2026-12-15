@@ -24,10 +24,10 @@
             </h2>
 
             <p class="mt-6 text-base leading-relaxed text-gray-600">
-                ECPG GLOBAL is a specialized physical and digital trade infrastructure initiative focused on e-commerce, courier and postal mail.
+                ECPG GLOBAL is not positioned as a cargo carrier or an online shop. It is a specialized physical and digital trade infrastructure institution focused on e-commerce, courier and postal mail flows.
             </p>
             <p class="mt-4 text-base leading-relaxed text-gray-600">
-                It is designed to develop and operate gateways in Africa, connect strategic origin hubs globally and bring multiple trade participants into one coordinated ecosystem.
+                Its role is to develop, improve and operate gateway infrastructure that enables cargo companies, airlines, marketplaces, postal and courier networks, institutions, investors and end users to connect, collaborate and grow through one coordinated ecosystem.
             </p>
 
             <div class="mt-8 border-l-4 border-ecpg-orange pl-6">

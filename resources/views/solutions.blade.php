@@ -85,7 +85,7 @@ $workflow = [
                             From origin handover to authorized onward delivery.
                         </h2>
                         <p class="mt-5 text-base leading-relaxed text-gray-600">
-                            Each sector uses the same underlying gateway model: documented intake, consolidation, carrier transport, gateway processing, regulatory coordination and distribution through authorized partners.
+                            ECPG GLOBAL does not replace carriers, logistics companies or delivery providers. It provides the shared gateway environment around them: documented intake, consolidation, carrier transport, gateway processing, regulatory coordination and distribution through authorized partners.
                         </p>
                     </div>
                     <div class="reveal grid gap-3 sm:grid-cols-2">

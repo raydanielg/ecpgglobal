@@ -7,7 +7,7 @@ $copyrightName = $settings->get('footer.copyright_name', 'ECPG GLOBAL');
 $newsletterHeading = $settings->get('newsletter.heading', 'Stay Connected.');
 $newsletterDescription = $settings->get('newsletter.description', 'Receive corporate announcements, development updates and insights from ECPG GLOBAL.');
 $newsletterEnabled = $settings->get('newsletter.enabled', '1') !== '0';
-$corporateStatement = 'ECPG GLOBAL is an independent specialized trade infrastructure initiative focused on e-commerce, courier and postal gateway development.';
+$corporateStatement = 'ECPG GLOBAL is an independent specialized trade infrastructure initiative that builds, improves and operates gateway systems for e-commerce, courier and postal trade participants.';
 $socialLinks = array_filter([
     'facebook' => ['label' => 'Facebook', 'url' => $settings->get('social.facebook', 'https://www.facebook.com/ecpgglobal')],
     'instagram' => ['label' => 'Instagram', 'url' => $settings->get('social.instagram', 'https://www.instagram.com/ecpgglobal')],

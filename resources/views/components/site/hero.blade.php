@@ -32,11 +32,11 @@
             </p>
 
             <p class="mt-4 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
-                Physical infrastructure. Digital connectivity. A coordinated network for e-commerce, courier and postal trade participants.
+                We build, improve and operate the gateway infrastructure that helps cargo companies, airlines, marketplaces, postal operators, institutions and end users trade through one coordinated ecosystem.
             </p>
 
             <p class="mt-4 text-sm font-medium uppercase tracking-[0.16em] text-white/70">
-                One gateway. Global opportunities.
+                Not another cargo company. One platform for shared growth.
             </p>
             <p class="mt-2 text-sm text-white/60">
                 Starting in Tanzania. Connecting Africa. Reaching the World.
