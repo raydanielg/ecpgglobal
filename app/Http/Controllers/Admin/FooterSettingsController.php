@@ -28,7 +28,6 @@ class FooterSettingsController extends Controller
         'newsletter.enabled',
         'corporate.statement',
         'corporate.xerin_group_url',
-        'corporate.xerin_market_url',
         'social.facebook',
         'social.instagram',
         'social.tiktok',
@@ -58,7 +57,6 @@ class FooterSettingsController extends Controller
             'newsletter_enabled' => ['nullable', 'boolean'],
             'corporate_statement' => ['required', 'string', 'max:400'],
             'xerin_group_url' => ['nullable', 'url', 'max:255'],
-            'xerin_market_url' => ['nullable', 'url', 'max:255'],
             'social_facebook' => ['nullable', 'url', 'max:255'],
             'social_instagram' => ['nullable', 'url', 'max:255'],
             'social_tiktok' => ['nullable', 'url', 'max:255'],
@@ -79,7 +77,6 @@ class FooterSettingsController extends Controller
         SiteSetting::put('newsletter.enabled', $request->boolean('newsletter_enabled') ? '1' : '0');
         SiteSetting::put('corporate.statement', $validated['corporate_statement']);
         SiteSetting::put('corporate.xerin_group_url', $validated['xerin_group_url'] ?? '');
-        SiteSetting::put('corporate.xerin_market_url', $validated['xerin_market_url'] ?? '');
         SiteSetting::put('social.facebook', $validated['social_facebook'] ?? '');
         SiteSetting::put('social.instagram', $validated['social_instagram'] ?? '');
         SiteSetting::put('social.tiktok', $validated['social_tiktok'] ?? '');

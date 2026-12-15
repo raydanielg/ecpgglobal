@@ -61,7 +61,7 @@ You must not misuse this website. Prohibited conduct includes, without limitatio
 The ECPG GLOBAL name, logo, brand identity and all website content are the property of, or licensed to, Xerin Logistics Limited within Xerin Group Limited. They may not be reproduced or used without written permission. See our [Intellectual Property Policy](/intellectual-property).
 
 ## Third-Party Links
-This website may link to external websites operated by third parties, including companies within Xerin Group Limited such as [www.xeringroup.com](https://www.xeringroup.com) and [www.xerinmarket.com](https://www.xerinmarket.com). We do not control and are not responsible for third-party content or practices.
+This website may link to external websites operated by third parties, including the permitted About page reference to [www.xeringroup.com](https://www.xeringroup.com). We do not control and are not responsible for third-party content or practices.
 
 ## Accuracy of Information
 Descriptions of gateway infrastructure, logistics capabilities, digital systems and connectivity refer to proposed, planned or developing concepts unless expressly stated otherwise. They do not represent operational services currently available. See our [Disclaimer](/disclaimer).
@@ -381,7 +381,7 @@ TEXT,
 ECPG GLOBAL (E-Commerce, Courier and Postal Gateway) is a developing trade infrastructure initiative. Published information on this website describes corporate structure and governance principles; confidential internal arrangements are not disclosed here.
 
 ## Organisational Relationship
-Xerin Group Limited provides the corporate foundation and strategic direction for the initiative. Xerin Logistics Limited is the developing company responsible for shaping the gateway concept, building strategic partnerships and driving implementation. See [www.xeringroup.com](https://www.xeringroup.com) and [www.xerinmarket.com](https://www.xerinmarket.com).
+Xerin Group Limited provides the corporate foundation and strategic direction for the initiative. Xerin Logistics Limited is the developing company responsible for shaping the gateway concept, building strategic partnerships and driving implementation. The public About page includes the permitted Xerin Group reference.
 
 ## Corporate Accountability
 The initiative is developed under the oversight of the corporate group's leadership, with formal governance, compliance and reporting structures applied as the programme progresses from development into implementation.

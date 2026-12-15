@@ -48,28 +48,25 @@ class MediaAndEnquiriesTest extends TestCase
         $this->get('https://localhost/')->assertHeader('Strict-Transport-Security');
     }
 
-    public function test_homepage_renders_all_image_placements(): void
+    public function test_homepage_renders_master_brief_image_placements(): void
     {
         $html = $this->get('/')->assertOk()->getContent();
-        $placements = config('media.placements');
 
-        foreach ($placements as $placement => $meta) {
-            $this->assertStringContainsString($meta['file'], $html, "Missing {$placement}");
+        $placements = config('media.placements');
+        foreach (['home.hero', 'home.hero.mobile', 'solutions.03', 'solutions.04', 'solutions.05', 'infrastructure.concept'] as $placement) {
+            $this->assertStringContainsString($placements[$placement]['file'], $html, "Missing {$placement}");
         }
     }
 
-    public function test_solutions_page_renders_all_ten_service_images(): void
+    public function test_solutions_page_renders_three_core_sector_images(): void
     {
         $html = $this->get('/solutions')->assertOk()->getContent();
-        $placements = config('media.placements');
 
-        foreach ($placements as $placement => $meta) {
-            if (! str_starts_with($placement, 'solutions.')) {
-                continue;
-            }
-            $this->assertStringContainsString($meta['file'], $html, "Missing {$placement}");
+        $placements = config('media.placements');
+        foreach (['solutions.03', 'solutions.04', 'solutions.05'] as $placement) {
+            $this->assertStringContainsString($placements[$placement]['file'], $html, "Missing {$placement}");
         }
-        $this->assertEquals(10, substr_count($html, 'images/solutions/'));
+        $this->assertEquals(3, substr_count($html, 'images/solutions/'));
     }
 
     public function test_media_helper_falls_back_to_config_for_unapproved_asset(): void

@@ -7,11 +7,7 @@ $copyrightName = $settings->get('footer.copyright_name', 'ECPG GLOBAL');
 $newsletterHeading = $settings->get('newsletter.heading', 'Stay Connected.');
 $newsletterDescription = $settings->get('newsletter.description', 'Receive corporate announcements, development updates and insights from ECPG GLOBAL.');
 $newsletterEnabled = $settings->get('newsletter.enabled', '1') !== '0';
-$corporateStatement = $settings->get('corporate.statement', 'ECPG GLOBAL is a strategic initiative of Xerin Logistics Limited, within Xerin Group Limited.');
-$corporateLinks = array_filter([
-    'Xerin Group' => $settings->get('corporate.xerin_group_url', 'https://www.xeringroup.com'),
-    'Xerin Market' => $settings->get('corporate.xerin_market_url', 'https://www.xerinmarket.com'),
-]);
+$corporateStatement = 'ECPG GLOBAL is an independent specialized trade infrastructure initiative focused on e-commerce, courier and postal gateway development.';
 $socialLinks = array_filter([
     'facebook' => ['label' => 'Facebook', 'url' => $settings->get('social.facebook', 'https://www.facebook.com/ecpgglobal')],
     'instagram' => ['label' => 'Instagram', 'url' => $settings->get('social.instagram', 'https://www.instagram.com/ecpgglobal')],
@@ -183,19 +179,6 @@ $legalLinkClass = 'text-xs text-white/50 transition-colors hover:text-ecpg-orang
         <div class="flex flex-col gap-8 border-t border-white/10 py-8 lg:flex-row lg:items-center lg:justify-between">
             <div class="max-w-2xl">
                 <p class="text-sm leading-relaxed text-white/60">{{ $corporateStatement }}</p>
-                @if ($corporateLinks)
-                    <ul class="mt-3 flex flex-wrap gap-x-6 gap-y-2">
-                        @foreach ($corporateLinks as $label => $url)
-                            <li>
-                                <a href="{{ $url }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-sm font-medium text-ecpg-orange transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ecpg-orange">
-                                    {{ $label }}
-                                    <x-site.icon name="arrow-right" class="w-3.5 h-3.5" />
-                                    <span class="sr-only">(opens in new tab)</span>
-                                </a>
-                            </li>
-                        @endforeach
-                    </ul>
-                @endif
             </div>
 
             @if ($socialLinks)

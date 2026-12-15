@@ -121,11 +121,6 @@
                             <input id="xerin_group_url" name="xerin_group_url" type="url" value="{{ $get('xerin_group_url', $settings->get('corporate.xerin_group_url', '')) }}" class="{{ $input }}">
                             @error('xerin_group_url')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
                         </div>
-                        <div>
-                            <label for="xerin_market_url" class="{{ $label }}">Xerin Market URL</label>
-                            <input id="xerin_market_url" name="xerin_market_url" type="url" value="{{ $get('xerin_market_url', $settings->get('corporate.xerin_market_url', '')) }}" class="{{ $input }}">
-                            @error('xerin_market_url')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
-                        </div>
                     </div>
                 </div>
 

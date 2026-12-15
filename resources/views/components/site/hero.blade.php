@@ -24,7 +24,7 @@
             </span>
 
             <h1 class="mt-8 text-4xl font-medium leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
-                Building the Future of <span class="text-ecpg-orange">Global Trade</span> Connectivity.
+                The gateway to <span class="text-ecpg-orange">connected global trade</span>.
             </h1>
 
             <p class="mt-5 text-lg font-semibold tracking-wide text-ecpg-orange sm:text-xl">
@@ -32,30 +32,28 @@
             </p>
 
             <p class="mt-4 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
-                ECPG GLOBAL is developing an integrated physical and digital gateway
-                ecosystem designed to simplify cross-border e-commerce, courier and
-                postal logistics, connecting Africa with international markets.
+                Physical infrastructure. Digital connectivity. A coordinated network for e-commerce, courier and postal trade participants.
             </p>
 
             <p class="mt-4 text-sm font-medium uppercase tracking-[0.16em] text-white/70">
-                One Gateway. Global Opportunities.
+                One gateway. Global opportunities.
             </p>
             <p class="mt-2 text-sm text-white/60">
                 Starting in Tanzania. Connecting Africa. Reaching the World.
             </p>
             <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:gap-4">
                 <a
-                    href="/partnerships#contact"
+                    href="/opportunities#contact"
                     class="inline-flex items-center justify-center gap-2 rounded-md bg-ecpg-orange px-7 py-3.5 text-sm font-semibold text-white shadow-lg hover:bg-ecpg-orange-dark transition-colors"
                 >
-                    Explore Partnership Opportunities
+                    Explore opportunities
                     <x-site.icon name="arrow-right" class="w-4 h-4" />
                 </a>
                 <a
-                    href="/about"
+                    href="/opportunities#shipment-help"
                     class="inline-flex items-center justify-center gap-2 rounded-md border border-white/30 px-7 py-3.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
                 >
-                    Discover ECPG GLOBAL
+                    Get shipment help
                 </a>
             </div>
         </div>

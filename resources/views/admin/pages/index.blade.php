@@ -9,7 +9,7 @@
             ['name' => 'About', 'path' => '/about', 'module' => 'Media', 'manage' => route('dashboard.media.index')],
             ['name' => 'Solutions', 'path' => '/solutions', 'module' => 'Media', 'manage' => route('dashboard.media.index')],
             ['name' => 'Infrastructure', 'path' => '/infrastructure', 'module' => 'Media', 'manage' => route('dashboard.media.index')],
-            ['name' => 'Partnerships', 'path' => '/partnerships', 'module' => 'Media', 'manage' => route('dashboard.media.index')],
+            ['name' => 'Opportunities', 'path' => '/opportunities', 'module' => 'Media', 'manage' => route('dashboard.media.index')],
             ['name' => 'Contact', 'path' => '/contact', 'module' => 'Settings', 'manage' => route('dashboard.settings.index')],
             ['name' => 'Insights listing', 'path' => '/insights', 'module' => 'Insights CMS', 'manage' => route('dashboard.insights.index')],
             ['name' => 'Footer & Navigation', 'path' => 'site-wide', 'module' => 'Footer', 'manage' => route('dashboard.footer.edit')],

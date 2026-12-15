@@ -251,7 +251,8 @@ class AnalyticsStats
         $web = $this->webMetrics($start, $end);
         $partnerViews = AnalyticsEvent::where('event', 'page_view')
             ->whereBetween('created_at', [$start->utc(), $end->utc()])
-            ->where('path', 'like', '%partnership%')->distinct()->count('session_id');
+            ->where(fn ($q) => $q->where('path', 'like', '%opportunities%')->orWhere('path', 'like', '%partnership%'))
+            ->distinct()->count('session_id');
 
         return [
             ['label' => 'Website visitors', 'n' => $web['visitors']],

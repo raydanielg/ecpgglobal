@@ -4,10 +4,10 @@
             Let's Connect. Let's Build. Let's Transform Global Trade.
         </h2>
         <a
-            href="/partnerships#contact"
+            href="/opportunities#contact"
             class="mt-8 inline-flex items-center gap-2 rounded-md bg-ecpg-orange px-8 py-3.5 text-sm font-semibold text-white hover:bg-ecpg-orange-dark transition-colors"
         >
-            Start a Partnership Conversation
+            Request a discussion
             <x-site.icon name="arrow-right" class="w-4 h-4" />
         </a>
     </div>

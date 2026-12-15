@@ -4,7 +4,8 @@ $links = [
     ['label' => 'About', 'href' => '/about', 'match' => 'about'],
     ['label' => 'Solutions', 'href' => '/solutions', 'match' => 'solutions*'],
     ['label' => 'Infrastructure', 'href' => '/infrastructure', 'match' => 'infrastructure'],
-    ['label' => 'Partnerships', 'href' => '/partnerships', 'match' => 'partnerships'],
+    ['label' => 'Network', 'href' => '/network', 'match' => 'network'],
+    ['label' => 'Opportunities', 'href' => '/opportunities', 'match' => 'opportunities'],
     ['label' => 'Insights', 'href' => '/insights', 'match' => 'insights*'],
     ['label' => 'Contact', 'href' => '/contact', 'match' => 'contact'],
 ];
@@ -36,10 +37,10 @@ $links = [
 
         <div class="hidden lg:block">
             <a
-                href="/partnerships#contact"
+                href="/opportunities#contact"
                 class="inline-flex items-center gap-2 rounded-md bg-ecpg-orange px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-ecpg-orange-dark transition-colors"
             >
-                Explore Partnerships
+                Partner with us
                 <x-site.icon name="arrow-right" class="w-4 h-4" />
             </a>
         </div>
@@ -69,10 +70,10 @@ $links = [
                 </a>
             @endforeach
             <a
-                href="/partnerships#contact"
+                href="/opportunities#contact"
                 class="mt-3 flex items-center justify-center gap-2 rounded-md bg-ecpg-orange px-5 py-3 text-sm font-semibold text-white hover:bg-ecpg-orange-dark"
             >
-                Explore Partnerships
+                Partner with us
                 <x-site.icon name="arrow-right" class="w-4 h-4" />
             </a>
         </div>

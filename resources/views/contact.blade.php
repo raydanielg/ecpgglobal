@@ -33,10 +33,9 @@
                 </div>
                 <div class="reveal rounded-lg border border-gray-200 p-8">
                     <x-site.icon name="globe" class="w-7 h-7 text-ecpg-orange" />
-                    <h3 class="mt-4 text-base font-semibold text-ecpg-navy">Corporate Links</h3>
+                    <h3 class="mt-4 text-base font-semibold text-ecpg-navy">Public Enquiries</h3>
                     <p class="mt-2 text-sm leading-relaxed text-gray-600">
-                        <a href="https://www.xeringroup.com" target="_blank" rel="noopener" class="hover:text-ecpg-orange">www.xeringroup.com</a><br>
-                        <a href="https://www.xerinmarket.com" target="_blank" rel="noopener" class="hover:text-ecpg-orange">www.xerinmarket.com</a>
+                        For partnership, institutional, supplier and shipment-help enquiries, use the form below so your request can be routed to the right queue.
                     </p>
                 </div>
             </div>

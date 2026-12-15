@@ -1,32 +1,33 @@
 @php
-$challenges = [
-    ['icon' => 'route', 'title' => 'Fragmented Cross-Border Logistics', 'text' => 'Shipments move through disconnected carriers, agents and checkpoints, adding cost, delay and uncertainty to every trade lane.'],
-    ['icon' => 'package', 'title' => 'Limited Parcel Processing Infrastructure', 'text' => 'Few facilities are purpose-built for high-volume e-commerce and courier parcel sorting, screening and clearance.'],
-    ['icon' => 'file-text', 'title' => 'Manual Documentation', 'text' => 'Paper-based processes and siloed platforms slow clearance and introduce errors across the trade chain.'],
-    ['icon' => 'cpu', 'title' => 'Disconnected Systems', 'text' => 'Carriers, customs and marketplaces operate on systems that do not talk to each other.'],
-    ['icon' => 'eye-off', 'title' => 'Limited Shipment Visibility', 'text' => 'Businesses and consumers lack reliable end-to-end tracking across international courier and postal flows.'],
-    ['icon' => 'globe', 'title' => 'Complex International Market Access', 'text' => 'Regional businesses face significant friction reaching global marketplaces, carriers and customers.'],
+$pillars = [
+    ['icon' => 'warehouse', 'title' => 'Infrastructure Development', 'text' => 'Specialized airport gateway facilities for receiving, sorting, screening and onward dispatch of parcels, courier shipments and postal mail.'],
+    ['icon' => 'layers', 'title' => 'Gateway Operations & Management', 'text' => 'Coordinated physical handling, processing, handovers and authorized distribution through transparent gateway operations.'],
+    ['icon' => 'boxes', 'title' => 'International Collection & Consolidation', 'text' => 'Strategic origin hubs designed to receive, register and consolidate shipments from international markets.'],
+    ['icon' => 'cpu', 'title' => 'Digital Trade Infrastructure', 'text' => 'Interoperable workflows connecting marketplaces, carriers, gateway operators, authorities and delivery providers.'],
 ];
 @endphp
 
-<section class="bg-gray-50 py-24 lg:py-32">
+<section id="pillars" class="scroll-mt-24 bg-gray-50 py-24 lg:py-32">
     <div class="mx-auto max-w-7xl px-6 lg:px-8">
         <div class="max-w-2xl">
-            <p class="font-mono text-xs uppercase tracking-[0.2em] text-ecpg-orange">The Challenge</p>
+            <p class="font-mono text-xs uppercase tracking-[0.2em] text-ecpg-orange">Four pillars</p>
             <h2 class="mt-4 text-3xl font-medium leading-tight tracking-tight text-ecpg-navy sm:text-4xl">
-                Transforming the Way Global Trade Connects.
+                One integrated ecosystem.
             </h2>
+            <p class="mt-4 text-base leading-relaxed text-gray-600">
+                Each audience connects to the same shared foundation: physical infrastructure, coordinated operations, collection hubs and digital trade systems.
+            </p>
         </div>
 
-        <div class="mt-14 grid gap-px overflow-hidden rounded-lg border border-gray-200 bg-gray-200 sm:grid-cols-2 lg:grid-cols-3">
-            @foreach ($challenges as $c)
-                <div class="group bg-white p-8 transition-colors hover:bg-ecpg-navy">
-                    <x-site.icon :name="$c['icon']" class="w-7 h-7 text-ecpg-orange" />
-                    <h3 class="mt-5 text-base font-semibold text-ecpg-navy group-hover:text-white">
-                        {{ $c['title'] }}
+        <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            @foreach ($pillars as $pillar)
+                <div class="group rounded-lg border border-gray-200 bg-white p-8 transition-colors hover:border-ecpg-orange hover:shadow-md">
+                    <x-site.icon :name="$pillar['icon']" class="w-7 h-7 text-ecpg-orange" />
+                    <h3 class="mt-5 text-base font-semibold text-ecpg-navy">
+                        {{ $pillar['title'] }}
                     </h3>
-                    <p class="mt-2 text-sm leading-relaxed text-gray-600 group-hover:text-white/70">
-                        {{ $c['text'] }}
+                    <p class="mt-2 text-sm leading-relaxed text-gray-600">
+                        {{ $pillar['text'] }}
                     </p>
                 </div>
             @endforeach

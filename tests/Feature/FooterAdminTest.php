@@ -44,9 +44,8 @@ class FooterAdminTest extends TestCase
             'contact_phone_tel' => '+255747007587',
             'newsletter_heading' => 'Stay Connected.',
             'newsletter_description' => 'Corporate updates.',
-            'corporate_statement' => 'A Xerin Logistics initiative.',
+            'corporate_statement' => 'Independent ECPG GLOBAL footer statement.',
             'xerin_group_url' => 'https://www.xeringroup.com',
-            'xerin_market_url' => 'https://www.xerinmarket.com',
         ]);
 
         $response->assertRedirect();

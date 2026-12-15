@@ -35,7 +35,9 @@ Route::view('/', 'welcome')->name('home');
 Route::view('/about', 'about')->name('about');
 Route::view('/solutions', 'solutions')->name('solutions');
 Route::view('/infrastructure', 'infrastructure')->name('infrastructure');
-Route::view('/partnerships', 'partnerships')->name('partnerships');
+Route::view('/network', 'network')->name('network');
+Route::view('/opportunities', 'partnerships')->name('opportunities');
+Route::redirect('/partnerships', '/opportunities', 301)->name('partnerships');
 Route::view('/contact', 'contact')->name('contact');
 
 /*
