@@ -20,40 +20,36 @@
         <div class="max-w-2xl">
             <span class="inline-flex max-w-full items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white/90 backdrop-blur">
                 <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-ecpg-orange"></span>
-                <span class="min-w-0 leading-snug">E-Commerce, Courier and Postal Gateway</span>
+                <span class="min-w-0 leading-snug">ECPG GLOBAL — Simplify Cross-Border Trade</span>
             </span>
 
             <h1 class="mt-8 text-4xl font-medium leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
-                The gateway to <span class="text-ecpg-orange">connected global trade</span>.
+                Specialized Gateways for <span class="text-ecpg-orange">E-Commerce, Courier &amp; Postal Mail</span>.
             </h1>
 
-            <p class="mt-5 text-lg font-semibold tracking-wide text-ecpg-orange sm:text-xl">
-                Simplify Cross-Border Trade.
+            <p class="mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
+                ECPG GLOBAL develops, upgrades and operates physical and digital infrastructure
+                to facilitate cross-border e-commerce, courier and postal trade,
+                connecting Africa with global markets.
             </p>
 
-            <p class="mt-4 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
-                We build, improve and operate the gateway infrastructure that helps cargo companies, airlines, marketplaces, postal operators, institutions and end users trade through one coordinated ecosystem.
+            <p class="mt-5 text-sm font-medium uppercase tracking-[0.16em] text-white/60">
+                Starting in Tanzania. Reaching the World.
             </p>
 
-            <p class="mt-4 text-sm font-medium uppercase tracking-[0.16em] text-white/70">
-                Not another cargo company. One platform for shared growth.
-            </p>
-            <p class="mt-2 text-sm text-white/60">
-                Starting in Tanzania. Connecting Africa. Reaching the World.
-            </p>
             <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:gap-4">
                 <a
-                    href="/opportunities#contact"
+                    href="/contact#service-enquiry"
                     class="inline-flex items-center justify-center gap-2 rounded-md bg-ecpg-orange px-7 py-3.5 text-sm font-semibold text-white shadow-lg hover:bg-ecpg-orange-dark transition-colors"
                 >
-                    Explore opportunities
+                    Access Our Services
                     <x-site.icon name="arrow-right" class="w-4 h-4" />
                 </a>
                 <a
-                    href="/opportunities#shipment-help"
+                    href="/opportunities#contact"
                     class="inline-flex items-center justify-center gap-2 rounded-md border border-white/30 px-7 py-3.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
                 >
-                    Get shipment help
+                    Partner With Us
                 </a>
             </div>
         </div>

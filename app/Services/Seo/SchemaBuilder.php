@@ -60,19 +60,6 @@ class SchemaBuilder
             ]];
         }
 
-        // Approved parent/initiative relationship:
-        // ECPG GLOBAL → initiative of Xerin Logistics Limited → within Xerin Group Limited.
-        $xerinGroupUrl = SiteSetting::value('corporate.xerin_group_url');
-        $org['parentOrganization'] = [
-            '@type' => 'Organization',
-            'name' => 'Xerin Logistics Limited',
-            'parentOrganization' => array_filter([
-                '@type' => 'Organization',
-                'name' => 'Xerin Group Limited',
-                'url' => $xerinGroupUrl ?: null,
-            ]),
-        ];
-
         return $org;
     }
 

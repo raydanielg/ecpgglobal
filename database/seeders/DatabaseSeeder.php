@@ -23,6 +23,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $this->call(FooterSeeder::class);
+        $this->call(NetworkLocationSeeder::class);
         $this->call(PolicySeeder::class);
         $this->call(AdminUserSeeder::class);
         $this->call(SeoSeeder::class);

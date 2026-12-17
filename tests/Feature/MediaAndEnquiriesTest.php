@@ -74,7 +74,7 @@ class MediaAndEnquiriesTest extends TestCase
         MediaAsset::where('placement', 'home.hero')->update(['status' => MediaAsset::STATUS_REJECTED]);
 
         $this->assertStringContainsString(
-            'images/homepage/01-homepage-hero.webp',
+            config('media.placements')['home.hero']['file'],
             Media::src('home.hero')
         );
     }

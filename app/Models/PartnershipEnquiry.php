@@ -7,13 +7,21 @@ use Illuminate\Database\Eloquent\Model;
 class PartnershipEnquiry extends Model
 {
     public const STATUS_NEW = 'new';
+
     public const STATUS_REVIEW = 'under_review';
+
     public const STATUS_CONTACTED = 'contacted';
+
     public const STATUS_FOLLOW_UP = 'follow_up';
+
     public const STATUS_DISCUSSION = 'in_discussion';
+
     public const STATUS_COMPLETED = 'completed';
+
     public const STATUS_ARCHIVED = 'archived';
+
     public const STATUS_IN_PROGRESS = 'in_progress';
+
     public const STATUS_CLOSED = 'closed';
 
     public const STATUSES = [
@@ -45,6 +53,10 @@ class PartnershipEnquiry extends Model
         'company_name',
         'country',
         'position',
+        'stakeholder_type',
+        'shipment_origin',
+        'shipment_destination',
+        'shipment_type',
         'email',
         'phone',
         'interest',

@@ -18,11 +18,12 @@ class SitemapBuilder
      */
     private const STATIC_PAGES = [
         '/' => ['Home', 'weekly', '1.0'],
-        '/about' => ['About ECPG', 'monthly', '0.8'],
-        '/solutions' => ['Our Solutions', 'monthly', '0.8'],
+        '/about' => ['About Us', 'monthly', '0.8'],
+        '/business' => ['Our Business', 'monthly', '0.8'],
+        '/solutions' => ['Industries We Serve', 'monthly', '0.8'],
         '/infrastructure' => ['Infrastructure', 'monthly', '0.8'],
-        '/network' => ['Network', 'monthly', '0.8'],
-        '/opportunities' => ['Opportunities', 'monthly', '0.8'],
+        '/network' => ['Our Global Network', 'monthly', '0.8'],
+        '/opportunities' => ['Partnerships', 'monthly', '0.8'],
         '/insights' => ['News & Insights', 'weekly', '0.6'],
         '/contact' => ['Contact', 'yearly', '0.6'],
         '/legal' => ['Legal & Policies', 'yearly', '0.3'],

@@ -40,31 +40,28 @@ class FooterSeeder extends Seeder
         $groups = [
             'About ECPG' => [
                 ['Who We Are', '/about#who-we-are'],
-                ['Our Vision & Mission', '/about#vision'],
-                ['Leadership', '/about#leadership'],
-                ['Corporate Structure', '/about#structure'],
-                ['Infrastructure Vision', '/infrastructure'],
+                ['Purpose, Vision & Mission', '/about#purpose'],
+                ['Core Values', '/about#values'],
+                ['Infrastructure', '/infrastructure'],
             ],
-            'Our Solutions' => [
-                ['Airport Gateway Infrastructure', '/solutions#airport-gateway-infrastructure'],
+            'Industries We Serve' => [
                 ['Cross-Border E-Commerce', '/solutions#cross-border-ecommerce'],
                 ['Courier & Express', '/solutions#courier-express'],
-                ['Postal & EMS Integration', '/solutions#postal-ems-integration'],
-                ['Digital Gateway Technology', '/solutions#digital-gateway-technology'],
-                ['Cargo Processing', '/solutions#cargo-processing'],
+                ['Postal Mail & EMS', '/solutions#postal-ems-integration'],
+                ['Our Business', '/business'],
             ],
-            'Opportunities' => [
-                ['Cargo & Logistics', '/opportunities#cargo-logistics-companies'],
-                ['Airlines & Cargo', '/opportunities#airlines-cargo-operators'],
-                ['Marketplaces & Sellers', '/opportunities#e-commerce-marketplaces-sellers'],
-                ['Shipment Help', '/opportunities#shipment-help'],
-                ['Request a Discussion', '/opportunities#contact'],
+            'Network & Partnerships' => [
+                ['Our Global Network', '/network'],
+                ['Marketplaces & Sellers', '/opportunities#marketplaces-sellers'],
+                ['Courier Networks', '/opportunities#courier-express-operators'],
+                ['Airline Connectivity', '/opportunities#airlines-air-cargo'],
+                ['Institutional Engagement', '/opportunities#governments-airports'],
+                ['Partner With Us', '/opportunities#contact'],
             ],
-            'Corporate Resources' => [
-                ['Corporate Profile', '/about'],
-                ['Publications', '/insights'],
+            'Resources' => [
                 ['News & Insights', '/insights'],
-                ['Media Centre', '/insights?category=announcement'],
+                ['Access Our Services', '/contact#service-enquiry'],
+                ['Get Shipment Help', '/contact#service-enquiry'],
                 ['Contact Us', '/contact'],
             ],
         ];

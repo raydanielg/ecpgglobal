@@ -1,10 +1,22 @@
-<x-site-layout title="About ECPG GLOBAL | ECPG GLOBAL" description="ECPG GLOBAL is a specialized strategic trade infrastructure project connecting Africa with international e-commerce, courier and postal networks.">
+@php
+$values = [
+    ['title' => 'Neutrality', 'text' => 'Fair, structured access and respect for each partner\u2019s customer relationships.'],
+    ['title' => 'Integrity', 'text' => 'Transparency, accountability and responsible business conduct.'],
+    ['title' => 'Innovation', 'text' => 'Technology and continuous improvement in trade infrastructure.'],
+    ['title' => 'Partnership', 'text' => 'Collaborative growth with qualified public and private partners.'],
+    ['title' => 'Operational Excellence', 'text' => 'Reliable, efficient and secure gateway processes.'],
+    ['title' => 'Sustainability', 'text' => 'Responsible, scalable infrastructure and long-term value.'],
+    ['title' => 'Customer Centricity', 'text' => 'Practical value for businesses, partners and consumers.'],
+];
+@endphp
+
+<x-site-layout title="About Us | ECPG GLOBAL" description="ECPG GLOBAL is a specialized trade infrastructure initiative for e-commerce, courier and postal mail — neutral, rules-based gateway access for qualified partners.">
     <x-site.navbar />
 
     <main>
         <x-site.page-hero
-            title="About ECPG GLOBAL"
-            subtitle="A specialized strategic trade infrastructure project connecting Africa with international markets."
+            title="About Us"
+            subtitle="Purpose, mission, vision and values behind the ECPG GLOBAL project brand."
         />
 
         <section id="who-we-are" class="scroll-mt-24 bg-white py-20 lg:py-28">
@@ -12,16 +24,14 @@
                 <div class="reveal">
                     <p class="font-mono text-xs uppercase tracking-[0.2em] text-ecpg-orange">Who We Are</p>
                     <h2 class="mt-4 text-3xl font-medium leading-tight tracking-tight text-ecpg-navy sm:text-4xl">
-                        Independent gateway infrastructure for connected trade.
+                        A specialized trade infrastructure initiative.
                     </h2>
                     <p class="mt-6 text-base leading-relaxed text-gray-600">
-                        ECPG GLOBAL is a specialized strategic trade infrastructure project conceived and initiated by Xerin Group Limited through its subsidiary, Xerin Logistics Limited. The initiative is designed to connect Africa with international e-commerce, courier and postal networks through specialized physical gateways, international collection and consolidation hubs, and integrated digital infrastructure. Its purpose is to enable trade participants to collaborate and grow, not to capture partner customers.
+                        ECPG GLOBAL is a specialized trade infrastructure initiative designed to address
+                        fragmented shipment handovers, limited infrastructure access and barriers to
+                        cross-border commerce. Our approach is to provide neutral, rules-based access
+                        while respecting each partner&rsquo;s customer relationships and responsibilities.
                     </p>
-                    <a href="https://www.xeringroup.com" target="_blank" rel="noopener" class="mt-8 inline-flex items-center gap-2 rounded-md border border-gray-200 px-5 py-3 text-sm font-semibold text-ecpg-navy transition-colors hover:border-ecpg-orange hover:text-ecpg-orange">
-                        Visit Xerin Group
-                        <x-site.icon name="arrow-right" class="w-4 h-4" />
-                        <span class="sr-only">(opens in new tab)</span>
-                    </a>
                 </div>
                 <div class="reveal overflow-hidden rounded-lg">
                     <img src="{{ asset('brand/airport-apron.jpg') }}" alt="Aerial view of an airport apron with aircraft" class="aspect-[4/3] w-full object-cover" loading="lazy">
@@ -29,46 +39,48 @@
             </div>
         </section>
 
-        <section id="vision" class="scroll-mt-24 bg-gray-50 py-20 lg:py-28">
-            <div class="mx-auto grid max-w-7xl gap-6 px-6 lg:grid-cols-2 lg:px-8">
-                <div class="reveal rounded-lg border border-gray-200 bg-white p-8">
-                    <p class="font-mono text-xs uppercase tracking-[0.2em] text-ecpg-orange">Vision</p>
-                    <h3 class="mt-4 text-xl font-semibold text-ecpg-navy">Our Vision</h3>
-                    <p class="mt-3 text-sm leading-relaxed text-gray-600">
-                        To build a globally connected network of specialized trade gateways serving African and international markets.
-                    </p>
-                </div>
-                <div class="reveal rounded-lg border border-gray-200 bg-white p-8">
-                    <p class="font-mono text-xs uppercase tracking-[0.2em] text-ecpg-orange">Mission</p>
-                    <h3 class="mt-4 text-xl font-semibold text-ecpg-navy">Our Mission</h3>
-                    <p class="mt-3 text-sm leading-relaxed text-gray-600">
-                        To simplify cross-border trade by connecting physical infrastructure, digital systems and participants through transparent, efficient gateway processes.
-                    </p>
+        <section id="purpose" class="scroll-mt-24 bg-gray-50 py-20 lg:py-28">
+            <div class="mx-auto max-w-7xl px-6 lg:px-8">
+                <div class="grid gap-6 lg:grid-cols-3">
+                    <div class="reveal rounded-lg border border-gray-200 bg-white p-8">
+                        <p class="font-mono text-xs uppercase tracking-[0.2em] text-ecpg-orange">Our Purpose</p>
+                        <p class="mt-4 text-base leading-relaxed text-ecpg-navy">
+                            To remove barriers to cross-border commerce and make international trade
+                            more accessible, efficient and connected.
+                        </p>
+                    </div>
+                    <div class="reveal rounded-lg border border-gray-200 bg-white p-8">
+                        <p class="font-mono text-xs uppercase tracking-[0.2em] text-ecpg-orange">Our Vision</p>
+                        <p class="mt-4 text-base leading-relaxed text-ecpg-navy">
+                            To become a leading global network of specialized trade gateways connecting
+                            African markets with the world.
+                        </p>
+                    </div>
+                    <div class="reveal rounded-lg border border-gray-200 bg-white p-8">
+                        <p class="font-mono text-xs uppercase tracking-[0.2em] text-ecpg-orange">Our Mission</p>
+                        <p class="mt-4 text-base leading-relaxed text-ecpg-navy">
+                            To improve trade infrastructure, operational efficiency and digital connectivity
+                            so qualified partners can serve international markets more effectively.
+                        </p>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section id="neutral-access" class="scroll-mt-24 bg-white py-20 lg:py-28">
+        <section id="values" class="scroll-mt-24 bg-white py-20 lg:py-28">
             <div class="mx-auto max-w-7xl px-6 lg:px-8">
-                <div class="reveal rounded-lg bg-ecpg-navy p-8 text-white lg:p-12">
-                    <p class="font-mono text-xs uppercase tracking-[0.2em] text-ecpg-orange">Neutral access principles</p>
-                    <h2 class="mt-4 text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
-                        Designed for partners, not to replace them.
-                    </h2>
-                    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                        @foreach ([
-                            'Partner-generated customers remain with their referring company.',
-                            'Confidential partner information is protected and access is restricted.',
-                            'Participation criteria and service responsibilities should be transparent.',
-                            'Customer data sharing requires consent and appropriate handling controls.',
-                            'Gateway access is intended to be fair, structured and rules-based.',
-                            'Formal commitments remain subject to management and legal approval.',
-                        ] as $principle)
-                            <div class="rounded-md border border-white/10 bg-white/5 p-4 text-sm leading-relaxed text-white/75">
-                                {{ $principle }}
-                            </div>
-                        @endforeach
-                    </div>
+                <p class="font-mono text-xs uppercase tracking-[0.2em] text-ecpg-orange">Our Core Values</p>
+                <h2 class="mt-4 max-w-2xl text-3xl font-medium leading-tight tracking-tight text-ecpg-navy sm:text-4xl">
+                    Principles that guide every engagement.
+                </h2>
+
+                <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                    @foreach ($values as $value)
+                        <div class="reveal rounded-md border border-gray-200 bg-gray-50 p-6">
+                            <h3 class="text-base font-semibold text-ecpg-navy">{{ $value['title'] }}</h3>
+                            <p class="mt-2 text-sm leading-relaxed text-gray-600">{{ $value['text'] }}</p>
+                        </div>
+                    @endforeach
                 </div>
             </div>
         </section>

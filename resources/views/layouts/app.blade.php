@@ -36,6 +36,7 @@
             'Website' => [
                 ['label' => 'Website CMS', 'route' => 'dashboard.pages.index', 'match' => 'dashboard.pages.*', 'icon' => 'globe'],
                 ['label' => 'Insights', 'route' => 'dashboard.insights.index', 'match' => 'dashboard.insights.*', 'icon' => 'file-text'],
+                ['label' => 'Global Network', 'route' => 'dashboard.network.index', 'match' => 'dashboard.network.*', 'icon' => 'map-pin'],
                 ['label' => 'Media Library', 'route' => 'dashboard.media.index', 'match' => 'dashboard.media.*', 'icon' => 'image'],
                 ['label' => 'Footer & Nav', 'route' => 'dashboard.footer.edit', 'match' => 'dashboard.footer.*', 'icon' => 'layers'],
             ],

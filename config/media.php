@@ -18,20 +18,20 @@
 return [
     'placements' => [
         'home.hero' => [
-            'file' => 'images/homepage/01-homepage-hero.webp',
-            'alt' => 'Unbranded cargo freighter being loaded with palletised freight on an airport apron at sunrise, cargo terminal behind',
-            'width' => 1672,
-            'height' => 941,
+            'file' => 'images/solutions/08-sorting-automation.webp',
+            'alt' => 'Parcels passing through an automated scanning tunnel on a sorting conveyor line inside a specialized gateway facility',
+            'width' => 1200,
+            'height' => 675,
             'label' => 'Homepage Hero',
-            'original' => 'images/originals/Sunrise Cargo Loading on the Airport Apron.png',
+            'original' => 'images/originals/Warehouse Conveyor Sorting Line.png',
         ],
         'home.hero.mobile' => [
-            'file' => 'images/homepage/01-homepage-hero-mobile.webp',
-            'alt' => 'Unbranded cargo freighter being loaded on an airport apron at sunrise',
-            'width' => 900,
-            'height' => 762,
+            'file' => 'images/solutions/08-sorting-automation.webp',
+            'alt' => 'Parcels on an automated sorting conveyor inside a specialized gateway facility',
+            'width' => 1200,
+            'height' => 675,
             'label' => 'Homepage Hero (mobile crop)',
-            'original' => 'images/originals/Sunrise Cargo Loading on the Airport Apron.png',
+            'original' => 'images/originals/Warehouse Conveyor Sorting Line.png',
         ],
         'infrastructure.concept' => [
             'file' => 'images/infrastructure/02-infrastructure-concept.webp',

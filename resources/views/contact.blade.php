@@ -1,10 +1,10 @@
-<x-site-layout title="Contact | ECPG GLOBAL" description="Contact the ECPG GLOBAL corporate office in Dar es Salaam, Tanzania.">
+<x-site-layout title="Contact | ECPG GLOBAL" description="Contact the ECPG GLOBAL team for commercial partnerships, institutional engagement, technology integration or shipment-related enquiries.">
     <x-site.navbar />
 
     <main>
         <x-site.page-hero
-            title="Contact Us"
-            subtitle="Connect with the ECPG GLOBAL team for partnership and collaboration enquiries."
+            title="Let&rsquo;s Connect."
+            subtitle="For commercial partnerships, institutional engagement, technology integration or gateway development, contact our team. For shipment-related enquiries, use Access Our Services or the individual enquiry route until the operating portal is live."
         />
 
         <section class="bg-white py-20 lg:py-28">
@@ -32,19 +32,24 @@
                     </p>
                 </div>
                 <div class="reveal rounded-lg border border-gray-200 p-8">
-                    <x-site.icon name="globe" class="w-7 h-7 text-ecpg-orange" />
-                    <h3 class="mt-4 text-base font-semibold text-ecpg-navy">Public Enquiries</h3>
+                    <x-site.icon name="layers" class="w-7 h-7 text-ecpg-orange" />
+                    <h3 class="mt-4 text-base font-semibold text-ecpg-navy">Enquiry Routes</h3>
                     <p class="mt-2 text-sm leading-relaxed text-gray-600">
-                        For partnership, institutional, supplier and shipment-help enquiries, use the form below so your request can be routed to the right queue.
+                        Corporate &amp; institutional enquiries use the first form below; individual
+                        shipment enquiries use the service enquiry form.
                     </p>
                 </div>
             </div>
         </section>
 
-        <x-site.enquiry-form
-            title="Send Us a Message."
-            subtitle="Whether it's a partnership, collaboration or general enquiry — we'd like to hear from you."
-        />
+        <div id="corporate-enquiry" class="scroll-mt-24">
+            <x-site.enquiry-form
+                title="Corporate & Institutional Enquiries."
+                subtitle="Commercial partnerships, institutional engagement, technology integration or gateway development — tell us your stakeholder type and area of interest."
+            />
+        </div>
+
+        <x-site.service-enquiry-form />
     </main>
 
     <x-site.footer />

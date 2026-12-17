@@ -1,20 +1,20 @@
 @php
 $sectors = [
-    ['icon' => 'shopping-bag', 'img' => 'solutions.03', 'slug' => 'cross-border-ecommerce', 'title' => 'Cross-Border E-Commerce', 'text' => 'Marketplace and seller parcels connected to origin hubs, gateway processing and authorized delivery networks.'],
-    ['icon' => 'zap', 'img' => 'solutions.04', 'slug' => 'courier-express', 'title' => 'Courier & Express', 'text' => 'Documented handovers, sorting, visibility and coordinated dispatch for time-sensitive courier flows.'],
-    ['icon' => 'mail', 'img' => 'solutions.05', 'slug' => 'postal-ems-integration', 'title' => 'Postal Mail & EMS', 'text' => 'Postal and EMS flows using shared processing infrastructure and authorized onward delivery partners.'],
+    ['icon' => 'shopping-bag', 'img' => 'solutions.03', 'slug' => 'cross-border-ecommerce', 'title' => 'Cross-Border E-Commerce', 'text' => 'Marketplace and seller parcels: coordinated origin collection, consolidated shipment flows, fulfilment handovers and returns support where approved.'],
+    ['icon' => 'zap', 'img' => 'solutions.04', 'slug' => 'courier-express', 'title' => 'Courier & Express', 'text' => 'Time-sensitive parcels and documents: prioritized processing, documented handovers and prompt onward dispatch.'],
+    ['icon' => 'mail', 'img' => 'solutions.05', 'slug' => 'postal-ems-integration', 'title' => 'Postal Mail & EMS', 'text' => 'Postal and express mail: documented handling, mail sorting and authorized handover to designated postal and delivery operators.'],
 ];
 @endphp
 
-<section id="solutions" class="scroll-mt-24 bg-white py-24 lg:py-32">
+<section id="industries" class="scroll-mt-24 bg-white py-24 lg:py-32">
     <div class="mx-auto max-w-7xl px-6 lg:px-8">
         <div class="max-w-2xl">
-            <p class="font-mono text-xs uppercase tracking-[0.2em] text-ecpg-orange">Three core trade sectors</p>
+            <p class="font-mono text-xs uppercase tracking-[0.2em] text-ecpg-orange">Industries We Serve</p>
             <h2 class="mt-4 text-3xl font-medium leading-tight tracking-tight text-ecpg-navy sm:text-4xl">
-                Built for e-commerce, courier and postal flows.
+                Three specialized trade sectors.
             </h2>
             <p class="mt-4 text-base leading-relaxed text-gray-600">
-                The sectors use the same shared gateway pillars rather than separate, unrelated freight services.
+                Three distinct shipment categories, each with its own processing and service requirements.
             </p>
         </div>
 
@@ -37,6 +37,13 @@ $sectors = [
                     </div>
                 </a>
             @endforeach
+        </div>
+
+        <div class="mt-10">
+            <a href="/solutions" class="inline-flex items-center gap-2 text-sm font-semibold text-ecpg-orange hover:text-ecpg-orange-dark transition-colors">
+                Explore Our Solutions
+                <x-site.icon name="arrow-right" class="w-4 h-4" />
+            </a>
         </div>
     </div>
 </section>

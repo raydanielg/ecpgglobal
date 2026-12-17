@@ -1,11 +1,11 @@
 @php
 $links = [
-    ['label' => 'Home', 'href' => '/', 'match' => '/'],
-    ['label' => 'About', 'href' => '/about', 'match' => 'about'],
-    ['label' => 'Solutions', 'href' => '/solutions', 'match' => 'solutions*'],
+    ['label' => 'About Us', 'href' => '/about', 'match' => 'about'],
+    ['label' => 'Our Business', 'href' => '/business', 'match' => 'business'],
+    ['label' => 'Industries', 'href' => '/solutions', 'match' => 'solutions*'],
     ['label' => 'Infrastructure', 'href' => '/infrastructure', 'match' => 'infrastructure'],
-    ['label' => 'Network', 'href' => '/network', 'match' => 'network'],
-    ['label' => 'Opportunities', 'href' => '/opportunities', 'match' => 'opportunities'],
+    ['label' => 'Global Network', 'href' => '/network', 'match' => 'network'],
+    ['label' => 'Partnerships', 'href' => '/opportunities', 'match' => 'opportunities'],
     ['label' => 'Insights', 'href' => '/insights', 'match' => 'insights*'],
     ['label' => 'Contact', 'href' => '/contact', 'match' => 'contact'],
 ];
@@ -23,7 +23,7 @@ $links = [
             <img src="{{ asset('brand/logo.png') }}" alt="ECPG GLOBAL — Simplify Cross-Border Trade" class="nav-logo-on-light h-10 w-auto lg:h-12">
         </a>
 
-        <div class="hidden lg:flex lg:items-center lg:gap-7">
+        <div class="hidden lg:flex lg:items-center lg:gap-5">
             @foreach ($links as $link)
                 <a
                     href="{{ $link['href'] }}"
@@ -40,7 +40,7 @@ $links = [
                 href="/opportunities#contact"
                 class="inline-flex items-center gap-2 rounded-md bg-ecpg-orange px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-ecpg-orange-dark transition-colors"
             >
-                Partner with us
+                Partner With Us
                 <x-site.icon name="arrow-right" class="w-4 h-4" />
             </a>
         </div>
@@ -61,6 +61,12 @@ $links = [
     {{-- Mobile drawer --}}
     <div id="nav-drawer" class="hidden lg:hidden border-t border-gray-100 bg-white shadow-lg">
         <div class="space-y-1 px-6 py-4">
+            <a
+                href="/"
+                class="block rounded-md px-3 py-2.5 text-base font-medium {{ request()->is('/') ? 'text-ecpg-orange bg-ecpg-orange/5' : 'text-ecpg-navy' }} hover:bg-gray-50 hover:text-ecpg-orange"
+            >
+                Home
+            </a>
             @foreach ($links as $link)
                 <a
                     href="{{ $link['href'] }}"
@@ -73,7 +79,7 @@ $links = [
                 href="/opportunities#contact"
                 class="mt-3 flex items-center justify-center gap-2 rounded-md bg-ecpg-orange px-5 py-3 text-sm font-semibold text-white hover:bg-ecpg-orange-dark"
             >
-                Partner with us
+                Partner With Us
                 <x-site.icon name="arrow-right" class="w-4 h-4" />
             </a>
         </div>

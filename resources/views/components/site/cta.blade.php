@@ -1,13 +1,13 @@
 <section class="bg-ecpg-navy py-20 lg:py-24">
     <div class="mx-auto max-w-4xl px-6 text-center lg:px-8">
         <h2 class="text-3xl font-medium leading-tight tracking-tight text-white sm:text-4xl">
-            Let's Connect. Let's Build. Let's Transform Global Trade.
+            Your Business. Your Customers. Our Infrastructure.
         </h2>
         <a
             href="/opportunities#contact"
             class="mt-8 inline-flex items-center gap-2 rounded-md bg-ecpg-orange px-8 py-3.5 text-sm font-semibold text-white hover:bg-ecpg-orange-dark transition-colors"
         >
-            Request a discussion
+            Partner With Us
             <x-site.icon name="arrow-right" class="w-4 h-4" />
         </a>
     </div>

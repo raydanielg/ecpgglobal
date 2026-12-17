@@ -13,6 +13,7 @@ use App\Http\Controllers\Admin\InsightAdminController;
 use App\Http\Controllers\Admin\LaunchCenterController;
 use App\Http\Controllers\Admin\LegalAdminController;
 use App\Http\Controllers\Admin\MediaLibraryController;
+use App\Http\Controllers\Admin\NetworkAdminController;
 use App\Http\Controllers\Admin\NewsletterAdminController;
 use App\Http\Controllers\Admin\SecurityAdminController;
 use App\Http\Controllers\Admin\SettingsAdminController;
@@ -33,6 +34,7 @@ Route::get('/{indexNowKey}.txt', IndexNowKeyController::class)
 
 Route::view('/', 'welcome')->name('home');
 Route::view('/about', 'about')->name('about');
+Route::view('/business', 'business')->name('business');
 Route::view('/solutions', 'solutions')->name('solutions');
 Route::view('/infrastructure', 'infrastructure')->name('infrastructure');
 Route::view('/network', 'network')->name('network');
@@ -117,6 +119,10 @@ Route::middleware([
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('dashboard/search', [AdminSearchController::class, 'index'])->name('dashboard.search');
     Route::view('dashboard/pages', 'admin.pages.index')->name('dashboard.pages.index');
+    Route::resource('dashboard/network', NetworkAdminController::class)
+        ->except('show')
+        ->names('dashboard.network')
+        ->parameters(['network' => 'location']);
     Route::get('dashboard/analytics', [AnalyticsAdminController::class, 'index'])->middleware('can:view-analytics')->name('dashboard.analytics.index');
     Route::get('dashboard/analytics/export', [AnalyticsAdminController::class, 'export'])->middleware('can:view-analytics')->name('dashboard.analytics.export');
     Route::get('dashboard/communications', [CommunicationsAdminController::class, 'index'])->name('dashboard.communications.index');
