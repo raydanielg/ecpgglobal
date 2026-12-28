@@ -173,6 +173,16 @@ class PublicSiteBriefTest extends TestCase
         $this->assertSame('Dar es Salaam, Tanzania', $enquiry->meta['preferred_gateway'] ?? null);
     }
 
+    public function test_portal_continue_preserves_account_type_selection(): void
+    {
+        $html = $this->get('/portal?account_type=airline&service=Import+Gateway+Processing')
+            ->assertOk()->getContent();
+
+        $this->assertStringContainsString('name="account_type" value="airline"', $html);
+        $this->assertStringContainsString('value="airline" selected', $html);
+        $this->assertStringContainsString('value="Import Gateway Processing" selected', $html);
+    }
+
     public function test_network_page_shows_only_operational_dar_es_salaam(): void
     {
         $this->get('/network')->assertOk()

@@ -103,6 +103,9 @@ $selectedService = request('service');
                     </p>
 
                     <form method="GET" action="{{ route('portal') }}#service-request" class="mt-7 grid gap-5 sm:grid-cols-2">
+                        @if (request('account_type'))
+                            <input type="hidden" name="account_type" value="{{ request('account_type') }}">
+                        @endif
                         <div>
                             <label for="gateway" class="block text-sm font-medium text-ecpg-navy">Country / Gateway</label>
                             <select id="gateway" name="gateway" class="mt-1.5 w-full rounded-md border-gray-300 text-sm focus:border-ecpg-orange focus:ring-ecpg-orange">
