@@ -50,8 +50,7 @@ $legalLinkClass = 'text-xs text-white/50 transition-colors hover:text-ecpg-orang
                 <p class="mt-1.5 text-sm font-medium uppercase tracking-[0.16em] text-ecpg-orange">
                     {{ $tagline }}
                 </p>
-                <p class="mt-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-white/80">
-                    <span class="h-1.5 w-1.5 rounded-full bg-green-400"></span>
+                <p class="mt-3 text-sm font-medium text-white/70">
                     {{ $statusLine }}
                 </p>
                 <p class="mt-5 max-w-md text-sm leading-relaxed text-white/60">
