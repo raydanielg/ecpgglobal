@@ -1,7 +1,12 @@
 @php
 use App\Models\NetworkLocation;
 
-$grouped = NetworkLocation::active()->ordered()->get()->groupBy('category');
+try {
+    $grouped = NetworkLocation::active()->ordered()->get()->groupBy('category');
+} catch (Throwable $e) {
+    report($e);
+    $grouped = collect();
+}
 
 $sections = [
     NetworkLocation::CATEGORY_FLAGSHIP => 'Flagship gateway',

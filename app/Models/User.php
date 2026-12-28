@@ -23,8 +23,11 @@ class User extends Authenticatable
     use TwoFactorAuthenticatable;
 
     public const ROLE_SUPER_ADMIN = 'super_admin';
+
     public const ROLE_ADMIN = 'admin';
+
     public const ROLE_EDITOR = 'editor';
+
     public const ROLE_VIEWER = 'viewer';
 
     public const ROLES = [
@@ -32,6 +35,20 @@ class User extends Authenticatable
         self::ROLE_ADMIN => 'Website Administrator',
         self::ROLE_EDITOR => 'Content Editor',
         self::ROLE_VIEWER => 'Read-only Executive',
+    ];
+
+    /**
+     * Public-facing portal account types selectable at registration.
+     */
+    public const ACCOUNT_TYPES = [
+        'airline' => 'Airline',
+        'postal_operator' => 'Postal Operator',
+        'courier_company' => 'Courier Company',
+        'freight_forwarder' => 'Freight Forwarder',
+        'ecommerce_company' => 'E-Commerce Company',
+        'individual_cargo_agent' => 'Individual Cargo Agent',
+        'ground_handling_partner' => 'Ground Handling Partner',
+        'institutional_user' => 'Institutional User',
     ];
 
     /**
@@ -43,6 +60,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'account_type',
     ];
 
     /**
@@ -99,6 +117,11 @@ class User extends Authenticatable
     public function roleLabel(): string
     {
         return self::ROLES[$this->role] ?? ucfirst((string) $this->role);
+    }
+
+    public function accountTypeLabel(): ?string
+    {
+        return self::ACCOUNT_TYPES[$this->account_type] ?? null;
     }
 
     public function canEditLegal(): bool

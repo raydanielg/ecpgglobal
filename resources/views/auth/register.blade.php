@@ -33,6 +33,24 @@
             </div>
 
             <div>
+                <label for="account_type" class="block text-xs font-medium text-gray-600">Account Type</label>
+                <select
+                    id="account_type"
+                    name="account_type"
+                    required
+                    class="mt-2 block h-10 w-full rounded-md border border-gray-300 bg-white/80 px-3.5 text-sm text-gray-800 shadow-none transition focus:border-ecpg-orange focus:ring-0"
+                >
+                    <option value="">Select your account type</option>
+                    @foreach (\App\Models\User::ACCOUNT_TYPES as $value => $label)
+                        <option value="{{ $value }}" @selected(old('account_type', request('type')) === $value)>{{ $label }}</option>
+                    @endforeach
+                </select>
+                @error('account_type')
+                    <p class="mt-1.5 text-xs text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div>
                 <label for="password" class="block text-xs font-medium text-gray-600">Password</label>
                 <input
                     id="password"

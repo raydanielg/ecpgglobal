@@ -1,13 +1,13 @@
 @php
 $accountTypes = [
-    ['icon' => 'plane', 'title' => 'Airline', 'text' => 'Airline service coordination'],
-    ['icon' => 'mail', 'title' => 'Postal Operator', 'text' => 'Postal and EMS service requests'],
-    ['icon' => 'zap', 'title' => 'Courier Company', 'text' => 'Courier parcel processing'],
-    ['icon' => 'boxes', 'title' => 'Freight Forwarder', 'text' => 'Cargo and consolidation coordination'],
-    ['icon' => 'shopping-bag', 'title' => 'E-Commerce Company', 'text' => 'Cross-border shipment requests'],
-    ['icon' => 'user', 'title' => 'Individual Cargo Agent', 'text' => 'Eligible agent registration and requests'],
-    ['icon' => 'truck', 'title' => 'Ground Handling Partner', 'text' => 'Authorized operational coordination', 'restricted' => true],
-    ['icon' => 'landmark', 'title' => 'Institutional User', 'text' => 'Restricted institutional access', 'restricted' => true],
+    ['icon' => 'plane', 'title' => 'Airline', 'text' => 'Airline service coordination', 'url' => '/register?type=airline'],
+    ['icon' => 'mail', 'title' => 'Postal Operator', 'text' => 'Postal and EMS service requests', 'url' => '/register?type=postal_operator'],
+    ['icon' => 'zap', 'title' => 'Courier Company', 'text' => 'Courier parcel processing', 'url' => '/register?type=courier_company'],
+    ['icon' => 'boxes', 'title' => 'Freight Forwarder', 'text' => 'Cargo and consolidation coordination', 'url' => '/register?type=freight_forwarder'],
+    ['icon' => 'shopping-bag', 'title' => 'E-Commerce Company', 'text' => 'Cross-border shipment requests', 'url' => '/register?type=ecommerce_company'],
+    ['icon' => 'user', 'title' => 'Individual Cargo Agent', 'text' => 'Eligible agent registration and requests', 'url' => '/partnerships/cargo-agents'],
+    ['icon' => 'truck', 'title' => 'Ground Handling Partner', 'text' => 'Authorized operational coordination', 'restricted' => true, 'url' => '/partnerships'],
+    ['icon' => 'landmark', 'title' => 'Institutional User', 'text' => 'Restricted institutional access', 'restricted' => true, 'url' => '/partnerships'],
 ];
 
 $services = [
@@ -62,17 +62,30 @@ $selectedService = request('service');
                 <h2 class="mt-4 max-w-3xl text-3xl font-medium leading-tight tracking-tight text-ecpg-navy sm:text-4xl">
                     Select your account type.
                 </h2>
+                <p class="mt-3 max-w-2xl text-sm leading-relaxed text-gray-600">
+                    Choose the account type that matches your organization to start registration,
+                    or request access for restricted account types.
+                </p>
 
                 <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     @foreach ($accountTypes as $type)
-                        <div class="reveal flex h-full flex-col rounded-lg border border-gray-200 bg-white p-5">
+                        <a href="{{ $type['url'] }}" class="reveal group flex h-full flex-col rounded-lg border border-gray-200 bg-white p-5 transition-all hover:border-ecpg-orange hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ecpg-orange">
                             <x-site.icon :name="$type['icon']" class="h-7 w-7 text-ecpg-orange" />
                             <h3 class="mt-4 text-sm font-semibold text-ecpg-navy">{{ $type['title'] }}</h3>
                             <p class="mt-1.5 flex-1 text-xs leading-relaxed text-gray-500">{{ $type['text'] }}</p>
                             @if ($type['restricted'] ?? false)
                                 <p class="mt-3 text-[11px] font-medium uppercase tracking-[0.08em] text-gray-400">Restricted — subject to agreed roles</p>
+                                <span class="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-ecpg-navy group-hover:text-ecpg-orange">
+                                    Request access
+                                    <x-site.icon name="arrow-right" class="h-3.5 w-3.5" />
+                                </span>
+                            @else
+                                <span class="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-ecpg-orange group-hover:text-ecpg-orange-dark">
+                                    Select
+                                    <x-site.icon name="arrow-right" class="h-3.5 w-3.5" />
+                                </span>
                             @endif
-                        </div>
+                        </a>
                     @endforeach
                 </div>
             </div>
@@ -88,7 +101,7 @@ $selectedService = request('service');
                         Select your service country and the gateway service you need.
                     </p>
 
-                    <form method="GET" action="{{ route('portal') }}" class="mt-7 grid gap-5 sm:grid-cols-2">
+                    <form method="GET" action="{{ route('portal') }}#service-request" class="mt-7 grid gap-5 sm:grid-cols-2">
                         <div>
                             <label for="gateway" class="block text-sm font-medium text-ecpg-navy">Country / Gateway</label>
                             <select id="gateway" name="gateway" class="mt-1.5 w-full rounded-md border-gray-300 text-sm focus:border-ecpg-orange focus:ring-ecpg-orange">
