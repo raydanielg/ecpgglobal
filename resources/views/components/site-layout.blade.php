@@ -30,11 +30,11 @@
         <meta property="og:title" content="{{ $title }}">
         <meta property="og:description" content="{{ $description }}">
         <meta property="og:url" content="{{ $seoCanonical ?? url()->current() }}">
-        <meta property="og:image" content="{{ $seoCanonical ? \App\Services\Seo\CanonicalUrl::for('/brand/hero-freighter.jpg') : asset('brand/hero-freighter.jpg') }}">
+        <meta property="og:image" content="{{ $seoCanonical ? \App\Services\Seo\CanonicalUrl::for('/ECPG_GLOBAL_Gateway_Services_Concept.png') : asset('ECPG_GLOBAL_Gateway_Services_Concept.png') }}">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="{{ $title }}">
         <meta name="twitter:description" content="{{ $description }}">
-        <meta name="twitter:image" content="{{ $seoCanonical ? \App\Services\Seo\CanonicalUrl::for('/brand/hero-freighter.jpg') : asset('brand/hero-freighter.jpg') }}">
+        <meta name="twitter:image" content="{{ $seoCanonical ? \App\Services\Seo\CanonicalUrl::for('/ECPG_GLOBAL_Gateway_Services_Concept.png') : asset('ECPG_GLOBAL_Gateway_Services_Concept.png') }}">
 
         <!-- Structured data -->
         @foreach (($seoJsonLd ?? []) as $schema)
