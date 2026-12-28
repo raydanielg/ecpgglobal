@@ -44,7 +44,7 @@
 
     <p class="footer-note">
         &copy; {{ date('Y') }} ECPG GLOBAL — Xerin Logistics Limited, within Xerin Group Limited ·
-        info@ecpgglobal.com · www.ecpgglobal.com · This document is subject to corporate legal review.
+        info@ecpg.global · www.ecpgglobal.com · This document is subject to corporate legal review.
     </p>
 </body>
 </html>

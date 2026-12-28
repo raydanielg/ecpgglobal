@@ -26,7 +26,7 @@
                             </p>
                             <p class="flex items-center gap-3 text-sm text-gray-600">
                                 <x-site.icon name="mail" class="w-4 h-4 shrink-0 text-ecpg-orange" />
-                                <a href="mailto:{{ \App\Models\SiteSetting::value('contact.email', 'info@ecpgglobal.com') }}" class="transition-colors hover:text-ecpg-orange">{{ \App\Models\SiteSetting::value('contact.email', 'info@ecpgglobal.com') }}</a>
+                                <a href="mailto:{{ \App\Models\SiteSetting::value('contact.email', 'info@ecpg.global') }}" class="transition-colors hover:text-ecpg-orange">{{ \App\Models\SiteSetting::value('contact.email', 'info@ecpg.global') }}</a>
                             </p>
                             <p class="flex items-center gap-3 text-sm text-gray-600">
                                 <x-site.icon name="phone" class="w-4 h-4 shrink-0 text-ecpg-orange" />

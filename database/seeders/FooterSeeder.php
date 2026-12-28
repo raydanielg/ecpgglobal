@@ -19,7 +19,7 @@ class FooterSeeder extends Seeder
             'footer.location' => 'Dar es Salaam, Tanzania | International Connectivity',
             'footer.logo' => 'brand/logo-light.png',
             'footer.copyright_name' => 'ECPG GLOBAL',
-            'contact.email' => 'info@ecpgglobal.com',
+            'contact.email' => 'info@ecpg.global',
             'contact.phone' => '+255 747 007 587',
             'contact.phone_tel' => '+255747007587',
             'newsletter.heading' => 'Stay Connected.',

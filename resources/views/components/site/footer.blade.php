@@ -62,8 +62,8 @@ $legalLinkClass = 'text-xs text-white/50 transition-colors hover:text-ecpg-orang
                 </p>
                 <p class="mt-2.5 flex items-center gap-2 text-sm text-white/60">
                     <x-site.icon name="mail" class="w-4 h-4 shrink-0 text-ecpg-orange" />
-                    <a href="mailto:{{ $settings->get('contact.email', 'info@ecpgglobal.com') }}" class="transition-colors hover:text-ecpg-orange">
-                        {{ $settings->get('contact.email', 'info@ecpgglobal.com') }}
+                    <a href="mailto:{{ $settings->get('contact.email', 'info@ecpg.global') }}" class="transition-colors hover:text-ecpg-orange">
+                        {{ $settings->get('contact.email', 'info@ecpg.global') }}
                     </a>
                 </p>
                 <p class="mt-2.5 flex items-center gap-2 text-sm text-white/60">

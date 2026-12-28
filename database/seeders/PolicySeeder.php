@@ -76,7 +76,7 @@ We may revise these terms as the website and the initiative develop. Material ch
 These terms are intended to be governed by the laws of the United Republic of Tanzania, where Xerin Logistics Limited is established. The final governing-law and jurisdiction provisions are subject to confirmation through corporate legal review.
 
 ## Contact Information
-Questions about these terms may be directed to [info@ecpgglobal.com](mailto:info@ecpgglobal.com) or through our [contact page](/contact).
+Questions about these terms may be directed to [info@ecpg.global](mailto:info@ecpg.global) or through our [contact page](/contact).
 TEXT,
                 1
             ),
@@ -131,7 +131,7 @@ This is a corporate website intended for business audiences. It is not directed 
 We may update this policy as the website develops. Material changes will be reflected on this page with an updated revision date.
 
 ## Contact Information
-Privacy questions and requests may be directed to [info@ecpgglobal.com](mailto:info@ecpgglobal.com) or through our [contact page](/contact).
+Privacy questions and requests may be directed to [info@ecpg.global](mailto:info@ecpg.global) or through our [contact page](/contact).
 TEXT,
                 1
             ),
@@ -205,7 +205,7 @@ Nothing on this website constitutes legal, financial, investment, logistics or o
 While we take care to keep information accurate and current, we make no representations or warranties of any kind, express or implied, about the completeness, accuracy or availability of the website or its content. Reliance on any information provided is strictly at your own risk.
 
 ## Contact Information
-Questions about this disclaimer may be directed to [info@ecpgglobal.com](mailto:info@ecpgglobal.com) or through our [contact page](/contact).
+Questions about this disclaimer may be directed to [info@ecpg.global](mailto:info@ecpg.global) or through our [contact page](/contact).
 TEXT,
                 2
             ),
@@ -291,7 +291,7 @@ You may not copy, reproduce or misuse the ECPG GLOBAL name, logo, branding or we
 We may restrict or block access to the website where this policy is breached, remove abusive submissions and, where appropriate, report unlawful activity to the relevant authorities.
 
 ## Contact Information
-Suspected abuse or questions about this policy may be reported through the [contact page](/contact) or to [info@ecpgglobal.com](mailto:info@ecpgglobal.com).
+Suspected abuse or questions about this policy may be reported through the [contact page](/contact) or to [info@ecpg.global](mailto:info@ecpg.global).
 TEXT,
                 1
             ),
@@ -325,7 +325,7 @@ All website content is protected by copyright. Systematic reproduction, scraping
 You may view and print individual pages of this website for personal or internal corporate information purposes only. Any other reproduction requires prior written permission.
 
 ## Permission Requests
-Requests to use ECPG GLOBAL branding, logo, text or imagery — including media and partner usage — may be directed to [info@ecpgglobal.com](mailto:info@ecpgglobal.com) or through the [contact page](/contact).
+Requests to use ECPG GLOBAL branding, logo, text or imagery — including media and partner usage — may be directed to [info@ecpg.global](mailto:info@ecpg.global) or through the [contact page](/contact).
 
 ## Reporting Infringement
 If you believe content on this website infringes your intellectual property rights, please notify us through the [contact page](/contact) with sufficient detail to identify the material concerned, and we will investigate promptly.
@@ -365,7 +365,7 @@ As the website develops, some content or documents may not yet meet every guidel
 If you experience any accessibility barrier on this website, please tell us — your report helps us prioritise fixes. Contact us through the [contact page](/contact).
 
 ## Contact Information
-Accessibility feedback can be sent to [info@ecpgglobal.com](mailto:info@ecpgglobal.com) or +255 747 007 587.
+Accessibility feedback can be sent to [info@ecpg.global](mailto:info@ecpg.global) or +255 747 007 587.
 TEXT,
                 1
             ),
@@ -408,7 +408,7 @@ As a developing initiative, ECPG GLOBAL evaluates regulatory, operational and co
 Legal, regulatory and compliance matters are coordinated through the corporate group's management and legal counsel. Public policies are maintained in this Legal & Policies Center and are subject to corporate legal review.
 
 ## Corporate Enquiries
-Governance-related enquiries may be directed to [info@ecpgglobal.com](mailto:info@ecpgglobal.com) or through the [contact page](/contact).
+Governance-related enquiries may be directed to [info@ecpg.global](mailto:info@ecpg.global) or through the [contact page](/contact).
 TEXT,
                 3
             ),

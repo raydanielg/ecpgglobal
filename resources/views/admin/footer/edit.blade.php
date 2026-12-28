@@ -68,7 +68,7 @@
                         </div>
                         <div>
                             <label for="contact_email" class="{{ $label }}">Contact Email</label>
-                            <input id="contact_email" name="contact_email" type="email" value="{{ $get('contact_email', $settings->get('contact.email', 'info@ecpgglobal.com')) }}" class="{{ $input }}">
+                            <input id="contact_email" name="contact_email" type="email" value="{{ $get('contact_email', $settings->get('contact.email', 'info@ecpg.global')) }}" class="{{ $input }}">
                             @error('contact_email')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
                         </div>
                         <div>

@@ -68,7 +68,7 @@ $groupDescriptions = [
                         <strong class="text-ecpg-navy">Corporate legal review:</strong>
                         the policies in this center are maintained for transparency and are reviewed as the
                         ECPG GLOBAL initiative develops. Questions may be directed to
-                        <a href="mailto:info@ecpgglobal.com" class="font-medium text-ecpg-orange hover:underline">info@ecpgglobal.com</a>.
+                        <a href="mailto:info@ecpg.global" class="font-medium text-ecpg-orange hover:underline">info@ecpg.global</a>.
                     </p>
                 </div>
             </div>
