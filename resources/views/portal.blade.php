@@ -1,10 +1,10 @@
 @php
 $accountTypes = [
-    ['icon' => 'plane', 'title' => 'Airline', 'text' => 'Airline service coordination', 'url' => '/register?type=airline'],
-    ['icon' => 'mail', 'title' => 'Postal Operator', 'text' => 'Postal and EMS service requests', 'url' => '/register?type=postal_operator'],
-    ['icon' => 'zap', 'title' => 'Courier Company', 'text' => 'Courier parcel processing', 'url' => '/register?type=courier_company'],
-    ['icon' => 'boxes', 'title' => 'Freight Forwarder', 'text' => 'Cargo and consolidation coordination', 'url' => '/register?type=freight_forwarder'],
-    ['icon' => 'shopping-bag', 'title' => 'E-Commerce Company', 'text' => 'Cross-border shipment requests', 'url' => '/register?type=ecommerce_company'],
+    ['icon' => 'plane', 'title' => 'Airline', 'text' => 'Airline service coordination', 'url' => '/portal?account_type=airline#service-request'],
+    ['icon' => 'mail', 'title' => 'Postal Operator', 'text' => 'Postal and EMS service requests', 'url' => '/portal?account_type=postal_operator#service-request'],
+    ['icon' => 'zap', 'title' => 'Courier Company', 'text' => 'Courier parcel processing', 'url' => '/portal?account_type=courier_company#service-request'],
+    ['icon' => 'boxes', 'title' => 'Freight Forwarder', 'text' => 'Cargo and consolidation coordination', 'url' => '/portal?account_type=freight_forwarder#service-request'],
+    ['icon' => 'shopping-bag', 'title' => 'E-Commerce Company', 'text' => 'Cross-border shipment requests', 'url' => '/portal?account_type=ecommerce_company#service-request'],
     ['icon' => 'user', 'title' => 'Individual Cargo Agent', 'text' => 'Eligible agent registration and requests', 'url' => '/partnerships/cargo-agents'],
     ['icon' => 'truck', 'title' => 'Ground Handling Partner', 'text' => 'Authorized operational coordination', 'restricted' => true, 'url' => '/partnerships'],
     ['icon' => 'landmark', 'title' => 'Institutional User', 'text' => 'Restricted institutional access', 'restricted' => true, 'url' => '/partnerships'],
@@ -39,16 +39,17 @@ $selectedService = request('service');
             <div class="mx-auto max-w-7xl px-6 lg:px-8">
                 <div class="reveal rounded-lg border border-gray-200 bg-gray-50 p-7 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-8">
                     <p class="text-sm leading-relaxed text-gray-600">
-                        Already registered? Sign in to your account, or create an account
-                        for a supported account type to access available services.
+                        Service accounts are provisioned by our team during onboarding.
+                        Already registered? Sign in — otherwise select your account type
+                        below and submit a service request to start access.
                     </p>
                     <div class="mt-5 flex shrink-0 flex-col gap-3 sm:mt-0 sm:flex-row">
                         <a href="/login" class="inline-flex items-center justify-center gap-2 rounded-md bg-ecpg-orange px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-ecpg-orange-dark">
                             Sign In
                             <x-site.icon name="arrow-right" class="h-4 w-4" />
                         </a>
-                        <a href="/register" class="inline-flex items-center justify-center gap-2 rounded-md border border-ecpg-navy px-6 py-3 text-sm font-semibold text-ecpg-navy transition-colors hover:bg-ecpg-navy hover:text-white">
-                            Create an Account
+                        <a href="#service-request" class="inline-flex items-center justify-center gap-2 rounded-md border border-ecpg-navy px-6 py-3 text-sm font-semibold text-ecpg-navy transition-colors hover:bg-ecpg-navy hover:text-white">
+                            Request Account Access
                         </a>
                     </div>
                 </div>
@@ -63,8 +64,8 @@ $selectedService = request('service');
                     Select your account type.
                 </h2>
                 <p class="mt-3 max-w-2xl text-sm leading-relaxed text-gray-600">
-                    Choose the account type that matches your organization to start registration,
-                    or request access for restricted account types.
+                    Choose the account type that matches your organization to start a
+                    service enquiry, or request access for restricted account types.
                 </p>
 
                 <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

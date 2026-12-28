@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Mail\PartnershipEnquiryReceived;
 use App\Models\PartnershipEnquiry;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -123,6 +124,7 @@ class PartnershipEnquiryController extends Controller
             'email' => ['required', 'email:rfc', 'max:190'],
             'phone' => ['nullable', 'string', 'regex:/^[+\d][\d\s\-()]{6,24}$/', 'max:25'],
             'interest' => ['required', 'string', 'max:160'],
+            'account_type' => ['nullable', 'string', 'in:'.implode(',', array_keys(User::ACCOUNT_TYPES))],
             'shipment_origin' => ['required', 'string', 'max:120'],
             'shipment_destination' => ['required', 'string', 'max:120'],
             'shipment_type' => ['nullable', 'string', 'max:120'],
@@ -133,6 +135,12 @@ class PartnershipEnquiryController extends Controller
         $validated['company_name'] = $validated['company_name'] ?? 'Individual';
         $validated['country'] = $validated['country'] ?? 'Not specified';
         $validated['stakeholder_type'] = 'Service customer';
+        $validated['meta'] = array_filter([
+            'account_type' => isset($validated['account_type'])
+                ? User::ACCOUNT_TYPES[$validated['account_type']]
+                : null,
+        ]);
+        unset($validated['account_type']);
 
         return $validated;
     }

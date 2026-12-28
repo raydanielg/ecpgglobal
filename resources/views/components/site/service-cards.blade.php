@@ -13,6 +13,7 @@ $services = [
         'slug' => 'import-gateway-processing',
         'title' => 'Import Gateway Processing',
         'text' => 'Receiving, sorting, labelling and onward handover for inbound shipments after the required release.',
+        'for' => 'Importers, e-commerce, courier, postal and logistics customers.',
         'detail' => 'Inbound shipments: receiving, sorting, labelling and onward handover after the required release. For e-commerce, logistics, courier and postal customers.',
     ],
     [
@@ -20,6 +21,7 @@ $services = [
         'slug' => 'export-gateway-processing',
         'title' => 'Export Gateway Processing',
         'text' => 'Shipment preparation, documentation coordination and authorized carrier handover.',
+        'for' => 'Exporters, e-commerce sellers and freight forwarders.',
         'detail' => 'Outbound shipments: preparation, documentation coordination and handover to authorized carriers or service providers.',
     ],
     [
@@ -27,6 +29,7 @@ $services = [
         'slug' => 'collection-consolidation',
         'title' => 'Collection & Consolidation',
         'text' => 'Connect shipments through international collection and consolidation arrangements.',
+        'for' => 'Freight forwarders, consolidators and cross-border sellers.',
         'detail' => 'Coordinate origin collection and consolidation through agreed international connections, subject to shipment and route requirements.',
     ],
     [
@@ -34,6 +37,7 @@ $services = [
         'slug' => 'courier-postal-processing',
         'title' => 'Courier & Postal Processing',
         'text' => 'Structured processing and handover for courier, postal and express mail shipments.',
+        'for' => 'Courier companies, postal and EMS operators.',
         'detail' => 'Coordinate parcel processing and handover within eligible courier, postal and EMS service arrangements.',
     ],
     [
@@ -41,6 +45,7 @@ $services = [
         'slug' => 'digital-shipment-coordination',
         'title' => 'Digital Shipment Coordination',
         'text' => 'Coordinate shipment information, documentation and service updates through digital channels.',
+        'for' => 'Shippers and operators needing digital shipment coordination.',
         'detail' => 'Submit shipment information and coordinate supporting documentation and service updates through available digital channels.',
     ],
     [
@@ -48,6 +53,7 @@ $services = [
         'slug' => 'onward-delivery-coordination',
         'title' => 'Onward Delivery Coordination',
         'text' => 'Connect released shipments with authorized delivery partners.',
+        'for' => 'Customers needing onward delivery after gateway release.',
         'detail' => 'Arrange onward handover with eligible delivery partners after completion of the required release and service steps.',
     ],
 ];
@@ -69,6 +75,13 @@ $services = [
                     <x-site.icon :name="$service['icon']" class="h-8 w-8 text-ecpg-orange" />
                     <h3 class="mt-5 text-base font-semibold leading-snug text-ecpg-navy">{{ $service['title'] }}</h3>
                     <p class="mt-3 flex-1 text-sm leading-relaxed text-gray-600">{{ $detailed ? $service['detail'] : $service['text'] }}</p>
+                    <p class="mt-3 text-xs leading-relaxed text-gray-500">
+                        <span class="font-semibold text-ecpg-navy">For:</span> {{ $service['for'] }}
+                    </p>
+                    <p class="mt-2 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-green-700">
+                        <span class="h-1.5 w-1.5 rounded-full bg-green-500"></span>
+                        Available now — Dar es Salaam
+                    </p>
                     <a href="{{ route('portal') }}?service={{ urlencode($service['title']) }}#service-request" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-ecpg-orange hover:text-ecpg-orange-dark">
                         Access This Service
                         <x-site.icon name="arrow-right" class="h-4 w-4" />

@@ -3,7 +3,7 @@
 
     <main id="main-content">
         <x-site.page-hero
-            title="Let&rsquo;s Connect"
+            title="Let's Connect"
             subtitle="Contact ECPG GLOBAL to discuss gateway services, international shipment coordination or partnership opportunities."
         />
 

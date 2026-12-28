@@ -15,8 +15,11 @@
                     <x-site.icon name="arrow-right" class="h-4 w-4" />
                 </a>
             </div>
-            <div class="reveal rounded-lg border border-white/10 bg-white/5 p-8">
-                <div class="grid gap-4 text-center sm:grid-cols-2">
+            <div class="reveal">
+                <div class="overflow-hidden rounded-lg border border-white/10">
+                    <img src="{{ asset('brand/hero-freighter.jpg') }}" alt="Cargo aircraft on the apron during loading — international logistics connectivity" class="aspect-[16/9] w-full object-cover" loading="lazy">
+                </div>
+                <div class="mt-5 grid gap-4 text-center sm:grid-cols-2">
                     <div class="rounded-md border border-ecpg-orange/40 bg-ecpg-orange/10 p-4">
                         <p class="text-sm font-bold">DAR ES SALAAM</p>
                         <p class="mt-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-ecpg-orange">Operational now</p>

@@ -59,7 +59,7 @@ class PublicSiteBriefTest extends TestCase
     {
         $html = $this->get('/')->assertOk()->getContent();
 
-        $hero = strpos($html, 'Your Gateway to');
+        $hero = strpos($html, 'E-Commerce, Courier');
         $services = strpos($html, 'Choose Your Gateway Service');
         $pillars = strpos($html, 'We develop, operate and connect the infrastructure');
         $audiences = strpos($html, 'Built around the needs of trade');
@@ -73,6 +73,9 @@ class PublicSiteBriefTest extends TestCase
         $this->assertTrue($hero < $services && $services < $pillars && $pillars < $audiences && $audiences < $network);
         $this->assertStringContainsString('Access Service Portal', $html);
         $this->assertStringContainsString('Explore Gateway Services', $html);
+        $this->assertStringContainsString('#gateway-services', $html);
+        $this->assertStringContainsString('ECPG_GLOBAL_Gateway_Services_Concept.png', $html);
+        $this->assertStringContainsString('Concept illustration', $html);
     }
 
     /**

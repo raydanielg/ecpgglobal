@@ -48,14 +48,12 @@ class MediaAndEnquiriesTest extends TestCase
         $this->get('https://localhost/')->assertHeader('Strict-Transport-Security');
     }
 
-    public function test_homepage_renders_hero_image_placements(): void
+    public function test_homepage_renders_gateway_concept_image(): void
     {
         $html = $this->get('/')->assertOk()->getContent();
 
-        $placements = config('media.placements');
-        foreach (['home.hero', 'home.hero.mobile'] as $placement) {
-            $this->assertStringContainsString($placements[$placement]['file'], $html, "Missing {$placement}");
-        }
+        $this->assertStringContainsString('ECPG_GLOBAL_Gateway_Services_Concept.png', $html);
+        $this->assertStringContainsString('Concept illustration', $html);
     }
 
     public function test_infrastructure_page_renders_concept_image(): void

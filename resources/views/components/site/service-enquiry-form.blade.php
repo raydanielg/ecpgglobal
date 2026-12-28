@@ -15,6 +15,8 @@ $services = [
     'Onward Delivery Coordination',
 ];
 $selectedService = old('interest', request('service'));
+$accountTypes = \App\Models\User::ACCOUNT_TYPES;
+$selectedAccountType = old('account_type', request('account_type'));
 $input = 'w-full rounded-md border-gray-300 text-sm text-ecpg-navy placeholder:text-gray-400 focus:border-ecpg-orange focus:ring-ecpg-orange';
 $label = 'block text-sm font-medium text-ecpg-navy';
 @endphp
@@ -79,7 +81,18 @@ $label = 'block text-sm font-medium text-ecpg-navy';
                         @error('phone')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
                     </div>
 
-                    <div class="sm:col-span-2">
+                    <div>
+                        <label for="account_type" class="{{ $label }}">Account Type <span class="text-xs font-normal text-gray-400">(optional)</span></label>
+                        <select id="account_type" name="account_type" class="{{ $input }} mt-1.5">
+                            <option value="">Select if applicable</option>
+                            @foreach ($accountTypes as $value => $typeLabel)
+                                <option value="{{ $value }}" @selected($selectedAccountType === $value)>{{ $typeLabel }}</option>
+                            @endforeach
+                        </select>
+                        @error('account_type')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
+                    </div>
+
+                    <div>
                         <label for="interest" class="{{ $label }}">Service Required <span class="text-ecpg-orange">*</span></label>
                         <select id="interest" name="interest" required class="{{ $input }} mt-1.5">
                             <option value="">Select a gateway service</option>
