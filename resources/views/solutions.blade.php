@@ -1,92 +1,87 @@
 @php
-$sectors = [
+$audiences = [
     [
-        'icon' => 'shopping-bag',
-        'slug' => 'cross-border-ecommerce',
-        'img' => 'solutions.03',
-        'title' => 'Cross-Border E-Commerce',
-        'text' => 'Marketplace and seller parcels: coordinated origin collection, consolidated shipment flows, fulfilment handovers and returns support where approved.',
-    ],
-    [
-        'icon' => 'zap',
-        'slug' => 'courier-express',
-        'img' => 'solutions.04',
-        'title' => 'Courier & Express',
-        'text' => 'Time-sensitive parcels and documents: prioritized processing, documented handovers, shipment visibility and prompt onward dispatch, according to agreed service scope.',
+        'icon' => 'plane',
+        'slug' => 'airlines-ground-handlers',
+        'title' => 'Airlines & Ground Handlers',
+        'text' => 'Coordinate eligible shipment handovers and gateway processing through agreed operational arrangements.',
     ],
     [
         'icon' => 'mail',
-        'slug' => 'postal-ems-integration',
-        'img' => 'solutions.05',
-        'title' => 'Postal Mail & EMS',
-        'text' => 'Postal and express mail: documented handling, mail sorting and authorized handover to designated postal and delivery operators.',
+        'slug' => 'postal-ems-operators',
+        'title' => 'Postal & EMS Operators',
+        'text' => 'Connect postal and express mail flows with structured parcel processing and onward coordination.',
     ],
-];
-
-$challenges = [
-    ['challenge' => 'Fragmented logistics and handovers', 'response' => 'Integrated origin, carrier, gateway and onward-delivery connectivity.'],
-    ['challenge' => 'Limited infrastructure access', 'response' => 'Shared gateway services and qualified partner networks.'],
-    ['challenge' => 'Manual or disconnected data', 'response' => 'Digital documentation and shipment coordination.'],
-    ['challenge' => 'Barriers to African exports', 'response' => 'Two-way import and export connectivity and future corridors.'],
+    [
+        'icon' => 'zap',
+        'slug' => 'courier-express-operators',
+        'title' => 'Courier & Express Operators',
+        'text' => 'Access gateway processing and shipment handover services that support cross-border parcel networks.',
+    ],
+    [
+        'icon' => 'shopping-bag',
+        'slug' => 'ecommerce-platforms-sellers',
+        'title' => 'E-Commerce Platforms & Online Sellers',
+        'text' => 'Connect cross-border orders with gateway processing, consolidation and delivery coordination.',
+    ],
+    [
+        'icon' => 'truck',
+        'slug' => 'freight-forwarders-logistics',
+        'title' => 'Freight Forwarders & Logistics Companies',
+        'text' => 'Access eligible collection, consolidation and gateway infrastructure services while retaining your own customer relationships.',
+    ],
+    [
+        'icon' => 'user',
+        'slug' => 'individual-cargo-agents',
+        'title' => 'Individual Cargo Agents',
+        'text' => 'Eligible independent cargo agents can apply for registered access to gateway services in accordance with country-specific requirements.',
+        'cta' => 'Register as a Cargo Agent',
+        'cta_url' => '/partnerships/cargo-agents',
+    ],
+    [
+        'icon' => 'landmark',
+        'slug' => 'airport-authorities-institutions',
+        'title' => 'Airport Authorities & Public Institutions',
+        'text' => 'Explore opportunities in specialized gateway infrastructure, operational coordination and digital connectivity.',
+        'cta' => 'Partner With Us',
+        'cta_url' => '/partnerships#partnership-enquiry',
+    ],
 ];
 @endphp
 
-<x-site-layout title="Industries We Serve | ECPG GLOBAL" description="ECPG GLOBAL serves cross-border e-commerce, courier and express, and postal mail and EMS through shared specialized gateway infrastructure.">
+<x-site-layout title="Industries We Serve | ECPG GLOBAL" description="Gateway services for airlines, postal operators, couriers, online sellers, logistics companies, independent cargo agents and institutions.">
     <x-site.navbar />
 
-    <main>
+    <main id="main-content">
         <x-site.page-hero
-            title="Industries We Serve"
-            subtitle="Three distinct shipment categories, each with its own processing and service requirements."
+            title="Built Around the Needs of Trade"
+            subtitle="Our gateway services are designed for businesses and institutions involved in the movement of goods across borders."
         />
 
-        <section id="sectors" class="scroll-mt-24 bg-white py-20 lg:py-28">
+        <section id="audiences" class="scroll-mt-24 bg-white py-20 lg:py-28">
             <div class="mx-auto max-w-7xl px-6 lg:px-8">
-                <div class="grid gap-6 lg:grid-cols-3">
-                    @foreach ($sectors as $i => $sector)
-                        @php $img = \App\Support\Media::get($sector['img']); @endphp
-                        <article id="{{ $sector['slug'] }}" class="reveal scroll-mt-28 overflow-hidden rounded-lg border border-gray-200 bg-white transition-all hover:border-ecpg-orange hover:shadow-lg">
-                            <div class="relative">
-                                <img src="{{ $img['src'] }}" alt="{{ $img['alt'] }}" width="{{ $img['width'] }}" height="{{ $img['height'] }}" class="aspect-video w-full object-cover" loading="{{ $i === 0 ? 'eager' : 'lazy' }}">
-                                <span class="absolute left-4 top-4 rounded-full bg-ecpg-navy/90 px-3 py-1 font-mono text-[10px] tracking-[0.14em] text-white">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span>
-                            </div>
-                            <div class="p-6">
-                                <x-site.icon :name="$sector['icon']" class="h-7 w-7 text-ecpg-orange" />
-                                <h2 class="mt-4 text-lg font-semibold leading-snug text-ecpg-navy">{{ $sector['title'] }}</h2>
-                                <p class="mt-3 text-sm leading-relaxed text-gray-600">{{ $sector['text'] }}</p>
-                            </div>
+                <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                    @foreach ($audiences as $audience)
+                        <article id="{{ $audience['slug'] }}" class="reveal flex h-full scroll-mt-28 flex-col rounded-lg border border-gray-200 bg-white p-6 transition-all hover:border-ecpg-orange hover:shadow-md">
+                            <x-site.icon :name="$audience['icon']" class="h-8 w-8 text-ecpg-orange" />
+                            <h2 class="mt-5 text-base font-semibold leading-snug text-ecpg-navy">{{ $audience['title'] }}</h2>
+                            <p class="mt-3 flex-1 text-sm leading-relaxed text-gray-600">{{ $audience['text'] }}</p>
+                            @if (! empty($audience['cta']))
+                                <a href="{{ $audience['cta_url'] }}" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-ecpg-orange hover:text-ecpg-orange-dark">
+                                    {{ $audience['cta'] }}
+                                    <x-site.icon name="arrow-right" class="h-4 w-4" />
+                                </a>
+                            @endif
                         </article>
                     @endforeach
                 </div>
-            </div>
-        </section>
 
-        <section id="what-we-solve" class="scroll-mt-24 bg-gray-50 py-20 lg:py-28">
-            <div class="mx-auto max-w-7xl px-6 lg:px-8">
-                <p class="font-mono text-xs uppercase tracking-[0.2em] text-ecpg-orange">What we help solve</p>
-                <h2 class="mt-4 max-w-3xl text-3xl font-medium leading-tight tracking-tight text-ecpg-navy sm:text-4xl">
-                    Practical responses to cross-border trade barriers.
-                </h2>
-
-                <div class="mt-12 overflow-hidden rounded-lg border border-gray-200 bg-white">
-                    <div class="hidden grid-cols-2 border-b border-gray-200 bg-gray-50 px-6 py-4 sm:grid">
-                        <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-gray-400">Trade challenge</p>
-                        <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-gray-400">ECPG response</p>
-                    </div>
-                    @foreach ($challenges as $row)
-                        <div class="reveal grid gap-2 border-b border-gray-100 px-6 py-5 last:border-b-0 sm:grid-cols-2 sm:gap-6">
-                            <p class="text-sm font-semibold text-ecpg-navy">{{ $row['challenge'] }}</p>
-                            <p class="text-sm leading-relaxed text-gray-600">{{ $row['response'] }}</p>
-                        </div>
-                    @endforeach
-                </div>
-
-                <div class="mt-10 flex flex-col gap-3 sm:flex-row">
-                    <a href="/contact#service-enquiry" class="inline-flex items-center justify-center gap-2 rounded-md bg-ecpg-orange px-7 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-ecpg-orange-dark transition-colors">
-                        Access Our Services
+                <div class="mt-12 flex flex-col gap-3 sm:flex-row">
+                    <a href="{{ route('portal') }}" class="inline-flex items-center justify-center gap-2 rounded-md bg-ecpg-orange px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-ecpg-orange-dark">
+                        Access Service Portal
                         <x-site.icon name="arrow-right" class="h-4 w-4" />
                     </a>
-                    <a href="/opportunities#contact" class="inline-flex items-center justify-center gap-2 rounded-md border border-gray-300 px-7 py-3.5 text-sm font-semibold text-ecpg-navy transition-colors hover:border-ecpg-orange hover:text-ecpg-orange">
+                    <a href="/partnerships#partnership-enquiry" class="inline-flex items-center justify-center gap-2 rounded-md border border-gray-300 px-7 py-3.5 text-sm font-semibold text-ecpg-navy transition-colors hover:border-ecpg-orange hover:text-ecpg-orange">
                         Partner With Us
                     </a>
                 </div>

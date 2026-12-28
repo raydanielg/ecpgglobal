@@ -307,7 +307,7 @@ TEXT,
 The ECPG GLOBAL name, logo, brand identity, website design, text, graphics and all other content on this website are protected by copyright, trademark and other intellectual property laws. All rights are reserved.
 
 ## Corporate Name and Branding
-"ECPG GLOBAL", the slogan "Simplify Cross-Border Trade." and "Xerin" are identifiers of the corporate group. Registration and trademark protection procedures for the brand are being progressed through corporate legal counsel; nothing on this website grants any right to use them.
+"ECPG GLOBAL", the slogan "Simplifying Cross-Border Trade." and "Xerin" are identifiers of the corporate group. Registration and trademark protection procedures for the brand are being progressed through corporate legal counsel; nothing on this website grants any right to use them.
 
 ## Logo Usage
 The official ECPG GLOBAL logo may not be recreated, distorted, recoloured, modified or used in any context without express written permission from Xerin Logistics Limited.

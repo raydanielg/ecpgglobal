@@ -1,29 +1,27 @@
-<x-site-layout>
+<x-site-layout
+    title="ECPG GLOBAL | E-Commerce Courier Postal Gateway"
+    description="ECPG GLOBAL services are available now in Dar es Salaam, Tanzania. Access our service portal for gateway services as we expand to other regions."
+>
     <x-site.navbar />
 
-    <main>
-        {{-- 1. Hero — the only full brand definition --}}
+    <main id="main-content">
+        {{-- 1. Hero — identity, available-now status, portal entry --}}
         <x-site.hero />
 
-        {{-- 2. Value proposition --}}
-        <x-site.intro />
+        {{-- 2. Choose Your Gateway Service — six service cards --}}
+        <x-site.service-cards />
 
         {{-- 3. Our Business — four pillars → /business --}}
         <x-site.challenges />
 
-        {{-- 4. Industries We Serve — three sectors → /solutions --}}
-        <x-site.solutions />
+        {{-- 4. Who We Serve — customer & partner groups → /solutions --}}
+        <x-site.intro />
 
-        {{-- 5. Flagship / network preview → /network --}}
+        {{-- 5. Connecting Markets — network preview → /network --}}
         <x-site.infra-showcase />
 
-        {{-- 6. Closing CTA + partner enquiry --}}
+        {{-- 6. Partnerships — Your Business. Your Customers. Our Infrastructure. --}}
         <x-site.cta />
-
-        <x-site.enquiry-form
-            title="Partner With Us."
-            subtitle="Tell us about your organisation and the gateway services you are interested in — our team will route your enquiry appropriately."
-        />
     </main>
 
     <x-site.footer />

@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\NetworkLocation;
+use App\Models\PartnershipEnquiry;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -16,25 +17,41 @@ class PublicSiteBriefTest extends TestCase
      */
     public function test_all_brief_pages_render(): void
     {
-        foreach (['/', '/about', '/business', '/solutions', '/infrastructure', '/network', '/opportunities', '/contact', '/insights'] as $path) {
+        foreach (['/', '/about', '/business', '/solutions', '/infrastructure', '/network', '/partnerships', '/partnerships/cargo-agents', '/portal', '/contact', '/insights'] as $path) {
             $this->get($path)->assertOk();
         }
     }
 
-    public function test_legacy_partnerships_path_redirects(): void
+    public function test_legacy_opportunities_path_redirects(): void
     {
-        $this->get('/partnerships')->assertRedirect('/opportunities');
+        $this->get('/opportunities')->assertRedirect('/partnerships');
     }
 
     /**
-     * The public UI must not promote parent companies or leadership.
+     * Xerin Group is referenced on the About page only.
      */
-    public function test_no_parent_company_or_leadership_in_public_pages(): void
+    public function test_xerin_group_appears_on_about_page_only(): void
     {
-        foreach (['/', '/about', '/business', '/solutions', '/infrastructure', '/network', '/opportunities', '/contact'] as $path) {
+        $this->get('/about')->assertOk()->assertSee('Xerin Group');
+
+        foreach (['/', '/business', '/solutions', '/infrastructure', '/network', '/partnerships', '/portal', '/contact'] as $path) {
+            $this->get($path)->assertOk()->assertDontSee('Xerin', false);
+        }
+    }
+
+    /**
+     * Confidential operational content must never appear on the public site.
+     */
+    public function test_no_confidential_operational_content_in_public_pages(): void
+    {
+        $pages = ['/', '/about', '/business', '/solutions', '/infrastructure', '/network', '/partnerships', '/partnerships/cargo-agents', '/portal', '/contact', '/insights'];
+
+        foreach ($pages as $path) {
             $response = $this->get($path)->assertOk();
-            $response->assertDontSee('xerin', false);
-            $response->assertDontSee('Leadership', false);
+
+            foreach (['MCO', 'Transom', 'TRA', 'tariff', 'revenue-shar', 'passenger', 'baggage'] as $term) {
+                $response->assertDontSee($term, false);
+            }
         }
     }
 
@@ -42,73 +59,123 @@ class PublicSiteBriefTest extends TestCase
     {
         $html = $this->get('/')->assertOk()->getContent();
 
-        $hero = strpos($html, 'Specialized Gateways for');
-        $pillars = strpos($html, 'Four business pillars');
-        $sectors = strpos($html, 'Cross-Border E-Commerce');
-        $network = strpos($html, 'Dar es Salaam flagship forms');
+        $hero = strpos($html, 'Your Gateway to');
+        $services = strpos($html, 'Choose Your Gateway Service');
+        $pillars = strpos($html, 'We develop, operate and connect the infrastructure');
+        $audiences = strpos($html, 'Built around the needs of trade');
+        $network = strpos($html, 'Connecting Markets');
 
         $this->assertNotFalse($hero);
+        $this->assertNotFalse($services);
         $this->assertNotFalse($pillars);
-        $this->assertNotFalse($sectors);
+        $this->assertNotFalse($audiences);
         $this->assertNotFalse($network);
-        $this->assertTrue($hero < $pillars && $pillars < $sectors && $sectors < $network);
-        $this->assertStringContainsString('Access Our Services', $html);
-        $this->assertStringContainsString('Partner With Us', $html);
+        $this->assertTrue($hero < $services && $services < $pillars && $pillars < $audiences && $audiences < $network);
+        $this->assertStringContainsString('Access Service Portal', $html);
+        $this->assertStringContainsString('Explore Gateway Services', $html);
     }
 
-    public function test_corporate_enquiry_stores_stakeholder_type(): void
+    /**
+     * Six gateway services are presented on the homepage.
+     */
+    public function test_homepage_lists_six_gateway_services(): void
+    {
+        $html = $this->get('/')->assertOk()->getContent();
+
+        foreach ([
+            'Import Gateway Processing',
+            'Export Gateway Processing',
+            'Collection &amp; Consolidation',
+            'Courier &amp; Postal Processing',
+            'Digital Shipment Coordination',
+            'Onward Delivery Coordination',
+        ] as $service) {
+            $this->assertStringContainsString($service, $html);
+        }
+    }
+
+    public function test_partnership_enquiry_stores_stakeholder_type(): void
     {
         $this->post('/partnership-enquiries', [
-            'enquiry_type' => 'corporate',
+            'enquiry_type' => 'partnership',
             'full_name' => 'Amina Juma',
             'company_name' => 'Example Logistics',
             'country' => 'Kenya',
-            'stakeholder_type' => 'Cargo or logistics company',
+            'stakeholder_type' => 'Postal / Courier / Logistics',
             'email' => 'amina@example.com',
             'phone' => '+255700000001',
-            'interest' => 'Gateway operations & management',
             'message' => 'Interested in partnership.',
+            'org_website' => 'https://example.com',
+            'consent' => '1',
+        ])->assertRedirect();
+
+        $enquiry = PartnershipEnquiry::where('email', 'amina@example.com')->firstOrFail();
+        $this->assertSame('partnership', $enquiry->enquiry_type);
+        $this->assertSame('Postal / Courier / Logistics', $enquiry->stakeholder_type);
+        $this->assertSame('https://example.com', $enquiry->meta['organization_website'] ?? null);
+    }
+
+    public function test_service_request_enquiry(): void
+    {
+        $this->post('/partnership-enquiries', [
+            'enquiry_type' => 'service_request',
+            'full_name' => 'John Mushi',
+            'email' => 'jm@example.com',
+            'interest' => 'Import Gateway Processing',
+            'shipment_origin' => 'Dubai',
+            'shipment_destination' => 'Dar es Salaam',
+            'message' => 'Need import processing.',
             'consent' => '1',
         ])->assertRedirect();
 
         $this->assertDatabaseHas('partnership_enquiries', [
-            'email' => 'amina@example.com',
-            'stakeholder_type' => 'Cargo or logistics company',
+            'email' => 'jm@example.com',
+            'enquiry_type' => 'service_request',
+            'shipment_origin' => 'Dubai',
+            'shipment_destination' => 'Dar es Salaam',
         ]);
     }
 
-    public function test_individual_enquiry_needs_no_company(): void
+    public function test_contact_message_enquiry(): void
     {
         $this->post('/partnership-enquiries', [
-            'enquiry_type' => 'individual',
-            'full_name' => 'John Mushi',
-            'country' => 'Tanzania',
-            'email' => 'jm@example.com',
-            'shipment_origin' => 'Dubai, UAE',
-            'shipment_destination' => 'Dar es Salaam, Tanzania',
-            'shipment_type' => 'E-commerce parcel',
-            'message' => 'Need help shipping a parcel.',
+            'enquiry_type' => 'contact_message',
+            'full_name' => 'Jane Doe',
+            'email' => 'jane@example.com',
+            'interest' => 'General Enquiry',
+            'message' => 'Hello there.',
             'consent' => '1',
         ])->assertRedirect();
 
         $this->assertDatabaseHas('partnership_enquiries', [
-            'email' => 'jm@example.com',
-            'company_name' => 'Individual',
-            'shipment_origin' => 'Dubai, UAE',
-            'shipment_destination' => 'Dar es Salaam, Tanzania',
+            'email' => 'jane@example.com',
+            'enquiry_type' => 'contact_message',
         ]);
     }
 
-    public function test_individual_enquiry_validates_shipment_fields(): void
+    public function test_agent_registration_enquiry(): void
     {
         $this->post('/partnership-enquiries', [
-            'enquiry_type' => 'individual',
-            'full_name' => 'John Mushi',
+            'enquiry_type' => 'agent_registration',
+            'full_name' => 'Agent Test',
+            'email' => 'agent@example.com',
+            'phone' => '+255700000099',
             'country' => 'Tanzania',
-            'email' => 'jm@example.com',
-            'message' => 'Need help.',
+            'preferred_gateway' => 'Dar es Salaam, Tanzania',
             'consent' => '1',
-        ])->assertSessionHasErrors(['shipment_origin', 'shipment_destination', 'shipment_type']);
+        ])->assertRedirect();
+
+        $enquiry = PartnershipEnquiry::where('email', 'agent@example.com')->firstOrFail();
+        $this->assertSame('agent_registration', $enquiry->enquiry_type);
+        $this->assertSame('Dar es Salaam, Tanzania', $enquiry->meta['preferred_gateway'] ?? null);
+    }
+
+    public function test_network_page_shows_only_operational_dar_es_salaam(): void
+    {
+        $this->get('/network')->assertOk()
+            ->assertSee('Dar es Salaam')
+            ->assertDontSee('POTENTIAL')
+            ->assertDontSee('IN DEVELOPMENT');
     }
 
     public function test_network_page_renders_cms_locations(): void
@@ -117,7 +184,7 @@ class PublicSiteBriefTest extends TestCase
             'name' => 'Test Gateway',
             'country' => 'Tanzania',
             'category' => 'flagship',
-            'status' => 'development',
+            'status' => 'live',
             'operator_relationship' => 'group',
         ]);
 
@@ -144,7 +211,6 @@ class PublicSiteBriefTest extends TestCase
 
         $this->assertDatabaseHas('network_locations', ['name' => 'New Hub', 'city' => 'Dubai']);
 
-        // Admin can edit and delete locations without developer intervention.
         $location = NetworkLocation::where('name', 'New Hub')->firstOrFail();
         $this->actingAs($admin)->put(route('dashboard.network.update', $location), [
             'name' => 'New Hub',

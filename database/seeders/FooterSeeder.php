@@ -14,7 +14,7 @@ class FooterSeeder extends Seeder
     public function run(): void
     {
         $settings = [
-            'footer.tagline' => 'Simplify Cross-Border Trade.',
+            'footer.tagline' => 'Simplifying Cross-Border Trade.',
             'footer.description' => 'ECPG GLOBAL is a developing strategic trade infrastructure initiative combining physical gateway development, digital technology and international logistics connectivity to support the evolution of cross-border commerce.',
             'footer.location' => 'Dar es Salaam, Tanzania | International Connectivity',
             'footer.logo' => 'brand/logo-light.png',
@@ -38,30 +38,33 @@ class FooterSeeder extends Seeder
         }
 
         $groups = [
-            'About ECPG' => [
-                ['Who We Are', '/about#who-we-are'],
-                ['Purpose, Vision & Mission', '/about#purpose'],
-                ['Core Values', '/about#values'],
-                ['Infrastructure', '/infrastructure'],
-            ],
-            'Industries We Serve' => [
-                ['Cross-Border E-Commerce', '/solutions#cross-border-ecommerce'],
-                ['Courier & Express', '/solutions#courier-express'],
-                ['Postal Mail & EMS', '/solutions#postal-ems-integration'],
+            'Company' => [
+                ['About Us', '/about'],
                 ['Our Business', '/business'],
+                ['Industries', '/solutions'],
+                ['Infrastructure', '/infrastructure'],
+                ['Global Network', '/network'],
+                ['Partnerships', '/partnerships'],
+                ['Insights', '/insights'],
+                ['Contact', '/contact'],
             ],
-            'Network & Partnerships' => [
-                ['Our Global Network', '/network'],
-                ['Marketplaces & Sellers', '/opportunities#marketplaces-sellers'],
-                ['Courier Networks', '/opportunities#courier-express-operators'],
-                ['Airline Connectivity', '/opportunities#airlines-air-cargo'],
-                ['Institutional Engagement', '/opportunities#governments-airports'],
-                ['Partner With Us', '/opportunities#contact'],
+            'Services' => [
+                ['Gateway Services', '/business#gateway-services'],
+                ['Access Service Portal', '/portal'],
+                ['Request a Gateway Service', '/portal#service-request'],
+                ['Register as a Cargo Agent', '/partnerships/cargo-agents'],
+            ],
+            'Partnerships' => [
+                ['Institutional & Infrastructure', '/partnerships#institutional-infrastructure'],
+                ['Airlines & Ground Handling', '/partnerships#airlines-ground-handling'],
+                ['Postal, Courier & Logistics', '/partnerships#postal-courier-logistics'],
+                ['E-Commerce & Technology', '/partnerships#ecommerce-technology'],
+                ['Individual Cargo Agents', '/partnerships/cargo-agents'],
             ],
             'Resources' => [
-                ['News & Insights', '/insights'],
-                ['Access Our Services', '/contact#service-enquiry'],
-                ['Get Shipment Help', '/contact#service-enquiry'],
+                ['Insights & Updates', '/insights'],
+                ['Route Enquiry', '/contact?type=Route%20Enquiry#contact-message'],
+                ['Agent Registration', '/contact?type=Agent%20Registration#contact-message'],
                 ['Contact Us', '/contact'],
             ],
         ];

@@ -8,7 +8,7 @@ $categoryLabels = ['announcement' => 'Announcement', 'update' => 'Corporate Upda
 >
     <x-site.navbar />
 
-    <main>
+    <main id="main-content">
         <x-site.page-hero :title="$post->title" compact />
 
         <section class="bg-white py-16 lg:py-24">

@@ -20,36 +20,35 @@
         <div class="max-w-2xl">
             <span class="inline-flex max-w-full items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white/90 backdrop-blur">
                 <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-ecpg-orange"></span>
-                <span class="min-w-0 leading-snug">ECPG GLOBAL — Simplify Cross-Border Trade</span>
+                <span class="min-w-0 leading-snug">ECPG GLOBAL — Simplifying Cross-Border Trade</span>
             </span>
 
             <h1 class="mt-8 text-4xl font-medium leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
-                Specialized Gateways for <span class="text-ecpg-orange">E-Commerce, Courier &amp; Postal Mail</span>.
+                Your Gateway to <span class="text-ecpg-orange">Connected Trade</span>.
             </h1>
 
             <p class="mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
-                ECPG GLOBAL develops, upgrades and operates physical and digital infrastructure
-                to facilitate cross-border e-commerce, courier and postal trade,
-                connecting Africa with global markets.
+                ECPG GLOBAL connects e-commerce, courier and postal shipments with gateway
+                processing, international shipment connections and onward delivery coordination.
             </p>
 
             <p class="mt-5 text-sm font-medium uppercase tracking-[0.16em] text-white/60">
-                Starting in Tanzania. Reaching the World.
+                Services are available now in Dar es Salaam, Tanzania, as we expand to other regions.
             </p>
 
             <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:gap-4">
                 <a
-                    href="/contact#service-enquiry"
+                    href="{{ route('portal') }}"
                     class="inline-flex items-center justify-center gap-2 rounded-md bg-ecpg-orange px-7 py-3.5 text-sm font-semibold text-white shadow-lg hover:bg-ecpg-orange-dark transition-colors"
                 >
-                    Access Our Services
+                    Access Service Portal
                     <x-site.icon name="arrow-right" class="w-4 h-4" />
                 </a>
                 <a
-                    href="/opportunities#contact"
+                    href="#gateway-services"
                     class="inline-flex items-center justify-center gap-2 rounded-md border border-white/30 px-7 py-3.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
                 >
-                    Partner With Us
+                    Explore Gateway Services
                 </a>
             </div>
         </div>

@@ -106,7 +106,7 @@
 
                 <div>
                     <label for="cta_url" class="{{ $label }}">CTA URL</label>
-                    <input id="cta_url" name="cta_url" type="text" value="{{ old('cta_url', $location->cta_url) }}" placeholder="/opportunities#contact" class="{{ $input }} mt-1.5">
+                    <input id="cta_url" name="cta_url" type="text" value="{{ old('cta_url', $location->cta_url) }}" placeholder="/partnerships#partnership-enquiry" class="{{ $input }} mt-1.5">
                     @error('cta_url')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
                 </div>
 

@@ -2,7 +2,7 @@
     <x-slot name="header">
         <div class="flex items-center justify-between">
             <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-                {{ __('Partnership Enquiries') }}
+                {{ __('Enquiries') }}
             </h2>
             <a href="{{ route('dashboard.enquiries.export', request()->query()) }}" class="inline-flex items-center rounded-md bg-gray-800 px-4 py-2 text-sm font-semibold text-white hover:bg-gray-700 dark:bg-gray-200 dark:text-gray-800 dark:hover:bg-white">
                 Export CSV
@@ -25,12 +25,23 @@
                 <div class="mb-6 rounded-md bg-green-50 dark:bg-green-900/30 px-4 py-3 text-sm text-green-700 dark:text-green-300">{{ session('status') }}</div>
             @endif
 
+            <div class="mb-4 flex flex-wrap gap-2">
+                <a href="{{ route('dashboard.enquiries.index', request()->except(['type', 'page'])) }}" class="rounded-full px-4 py-1.5 text-xs font-semibold {{ ! request('type') ? 'bg-ecpg-navy text-white' : 'bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300' }}">
+                    All queues ({{ $typeCounts->sum() }})
+                </a>
+                @foreach (['partnership' => 'Partnerships', 'service_request' => 'Service Requests', 'contact_message' => 'Messages', 'agent_registration' => 'Agent Registrations'] as $t => $label)
+                    <a href="{{ route('dashboard.enquiries.index', array_merge(request()->except('page'), ['type' => $t])) }}" class="rounded-full px-4 py-1.5 text-xs font-semibold {{ request('type') === $t ? 'bg-ecpg-navy text-white' : 'bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300' }}">
+                        {{ $label }} ({{ $typeCounts[$t] ?? 0 }})
+                    </a>
+                @endforeach
+            </div>
+
             <div class="mb-6 flex flex-wrap gap-2">
-                <a href="{{ route('dashboard.enquiries.index') }}" class="rounded-full px-4 py-1.5 text-xs font-semibold {{ ! request('status') ? 'bg-gray-800 text-white dark:bg-gray-200 dark:text-gray-800' : 'bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300' }}">
-                    All ({{ $counts->sum() }})
+                <a href="{{ route('dashboard.enquiries.index', request()->except(['status', 'page'])) }}" class="rounded-full px-4 py-1.5 text-xs font-semibold {{ ! request('status') ? 'bg-gray-800 text-white dark:bg-gray-200 dark:text-gray-800' : 'bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300' }}">
+                    All statuses ({{ $counts->sum() }})
                 </a>
                 @foreach (['new', 'contacted', 'in_progress', 'closed'] as $s)
-                    <a href="{{ route('dashboard.enquiries.index', array_merge(request()->query(), ['status' => $s])) }}" class="rounded-full px-4 py-1.5 text-xs font-semibold {{ request('status') === $s ? 'bg-gray-800 text-white dark:bg-gray-200 dark:text-gray-800' : 'bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300' }}">
+                    <a href="{{ route('dashboard.enquiries.index', array_merge(request()->except('page'), ['status' => $s])) }}" class="rounded-full px-4 py-1.5 text-xs font-semibold {{ request('status') === $s ? 'bg-gray-800 text-white dark:bg-gray-200 dark:text-gray-800' : 'bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300' }}">
                         {{ str_replace('_', ' ', ucfirst($s)) }} ({{ $counts[$s] ?? 0 }})
                     </a>
                 @endforeach
@@ -57,6 +68,7 @@
                         <tr class="text-left text-xs uppercase tracking-wider text-gray-500">
                             <th class="px-6 py-3">Contact</th>
                             <th class="px-6 py-3">Organisation</th>
+                            <th class="px-6 py-3">Queue</th>
                             <th class="px-6 py-3">Interest</th>
                             <th class="px-6 py-3">Status</th>
                             <th class="px-6 py-3">Received</th>
@@ -73,6 +85,11 @@
                                 <td class="px-6 py-4">
                                     <div class="text-gray-700 dark:text-gray-300">{{ $e->company_name }}</div>
                                     <div class="text-xs text-gray-500">{{ $e->country }}</div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="rounded-full bg-ecpg-navy/5 px-2.5 py-0.5 text-xs font-semibold text-ecpg-navy">
+                                        {{ ucwords(str_replace('_', ' ', $e->enquiry_type ?? 'partnership')) }}
+                                    </span>
                                 </td>
                                 <td class="px-6 py-4 text-gray-600 dark:text-gray-400">{{ $e->interest }}</td>
                                 <td class="px-6 py-4">

@@ -23,6 +23,7 @@
                 <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-xl sm:rounded-lg p-6">
                     <h3 class="text-sm font-semibold uppercase tracking-wide text-gray-500">Submission</h3>
                     <dl class="mt-4 space-y-3 text-sm">
+                        <div class="flex justify-between gap-4"><dt class="text-gray-500">Queue</dt><dd class="text-right"><span class="inline-flex rounded-full bg-ecpg-navy/5 px-2.5 py-0.5 text-xs font-semibold text-ecpg-navy">{{ ucwords(str_replace('_', ' ', $enquiry->enquiry_type ?? 'partnership')) }}</span></dd></div>
                         <div class="flex justify-between gap-4"><dt class="text-gray-500">Name</dt><dd class="text-right font-medium text-gray-900 dark:text-gray-100">{{ $enquiry->full_name }}</dd></div>
                         <div class="flex justify-between gap-4"><dt class="text-gray-500">Position</dt><dd class="text-right text-gray-700 dark:text-gray-300">{{ $enquiry->position ?: '—' }}</dd></div>
                         <div class="flex justify-between gap-4"><dt class="text-gray-500">Company</dt><dd class="text-right text-gray-700 dark:text-gray-300">{{ $enquiry->company_name }}</dd></div>
@@ -30,6 +31,13 @@
                         <div class="flex justify-between gap-4"><dt class="text-gray-500">Email</dt><dd class="text-right"><a href="mailto:{{ $enquiry->email }}" class="text-indigo-600 dark:text-indigo-400 hover:underline">{{ $enquiry->email }}</a></dd></div>
                         <div class="flex justify-between gap-4"><dt class="text-gray-500">Phone</dt><dd class="text-right text-gray-700 dark:text-gray-300">{{ $enquiry->phone ?: '—' }}</dd></div>
                         <div class="flex justify-between gap-4"><dt class="text-gray-500">Interest</dt><dd class="text-right text-gray-700 dark:text-gray-300">{{ $enquiry->interest }}</dd></div>
+                        <div class="flex justify-between gap-4"><dt class="text-gray-500">Stakeholder type</dt><dd class="text-right text-gray-700 dark:text-gray-300">{{ $enquiry->stakeholder_type ?: '—' }}</dd></div>
+                        @if ($enquiry->shipment_origin || $enquiry->shipment_destination)
+                            <div class="flex justify-between gap-4"><dt class="text-gray-500">Route</dt><dd class="text-right text-gray-700 dark:text-gray-300">{{ $enquiry->shipment_origin }} → {{ $enquiry->shipment_destination }}</dd></div>
+                        @endif
+                        @foreach (($enquiry->meta ?? []) as $key => $value)
+                            <div class="flex justify-between gap-4"><dt class="text-gray-500">{{ ucwords(str_replace('_', ' ', $key)) }}</dt><dd class="text-right text-gray-700 dark:text-gray-300">{{ $value }}</dd></div>
+                        @endforeach
                         <div class="flex justify-between gap-4"><dt class="text-gray-500">Received</dt><dd class="text-right text-gray-700 dark:text-gray-300">{{ $enquiry->created_at->format('j M Y, H:i') }}</dd></div>
                         <div class="flex justify-between gap-4"><dt class="text-gray-500">First handled</dt><dd class="text-right text-gray-700 dark:text-gray-300">{{ $enquiry->handled_at?->format('j M Y, H:i') ?: '—' }}</dd></div>
                         <div class="flex justify-between gap-4"><dt class="text-gray-500">IP</dt><dd class="text-right font-mono text-xs text-gray-500">{{ $enquiry->ip_address ?: '—' }}</dd></div>

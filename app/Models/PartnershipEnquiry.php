@@ -57,6 +57,8 @@ class PartnershipEnquiry extends Model
         'shipment_origin',
         'shipment_destination',
         'shipment_type',
+        'enquiry_type',
+        'meta',
         'email',
         'phone',
         'interest',
@@ -75,6 +77,7 @@ class PartnershipEnquiry extends Model
         return [
             'handled_at' => 'datetime',
             'follow_up_at' => 'datetime',
+            'meta' => 'array',
         ];
     }
 

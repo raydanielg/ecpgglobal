@@ -31,9 +31,10 @@ class InsightController extends Controller
             'posts' => $posts,
             'featured' => $featured,
             'categories' => [
-                'announcement' => 'Announcements',
-                'update' => 'Corporate Updates',
-                'insight' => 'Insights',
+                'gateway-services' => 'Gateway Services',
+                'infrastructure' => 'Infrastructure',
+                'digital-trade' => 'Digital Trade',
+                'network-partnerships' => 'Network & Partnerships',
             ],
         ]);
     }

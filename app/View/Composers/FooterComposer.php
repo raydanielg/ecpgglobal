@@ -25,10 +25,10 @@ class FooterComposer
                     ->with(['links' => fn ($q) => $q->active()])
                     ->get()
                     ->map(fn (FooterNavGroup $g) => [
-                        'title' => $g->title === 'Partnerships' ? 'Opportunities' : $g->title,
+                        'title' => $g->title === 'Opportunities' ? 'Partnerships' : $g->title,
                         'links' => $g->links->map(fn ($l) => [
                             'label' => $l->label,
-                            'url' => str_replace('/partnerships', '/opportunities', $l->url),
+                            'url' => str_replace('/opportunities', '/partnerships', $l->url),
                             'external' => $l->isExternal(),
                         ])->all(),
                     ])

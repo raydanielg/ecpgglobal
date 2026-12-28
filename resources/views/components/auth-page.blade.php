@@ -30,7 +30,7 @@
     <main class="relative z-10 flex min-h-screen items-center justify-center px-6 py-10 lg:justify-end lg:px-32 xl:px-40">
         <section class="w-full max-w-[320px] rounded-lg bg-white/95 px-7 py-8 text-[#111827] shadow-2xl backdrop-blur-sm">
             <div class="text-center">
-                <img src="{{ asset('brand/logo.png') }}" alt="ECPG GLOBAL — Simplify Cross-Border Trade" class="mx-auto h-14 w-auto">
+                <img src="{{ asset('brand/logo.png') }}" alt="ECPG GLOBAL — Simplifying Cross-Border Trade" class="mx-auto h-14 w-auto">
                 <h1 class="mt-7 text-lg font-semibold tracking-tight">{{ $title }}</h1>
                 @if ($subtitle)
                     <p class="mt-2 text-xs leading-relaxed tracking-wide text-gray-500">{{ $subtitle }}</p>

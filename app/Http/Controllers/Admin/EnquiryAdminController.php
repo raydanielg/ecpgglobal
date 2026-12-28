@@ -23,6 +23,10 @@ class EnquiryAdminController extends Controller
             abort_unless(in_array($status, PartnershipEnquiry::STATUSES), 404);
             $query->where('status', $status);
         }
+        if ($type = $request->query('type')) {
+            abort_unless(in_array($type, ['partnership', 'service_request', 'contact_message', 'agent_registration']), 404);
+            $query->where('enquiry_type', $type);
+        }
         if ($interest = $request->query('interest')) {
             $query->where('interest', $interest);
         }
@@ -41,6 +45,9 @@ class EnquiryAdminController extends Controller
             'counts' => PartnershipEnquiry::query()
                 ->selectRaw('status, count(*) as n')
                 ->groupBy('status')->pluck('n', 'status'),
+            'typeCounts' => PartnershipEnquiry::query()
+                ->selectRaw('enquiry_type, count(*) as n')
+                ->groupBy('enquiry_type')->pluck('n', 'enquiry_type'),
         ]);
     }
 
@@ -85,12 +92,12 @@ class EnquiryAdminController extends Controller
 
         return response()->streamDownload(function () use ($query) {
             $out = fopen('php://output', 'w');
-            fputcsv($out, ['id', 'full_name', 'company_name', 'country', 'position', 'email', 'phone', 'interest', 'status', 'assigned_to', 'handled_at', 'created_at', 'message']);
+            fputcsv($out, ['id', 'enquiry_type', 'full_name', 'company_name', 'country', 'position', 'stakeholder_type', 'email', 'phone', 'interest', 'status', 'assigned_to', 'handled_at', 'created_at', 'message']);
             $query->chunk(200, function ($rows) use ($out) {
                 foreach ($rows as $e) {
                     fputcsv($out, [
-                        $e->id, $e->full_name, $e->company_name, $e->country, $e->position,
-                        $e->email, $e->phone, $e->interest, $e->status,
+                        $e->id, $e->enquiry_type, $e->full_name, $e->company_name, $e->country, $e->position,
+                        $e->stakeholder_type, $e->email, $e->phone, $e->interest, $e->status,
                         $e->assignee?->name, $e->handled_at, $e->created_at, $e->message,
                     ]);
                 }

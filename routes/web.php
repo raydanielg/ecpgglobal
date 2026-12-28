@@ -38,8 +38,11 @@ Route::view('/business', 'business')->name('business');
 Route::view('/solutions', 'solutions')->name('solutions');
 Route::view('/infrastructure', 'infrastructure')->name('infrastructure');
 Route::view('/network', 'network')->name('network');
-Route::view('/opportunities', 'partnerships')->name('opportunities');
-Route::redirect('/partnerships', '/opportunities', 301)->name('partnerships');
+Route::view('/partnerships', 'partnerships')->name('partnerships');
+Route::view('/partnerships/cargo-agents', 'cargo-agents')->name('cargo-agents');
+Route::view('/portal', 'portal')->name('portal');
+Route::redirect('/opportunities', '/partnerships', 301)->name('opportunities');
+Route::redirect('/cargo-agents', '/partnerships/cargo-agents', 301);
 Route::view('/contact', 'contact')->name('contact');
 
 /*

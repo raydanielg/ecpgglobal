@@ -252,7 +252,7 @@
                 {{-- Footer strip --}}
                 <footer class="border-t border-gray-200 bg-white px-6 py-3 lg:px-8">
                     <p class="text-[10px] text-gray-400">
-                        ECPG GLOBAL Management &copy; {{ date('Y') }} · Simplify Cross-Border Trade.
+                        ECPG GLOBAL Management &copy; {{ date('Y') }} · Simplifying Cross-Border Trade.
                     </p>
                 </footer>
             </div>

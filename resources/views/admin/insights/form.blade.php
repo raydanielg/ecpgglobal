@@ -22,7 +22,7 @@
                 <div>
                     <x-label for="category" value="Category" />
                     <select id="category" name="category" class="mt-1 block w-full border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 rounded-md shadow-sm focus:border-ecpg-orange focus:ring-ecpg-orange">
-                        @foreach (['announcement' => 'Announcement', 'update' => 'Corporate Update', 'insight' => 'Insight'] as $v => $l)
+                        @foreach (['gateway-services' => 'Gateway Services', 'infrastructure' => 'Infrastructure', 'digital-trade' => 'Digital Trade', 'network-partnerships' => 'Network & Partnerships'] as $v => $l)
                             <option value="{{ $v }}" @selected(old('category', $post->category ?? 'announcement') === $v)>{{ $l }}</option>
                         @endforeach
                     </select>

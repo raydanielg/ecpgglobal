@@ -1,10 +1,10 @@
-<x-site-layout title="News & Insights | ECPG GLOBAL" description="Corporate announcements, development updates and insights from ECPG GLOBAL — the E-Commerce, Courier and Postal Gateway initiative.">
+<x-site-layout title="Insights & Updates | ECPG GLOBAL" description="Follow verified ECPG GLOBAL developments in gateway services, infrastructure and cross-border connectivity.">
     <x-site.navbar />
 
-    <main>
+    <main id="main-content">
         <x-site.page-hero
             title="Insights & Updates"
-            subtitle="Corporate news, announcements and perspectives from the ECPG GLOBAL initiative."
+            subtitle="Follow verified developments in gateway services, infrastructure, digital trade and cross-border connectivity."
         />
 
         <section class="bg-white py-20 lg:py-28">

@@ -1,6 +1,7 @@
 @php
-$tagline = $settings->get('footer.tagline', 'Simplify Cross-Border Trade.');
-$description = $settings->get('footer.description', 'ECPG GLOBAL is a developing strategic trade infrastructure initiative combining physical gateway development, digital technology and international logistics connectivity to support the evolution of cross-border commerce.');
+$tagline = $settings->get('footer.tagline', 'Simplifying Cross-Border Trade');
+$description = $settings->get('footer.description', 'ECPG GLOBAL is a specialized trade infrastructure developer and gateway operator for cross-border e-commerce, courier and postal trade.');
+$statusLine = $settings->get('footer.status_line', 'Services available in Dar es Salaam, Tanzania.');
 $location = $settings->get('footer.location', 'Dar es Salaam, Tanzania | International Connectivity');
 $logo = $settings->get('footer.logo', 'brand/logo-light.png');
 $copyrightName = $settings->get('footer.copyright_name', 'ECPG GLOBAL');
@@ -48,6 +49,10 @@ $legalLinkClass = 'text-xs text-white/50 transition-colors hover:text-ecpg-orang
                 </p>
                 <p class="mt-1.5 text-sm font-medium uppercase tracking-[0.16em] text-ecpg-orange">
                     {{ $tagline }}
+                </p>
+                <p class="mt-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-white/80">
+                    <span class="h-1.5 w-1.5 rounded-full bg-green-400"></span>
+                    {{ $statusLine }}
                 </p>
                 <p class="mt-5 max-w-md text-sm leading-relaxed text-white/60">
                     {{ $description }}

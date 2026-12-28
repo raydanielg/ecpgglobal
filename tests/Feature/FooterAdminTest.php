@@ -35,7 +35,7 @@ class FooterAdminTest extends TestCase
     public function test_admin_can_update_footer_settings(): void
     {
         $response = $this->actingAs($this->admin())->put(route('dashboard.footer.update'), [
-            'footer_tagline' => 'Simplify Cross-Border Trade.',
+            'footer_tagline' => 'Simplifying Cross-Border Trade.',
             'footer_description' => 'A developing trade gateway.',
             'footer_location' => 'Dar es Salaam, Tanzania',
             'copyright_name' => 'ECPG GLOBAL',

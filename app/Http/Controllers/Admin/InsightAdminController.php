@@ -60,7 +60,7 @@ class InsightAdminController extends Controller
     {
         return $request->validate([
             'title' => ['required', 'string', 'max:255'],
-            'category' => ['required', 'in:announcement,update,insight'],
+            'category' => ['required', 'in:gateway-services,infrastructure,digital-trade,network-partnerships'],
             'excerpt' => ['nullable', 'string', 'max:500'],
             'body' => ['required', 'string'],
         ]);

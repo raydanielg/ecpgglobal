@@ -26,7 +26,7 @@
         <p class="cat">ECPG GLOBAL — {{ $policy->category }}</p>
         <h1>{{ $policy->title }}</h1>
         <p class="meta">
-            E-Commerce, Courier and Postal Gateway · Simplify Cross-Border Trade.
+            E-Commerce, Courier and Postal Gateway · Simplifying Cross-Border Trade.
             @if ($policy->last_reviewed_at ?? $policy->updated_at)
                 <br>Last updated: {{ ($policy->last_reviewed_at ?? $policy->updated_at)->format('d F Y') }}
             @endif

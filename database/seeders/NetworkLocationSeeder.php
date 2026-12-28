@@ -8,8 +8,9 @@ use Illuminate\Database\Seeder;
 class NetworkLocationSeeder extends Seeder
 {
     /**
-     * Seed the public network page with verified-status-safe defaults.
-     * Nothing here claims a live or ready facility.
+     * Only verified, operating locations are published publicly.
+     * Unverified directions stay in the CMS as inactive records until
+     * management confirms them — they never render on the public site.
      */
     public function run(): void
     {
@@ -20,13 +21,14 @@ class NetworkLocationSeeder extends Seeder
                 'city' => 'Dar es Salaam',
                 'category' => NetworkLocation::CATEGORY_FLAGSHIP,
                 'facility_type' => 'gateway',
-                'status' => 'development',
+                'status' => 'live',
                 'operator_relationship' => 'group',
                 'services' => 'Receiving, Processing, Sorting, Documented handover',
-                'description' => 'The starting point for our specialized gateway network, designed to support e-commerce, courier and postal trade flows.',
-                'cta_label' => 'Discuss flagship engagement',
-                'cta_url' => '/opportunities#contact',
+                'description' => 'Gateway services are available now in Dar es Salaam, Tanzania.',
+                'cta_label' => 'Access Service Portal',
+                'cta_url' => '/portal',
                 'sort_order' => 0,
+                'is_active' => true,
             ],
             [
                 'name' => 'East Africa Gateway',
@@ -38,39 +40,7 @@ class NetworkLocationSeeder extends Seeder
                 'operator_relationship' => 'tbd',
                 'description' => 'Future gateway evaluation subject to market demand, infrastructure feasibility, partner readiness and regulatory requirements.',
                 'sort_order' => 10,
-            ],
-            [
-                'name' => 'Southern Africa Gateway',
-                'country' => 'Southern Africa',
-                'city' => null,
-                'category' => NetworkLocation::CATEGORY_FUTURE_AFRICAN,
-                'facility_type' => 'gateway',
-                'status' => 'potential',
-                'operator_relationship' => 'tbd',
-                'description' => 'Future gateway evaluation subject to market demand, infrastructure feasibility, partner readiness and regulatory requirements.',
-                'sort_order' => 20,
-            ],
-            [
-                'name' => 'West Africa Gateway',
-                'country' => 'West Africa',
-                'city' => null,
-                'category' => NetworkLocation::CATEGORY_FUTURE_AFRICAN,
-                'facility_type' => 'gateway',
-                'status' => 'potential',
-                'operator_relationship' => 'tbd',
-                'description' => 'Future gateway evaluation subject to market demand, infrastructure feasibility, partner readiness and regulatory requirements.',
-                'sort_order' => 30,
-            ],
-            [
-                'name' => 'Central Africa Gateway',
-                'country' => 'Central Africa',
-                'city' => null,
-                'category' => NetworkLocation::CATEGORY_FUTURE_AFRICAN,
-                'facility_type' => 'gateway',
-                'status' => 'potential',
-                'operator_relationship' => 'tbd',
-                'description' => 'Future gateway evaluation subject to market demand, infrastructure feasibility, partner readiness and regulatory requirements.',
-                'sort_order' => 40,
+                'is_active' => false,
             ],
             [
                 'name' => 'UAE Origin Hub',
@@ -80,9 +50,9 @@ class NetworkLocationSeeder extends Seeder
                 'facility_type' => 'collection_hub',
                 'status' => 'potential',
                 'operator_relationship' => 'tbd',
-                'services' => 'Collect, Register, Consolidate, Dispatch',
                 'description' => 'Strategic direction for collection and consolidation connectivity, subject to verified hub and partner arrangements.',
-                'sort_order' => 10,
+                'sort_order' => 20,
+                'is_active' => false,
             ],
             [
                 'name' => 'China Origin Hub',
@@ -92,28 +62,26 @@ class NetworkLocationSeeder extends Seeder
                 'facility_type' => 'collection_hub',
                 'status' => 'potential',
                 'operator_relationship' => 'tbd',
-                'services' => 'Collect, Register, Consolidate, Dispatch',
                 'description' => 'Strategic direction for collection and consolidation connectivity, subject to verified hub and partner arrangements.',
-                'sort_order' => 20,
-            ],
-            [
-                'name' => 'Additional Origin Markets',
-                'country' => 'Approved international markets',
-                'city' => null,
-                'category' => NetworkLocation::CATEGORY_INTERNATIONAL_HUB,
-                'facility_type' => 'collection_hub',
-                'status' => 'potential',
-                'operator_relationship' => 'tbd',
-                'description' => 'Further international origin markets will be evaluated against trade demand and verified partner arrangements.',
                 'sort_order' => 30,
+                'is_active' => false,
             ],
         ];
 
         foreach ($locations as $location) {
             NetworkLocation::updateOrCreate(
                 ['name' => $location['name']],
-                [...$location, 'is_active' => true]
+                $location
             );
         }
+
+        // Hide previously seeded speculative locations that were published
+        // before the verified-locations-only direction.
+        NetworkLocation::whereIn('name', [
+            'Southern Africa Gateway',
+            'West Africa Gateway',
+            'Central Africa Gateway',
+            'Additional Origin Markets',
+        ])->update(['is_active' => false]);
     }
 }

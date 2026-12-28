@@ -1,6 +1,6 @@
 @props([
-    'title' => 'ECPG GLOBAL | Cross-Border Trade Gateway',
-    'description' => 'Discover ECPG GLOBAL, a developing physical and digital gateway for cross-border e-commerce, courier and postal logistics, starting in Tanzania.',
+    'title' => 'ECPG GLOBAL | E-Commerce Courier Postal Gateway',
+    'description' => 'ECPG GLOBAL services are available now in Dar es Salaam, Tanzania. Access our service portal for gateway services as we expand to other regions.',
 ])
 
 <!DOCTYPE html>
@@ -55,6 +55,7 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="font-sans antialiased bg-white text-ecpg-navy">
+        <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-ecpg-navy focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white">Skip to main content</a>
         {{ $slot }}
 
         <x-site.cookie-banner />
@@ -81,12 +82,13 @@
 
                 var btn = document.getElementById('nav-menu-btn');
                 var drawer = document.getElementById('nav-drawer');
-                var closeDrawer = function () { drawer.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false'); };
+                var closeDrawer = function () { drawer.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Open menu'); };
                 btn.addEventListener('click', function (e) {
                     e.stopPropagation();
                     var opening = drawer.classList.contains('hidden');
                     drawer.classList.toggle('hidden');
                     btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+                    btn.setAttribute('aria-label', opening ? 'Close menu' : 'Open menu');
                 });
                 drawer.querySelectorAll('a').forEach(function (a) {
                     a.addEventListener('click', closeDrawer);

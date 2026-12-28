@@ -1,32 +1,34 @@
-<section class="bg-white pb-24 lg:pb-32">
+<section class="bg-ecpg-navy py-20 text-white lg:py-28">
     <div class="mx-auto max-w-7xl px-6 lg:px-8">
-        <div class="overflow-hidden rounded-lg bg-ecpg-navy text-white lg:grid lg:grid-cols-2">
-            <div class="p-8 lg:p-12">
-                <p class="font-mono text-xs uppercase tracking-[0.2em] text-ecpg-orange">Global Network &amp; Partnerships</p>
+        <div class="grid items-center gap-12 lg:grid-cols-2">
+            <div>
+                <p class="font-mono text-xs uppercase tracking-[0.2em] text-ecpg-orange">Global Network</p>
                 <h2 class="mt-4 text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
-                    Starting in Tanzania. Reaching the World.
+                    Connecting Markets.
                 </h2>
-                <p class="mt-4 inline-flex rounded-full bg-ecpg-orange/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-ecpg-orange">
-                    Dar es Salaam Flagship Gateway
+                <p class="mt-5 max-w-xl text-base leading-relaxed text-white/70">
+                    Starting in Dar es Salaam, Tanzania, we are expanding our gateway network
+                    and developing connections to international trade markets.
                 </p>
-                <p class="mt-4 text-sm leading-relaxed text-white/70">
-                    The Dar es Salaam flagship forms the foundation of a specialized gateway network —
-                    future African gateways and international collection hubs evaluated against
-                    trade demand, approved partnerships and operational readiness.
-                </p>
-                <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-                    <a href="/network" class="inline-flex items-center justify-center gap-2 rounded-md bg-ecpg-orange px-6 py-3 text-sm font-semibold text-white hover:bg-ecpg-orange-dark">
-                        Explore Our Network
-                        <x-site.icon name="arrow-right" class="h-4 w-4" />
-                    </a>
-                    <a href="/opportunities" class="inline-flex items-center justify-center gap-2 rounded-md border border-white/25 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10">
-                        Partner With Us
-                    </a>
-                </div>
+                <a href="/network" class="mt-8 inline-flex items-center gap-2 rounded-md bg-ecpg-orange px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-ecpg-orange-dark">
+                    Explore Our Network
+                    <x-site.icon name="arrow-right" class="h-4 w-4" />
+                </a>
             </div>
-            <div class="relative min-h-72">
-                <img src="{{ \App\Support\Media::src('infrastructure.concept') }}" alt="{{ \App\Support\Media::alt('infrastructure.concept') }}" width="{{ \App\Support\Media::get('infrastructure.concept')['width'] }}" height="{{ \App\Support\Media::get('infrastructure.concept')['height'] }}" class="absolute inset-0 h-full w-full object-cover" loading="lazy">
-                <span class="absolute left-4 top-4 rounded-full bg-ecpg-navy/90 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-white">Development concept</span>
+            <div class="reveal rounded-lg border border-white/10 bg-white/5 p-8">
+                <div class="grid gap-4 text-center sm:grid-cols-2">
+                    <div class="rounded-md border border-ecpg-orange/40 bg-ecpg-orange/10 p-4">
+                        <p class="text-sm font-bold">DAR ES SALAAM</p>
+                        <p class="mt-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-ecpg-orange">Operational now</p>
+                    </div>
+                    <div class="rounded-md border border-white/10 bg-white/5 p-4">
+                        <p class="text-sm font-bold text-white/80">OTHER REGIONS</p>
+                        <p class="mt-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-white/50">Expansion in progress</p>
+                    </div>
+                </div>
+                <p class="mt-5 text-center text-[11px] leading-relaxed text-white/40">
+                    New locations are announced once operational arrangements and readiness are confirmed.
+                </p>
             </div>
         </div>
     </div>
