@@ -17,11 +17,11 @@ class SeoSeeder extends Seeder
     public function run(): void
     {
         $defaults = [
-            'seo.canonical_domain' => 'www.ecpgglobal.com',
+            'seo.canonical_domain' => 'ecpg.global',
             'seo.canonical_scheme' => 'https',
-            'seo.domain_confirmed' => '0',
+            'seo.domain_confirmed' => '1',
             'seo.enforce_canonical' => '0',
-            'gsc.property_url' => 'sc-domain:ecpgglobal.com',
+            'gsc.property_url' => 'sc-domain:ecpg.global',
             'gsc.verification_token' => '',
             'bing.verification_token' => '',
         ];

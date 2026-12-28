@@ -31,6 +31,11 @@
         <meta property="og:description" content="{{ $description }}">
         <meta property="og:url" content="{{ $seoCanonical ?? url()->current() }}">
         <meta property="og:image" content="{{ $seoCanonical ? \App\Services\Seo\CanonicalUrl::for('/ECPG_GLOBAL_Gateway_Services_Concept.png') : asset('ECPG_GLOBAL_Gateway_Services_Concept.png') }}">
+        <meta property="og:image:secure_url" content="{{ $seoCanonical ? \App\Services\Seo\CanonicalUrl::for('/ECPG_GLOBAL_Gateway_Services_Concept.png') : asset('ECPG_GLOBAL_Gateway_Services_Concept.png') }}">
+        <meta property="og:image:type" content="image/png">
+        <meta property="og:image:width" content="1672">
+        <meta property="og:image:height" content="941">
+        <meta property="og:image:alt" content="Concept illustration of an ECPG GLOBAL parcel gateway terminal">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="{{ $title }}">
         <meta name="twitter:description" content="{{ $description }}">
